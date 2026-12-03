@@ -794,3 +794,13 @@ Inspired by lanrefadire.com (patterns recreated in our own code and visual langu
   - Year · industry: a `.g-row-meta` span is injected into the title. Values are in `ROW_META`, keyed by slug: years from Gift, industry from the CMS. Shown on hover, always on touch screens.
   - The cursor preview image is replaced by a rounded "See what we did →" chip (`#g-preview`), which stands in for the cursor (`cursor: none` on rows).
 - **Footer:** `#0A0A09` on every page. `pixelEdge()` draws a 112px (64 on phones) strip of cubes above it that dissolves the page into black. Framer's top border (`::after`) is hidden, and Back to top is square.
+
+## 3 Dec 2026: redesign phase 2, studio About (uploaded, NOT published)
+- **Copy:** the About is now about the studio, in the "we" voice. The copy is in `STUDIO_COPY` + `STUDIO_CTA` in ThemeToggle. The same text is set on the Framer Statement nodes (`Ub6wB2w5r` and its tablet/phone variants), so search engines and the no-JS page carry it.
+- **Rendering (`renderStudio()`):**
+  - It builds `.g-studio` inside "04 About": paragraphs alternate left/right, followed by a CTA ("Let's build it together") that scrolls to "05 Contact".
+  - It hides the Framer statement wrapper (`data-g-studio`) and renames the label "About" → "The studio".
+  - `pixelPanel()` draws the section background `#0C1211` with pixel-torn top and bottom edges.
+- **Motion:** `playAboutWords` now reveals the studio words one after another (42ms stagger, blur-up, short pause between paragraphs).
+- **Hero while the About is open:** its content softens (blur 3px, opacity .6). The "More about me" button stays sharp, and the Gift tag hides.
+- Preview tip: the live script rewrites `#ginci-site-css` when the toggle is clicked, so for previews add a separate style tag at the end of `<body>`.

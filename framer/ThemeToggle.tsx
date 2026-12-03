@@ -672,6 +672,27 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 #g-preview i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
 #g-preview b { font-weight: 500; font-size: 15px; line-height: 1; }
 
+/* About becomes the studio: a panel with pixel-torn top and bottom edges; paragraphs alternate left and right; the hero
+   behind softens while it is open. */
+${N("04 About")} { position: relative !important; }
+${N("04 About")} > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+${N("04 About")} > *:not(canvas) { position: relative; z-index: 1; }
+html[data-g-about] ${N("04 About")} { padding-top: 112px !important; padding-bottom: 112px !important; }
+[data-g-studio] { display: none !important; }
+.g-studio { display: flex; flex-direction: column; gap: 36px; width: 100%; box-sizing: border-box; margin-top: 40px; }
+.g-sp { margin: 0; max-width: 34ch; font: 300 clamp(22px, 2.1vw, 32px)/1.35 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; text-wrap: pretty; }
+.g-sp-l { align-self: flex-start; text-align: left; }
+.g-sp-r { align-self: flex-end; text-align: right; }
+.g-sp-cta { font-size: clamp(16px, 1.3vw, 19px); color: #A3A29C; max-width: none; }
+.g-sp-cta a { color: inherit; text-decoration: none; padding-bottom: 5px; background: linear-gradient(rgba(244, 243, 238, .3), rgba(244, 243, 238, .3)) 0 100% / 100% 1px no-repeat;
+  transition: color .3s ease, background-size .3s ease; } /* one continuous line under the split words */
+.g-sp-cta a:hover { color: #F4F3EE; background-image: linear-gradient(#F4F3EE, #F4F3EE); }
+.g-aw { display: inline-block; }
+@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 72px !important; padding-bottom: 72px !important; } }
+${N("01 Hero")} > *:not(${N("About toggle")}) { transition: filter .7s ${EASE}, opacity .7s ${EASE}; }
+html[data-g-about] ${N("01 Hero")} > *:not(${N("About toggle")}) { filter: blur(3px); opacity: .6; }
+html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
+
 /* Footer: black on every page, entered through a pixel edge (cubes dissolve the page into it); square button */
 ${N("06 Footer")} { background-color: #0A0A09 !important; overflow: visible !important; }
 ${N("06 Footer")}::before, ${N("06 Footer")}::after { display: none !important; } /* Framer draws the footer's top border as ::after */
@@ -847,19 +868,50 @@ export function withStoryToggle(Component: any): ComponentType {
 // About statement: the words blur up into place every time "More about me" opens (Framer's own reveal runs once on
 // load, while the section is still closed). Closing clears it so the next open plays it again.
 let aboutAnims: Animation[] = []
+// 3 Dec: the About becomes the studio. The same copy is in the Framer text (for search and no-JS); this renders the
+// designed version: paragraphs alternate left and right, and the words arrive one after another.
+const STUDIO_COPY = [
+    "Ginci Designs is a product design studio for teams building products people trust with their money, their food and their work. We make complex products feel simple from the very first tap.",
+    "Every project starts with your users. We ask the sharp questions early, prototype fast and test with real people, so every screen earns its place and every decision has a reason.",
+    "We bring a stylist’s eye and an engineer’s patience to the details others skip, because that is where trust is won. If it doesn’t feel right, it isn’t done.",
+]
+const STUDIO_CTA = "Got a product that deserves that care? Let’s build it together."
+function renderStudio(): HTMLElement | null {
+    const st = document.querySelector<HTMLElement>('[data-framer-name^="Statement"]')
+    if (!st) return null
+    const sec = st.closest<HTMLElement>('[data-framer-name="04 About"]')
+    if (!sec) return null
+    if (sec.querySelector(".g-studio")) return sec
+    const box = document.createElement("div"); box.className = "g-studio"
+    const words = (t: string) => t.split(/\s+/).map((w) => `<span class="g-aw">${w}</span>`).join(" ")
+    STUDIO_COPY.forEach((t, i) => { const p = document.createElement("p"); p.className = "g-sp " + (i % 2 ? "g-sp-r" : "g-sp-l"); p.innerHTML = words(t); box.appendChild(p) })
+    const cta = document.createElement("p"); cta.className = "g-sp g-sp-cta g-sp-r"
+    cta.innerHTML = `<a href="#contact">${words(STUDIO_CTA)}</a>`
+    cta.querySelector("a")!.addEventListener("click", (e) => {
+        const c = document.querySelector<HTMLElement>('[data-framer-name="05 Contact"]'); if (!c) return
+        e.preventDefault(); c.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
+    box.appendChild(cta)
+    let hide: HTMLElement = st // the outermost wrapper inside the section that holds only the statement
+    for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
+    hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
+    pixelPanel(sec, [12, 18, 17], window.innerWidth < 810 ? 56 : 96, window.innerWidth < 810 ? 12 : 16)
+    const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
+    return sec
+}
 function playAboutWords(open: boolean) {
     if (typeof document === "undefined") return
     aboutAnims.forEach((a) => a.cancel()); aboutAnims = []
-    if (!open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const st = document.querySelector('[data-framer-name^="Statement"]')
-    if (!st) return
-    const words = Array.from(st.querySelectorAll<HTMLElement>("span")).filter((w) => w.style.display === "inline-block" && (w.textContent || "").trim())
-    const per = Math.min(28, 1800 / Math.max(1, words.length))
-    words.forEach((w, i) => {
-        aboutAnims.push(w.animate(
-            [{ opacity: 0, filter: "blur(10px)", transform: "translateY(10px)" }, { opacity: 1, filter: "blur(0px)", transform: "none" }],
-            { duration: 700, delay: 180 + i * per, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }))
-    })
+    const st = renderStudio()
+    if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let k = 0
+    for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
+        for (const w of Array.from(p.querySelectorAll<HTMLElement>(".g-aw")))
+            aboutAnims.push(w.animate(
+                [{ opacity: 0, filter: "blur(8px)", transform: "translateY(0.4em)" }, { opacity: 1, filter: "blur(0px)", transform: "none" }],
+                { duration: 760, delay: 260 + k++ * 42, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }))
+        k += 6 // a short breath between paragraphs
+    }
 }
 
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
@@ -1325,6 +1377,33 @@ function pixelEdge(host: HTMLElement, rgb: [number, number, number], height: num
             const a = glint ? 0.5 : 0.7 + hash2(x, y, 2) * 0.3
             ctx.fillStyle = glint ? `rgba(32, 52, 50, ${a})` : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`
             ctx.fillRect(x * cell, off + y * cell, cell, cell)
+        }
+    }
+    paint()
+    if (!(c as any).__gRO) { const ro = new ResizeObserver(paint); ro.observe(host); (c as any).__gRO = ro }
+}
+// A panel whose top and bottom edges break into cubes: solid in the middle, dissolving into the page at both ends.
+function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: number, cell: number) {
+    let cv = host.querySelector<HTMLCanvasElement>(":scope > canvas.g-panel")
+    if (!cv) { cv = document.createElement("canvas"); cv.className = "g-panel"; cv.setAttribute("aria-hidden", "true"); host.prepend(cv) }
+    const c = cv
+    const paint = () => {
+        const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+        if (!w || !h) return
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
+        const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+        const col = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`
+        ctx.fillStyle = col; ctx.fillRect(0, edge, w, Math.max(0, h - edge * 2))
+        const cols = Math.ceil(w / cell), rows = Math.ceil(edge / cell)
+        for (const side of [0, 1]) for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 1) / rows // 1 next to the solid middle
+            if (hash2(x, y, 13 + side) > Math.pow(t, 1.25) * 1.05) continue
+            const glint = hash2(x, y, 17 + side) < 0.07 && t < 0.8
+            ctx.fillStyle = glint ? "rgba(36, 60, 57, 0.6)" : col
+            ctx.globalAlpha = glint ? 1 : 0.72 + hash2(x, y, 19 + side) * 0.28
+            const yy = side ? h - edge + (rows - 1 - y) * cell : edge - (y + 1) * cell
+            ctx.fillRect(x * cell, yy, cell, cell)
+            ctx.globalAlpha = 1
         }
     }
     paint()
