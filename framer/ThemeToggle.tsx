@@ -1318,7 +1318,7 @@ function setupRows() {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     for (const row of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name^="Row / "]'))) {
-        const slug = ((row.getAttribute("href") || "").split("/").filter(Boolean).pop() || "").toLowerCase()
+        const slug = ((row.getAttribute("href") || "").split(/[?#]/)[0].split("/").filter(Boolean).pop() || "").toLowerCase()
         const p = row.querySelector('[data-framer-name="Name"] p')
         if (p && ROW_META[slug] && !p.querySelector(".g-row-meta")) {
             const m = document.createElement("span"); m.className = "g-row-meta"; m.textContent = ROW_META[slug]; p.appendChild(m)

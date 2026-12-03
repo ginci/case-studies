@@ -804,3 +804,4 @@ Inspired by lanrefadire.com (patterns recreated in our own code and visual langu
 - **Motion:** `playAboutWords` now reveals the studio words one after another (42ms stagger, blur-up, short pause between paragraphs).
 - **Hero while the About is open:** its content softens (blur 3px, opacity .6). The "More about me" button stays sharp, and the Gift tag hides.
 - Preview tip: the live script rewrites `#ginci-site-css` when the toggle is clicked, so for previews add a separate style tag at the end of `<body>`.
+- **3 Dec: PUBLISHED (deploy c8213e4ee)** phases 1 and 2, checked live on desktop and iPhone 13 with no page errors. After that, `setupRows` ignores `?query`/`#hash` in row links (uploaded, goes out with the next publish).
