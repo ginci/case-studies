@@ -627,6 +627,61 @@ ${LIGHT} #g-grid path.g-base { stroke: rgba(var(--g-ink), 0.22); }
   #g-grid s:nth-of-type(3) { animation-delay: -1.4s; }
   #g-grid s:nth-of-type(4) { animation-delay: -2.1s; }
 }
+
+/* ==================== 3 Dec redesign, phase 1 ==================== */
+/* Nav: split into two glass pills (logo, actions); the middle stays open so the page can breathe */
+${N("Nav (fixed)")} > :first-child > *, ${N("Nav (fixed)")} > :last-child { border: 1px solid transparent; border-radius: 32px; box-sizing: border-box;
+  transition: background-color .45s ${EASE}, border-color .45s ${EASE}, box-shadow .45s ${EASE}, padding .45s ${EASE}; }
+html[data-g-scrolled] ${N("Nav (fixed)")} { background-color: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; }
+html[data-g-scrolled] ${N("Nav (fixed)")} > :first-child > *, html[data-g-scrolled] ${N("Nav (fixed)")} > :last-child {
+  background-color: rgba(24, 24, 22, 0.38); border-color: rgba(244, 243, 238, 0.14);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+html[data-g-scrolled] ${N("Nav (fixed)")} > :first-child > * { padding: 10px 20px !important; box-sizing: content-box !important; }
+html[data-g-scrolled] ${N("Nav (fixed)")} > :last-child { padding: 6px !important; }
+@media (max-width: 809px) { html[data-g-scrolled] ${N("Nav (fixed)")} > :first-child > * { padding: 8px 14px !important; } html[data-g-scrolled] ${N("Nav (fixed)")} > :last-child { padding: 4px !important; } }
+
+/* Project rows: no numbers, lighter and a little larger, taller, running edge to edge */
+${ROW} ${N("Num")} { display: none !important; }
+${ROW} ${N("Name")} p { font-weight: 300 !important; font-size: clamp(24px, 2.6vw, 38px) !important; letter-spacing: -0.012em !important; line-height: 1.15 !important; }
+${ROW} { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important;
+  padding-left: calc(50vw - 50%) !important; padding-right: calc(50vw - 50%) !important; padding-top: 44px !important; padding-bottom: 44px !important;
+  border-radius: 0 !important; isolation: isolate; }
+${ROW}::after { left: 0 !important; right: 0 !important; }
+${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
+@media (max-width: 809px) { ${ROW} { padding-top: 26px !important; padding-bottom: 26px !important; } }
+/* year · industry: appears beside the title on hover (always shown on touch screens) */
+.g-row-meta { display: inline-block; margin-left: 18px; vertical-align: .55em; font: 400 11px/1 "Geist Mono", ui-monospace, monospace !important;
+  letter-spacing: .08em !important; text-transform: uppercase; color: #A3A29C !important; white-space: nowrap;
+  opacity: 0; transform: translateX(-8px); transition: opacity .45s ${EASE}, transform .55s ${EASE}; }
+@media not all and (hover: hover) and (pointer: fine) { .g-row-meta { display: block; margin: 8px 0 0; opacity: 1; transform: none; vertical-align: 0; } }
+/* pixel wash: cubes come in from the top-right corner and settle into a faint, blended surface */
+.g-row-px { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; mix-blend-mode: screen; }
+@media (hover: hover) and (pointer: fine) {
+  ${ROW}, ${ROW} * { cursor: none !important; }
+  ${ROW}:hover, ${ROW}:focus-visible { background-color: transparent !important; }
+  ${ROW} ${N("Arrow")} { opacity: 0; transform: translate(-14px, 6px) !important; transition: opacity .4s ${EASE} .08s, transform .6s ${EASE} .08s !important; }
+  ${ROW}:hover ${N("Arrow")} { opacity: 1; transform: none !important; }
+  ${ROW}:hover .g-row-meta { opacity: 1; transform: none; transition-delay: .1s; }
+}
+/* cursor: a rounded "See what we did" chip follows the pointer over projects */
+#g-preview { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px 12px 14px; border-radius: 999px; background: #F4F3EE; color: #121211; white-space: nowrap;
+  font: 500 13px/1 Outfit, sans-serif; letter-spacing: .01em; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); will-change: transform, opacity; }
+#g-preview i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+#g-preview b { font-weight: 500; font-size: 15px; line-height: 1; }
+
+/* Footer: black on every page, entered through a pixel edge (cubes dissolve the page into it); square button */
+${N("06 Footer")} { background-color: #0A0A09 !important; overflow: visible !important; }
+${N("06 Footer")}::before, ${N("06 Footer")}::after { display: none !important; } /* Framer draws the footer's top border as ::after */
+html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} { background-color: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :first-child > *, html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :last-child {
+  background-color: rgba(0, 0, 0, 0.42); box-shadow: 0 12px 40px rgba(255, 255, 255, 0.10); }
+.g-edge { position: absolute; left: 0; width: 100%; pointer-events: none; display: block; }
+.g-edge-up { bottom: calc(100% - 1px); }
+${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visible { border-radius: 0 !important; }
+
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1120,51 +1175,17 @@ export function withFollowPreview(Component: any): ComponentType {
         }, [])
 
         if (!mounted) return null
-        const ease = "cubic-bezier(0.16, 1, 0.3, 1)"
+        // 3 Dec: the preview image is replaced by a rounded "See what we did" chip that stands in for the cursor.
         return createPortal(
-            <div
-                id="g-preview"
-                aria-hidden="true"
+            <div id="g-preview" aria-hidden="true"
                 style={{
-                    position: "fixed",
-                    left: 0,
-                    top: 0,
-                    width: 380,
-                    height: 285,
-                    zIndex: 50,
-                    pointerEvents: "none",
-                    borderRadius: 14,
-                    overflow: "hidden",
-                    boxShadow: "0 24px 60px rgba(0,0,0,0.4)",
                     opacity: on ? 1 : 0,
-                    transform: `translate3d(${pos.x + 28}px, ${pos.y - 150}px, 0) rotate(-3deg) scale(${on ? 1 : 0.92})`,
-                    transition: reduce
-                        ? "opacity 0.2s ease"
-                        : `opacity 0.25s ease, transform 0.45s ${ease}`,
-                }}
-            >
-                {data ? (
-                    <>
-                        <PreviewPlaceholder color={data.color} label={data.label} />
-                        {data.src ? (
-                            <img
-                                key={data.src}
-                                src={data.src}
-                                alt=""
-                                onError={(e) => {
-                                    e.currentTarget.style.display = "none"
-                                }}
-                                style={{
-                                    position: "absolute",
-                                    inset: 0,
-                                    width: "100%",
-                                    height: "100%",
-                                    objectFit: "cover",
-                                }}
-                            />
-                        ) : null}
-                    </>
-                ) : null}
+                    transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`,
+                    transition: reduce ? "opacity .2s ease" : `opacity .3s ease, transform .38s cubic-bezier(0.16, 1, 0.3, 1)`,
+                }}>
+                <i style={{ background: data?.color || "#121211" }} />
+                See what we did
+                <b>→</b>
             </div>,
             document.body
         )
@@ -1233,6 +1254,85 @@ function placeGiftTag() {
     const r = giftTarget && giftTarget.isConnected ? giftTarget.getBoundingClientRect() : null
     giftTag.classList.toggle("g-gone", !r || !r.width)
     if (r) { giftTag.style.left = r.left + r.width / 2 + "px"; giftTag.style.top = r.top + "px" }
+}
+
+// ---------- 3 Dec redesign, phase 1: project rows (year · industry, pixel wash) and the footer's pixel edge ----------
+const ROW_META: Record<string, string> = { // year · industry, from the Projects CMS (Industry) and Gift (years)
+    tranzakt: "2026 · B2B fintech", dado: "2023 · Food delivery", "9mobile": "2024 · Telecoms",
+    nsia: "2023 · Agriculture supply chain", contentscribe: "2024 · AI creator tools", mobile: "Mobile product design",
+}
+const hash2 = (x: number, y: number, k: number) => { let h = Math.imul(x * 374761393 + y * 668265263 + k * 2246822519, 3266489917); h ^= h >>> 15; h = Math.imul(h, 668265263); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 }
+function setupRows() {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    for (const row of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name^="Row / "]'))) {
+        const slug = ((row.getAttribute("href") || "").split("/").filter(Boolean).pop() || "").toLowerCase()
+        const p = row.querySelector('[data-framer-name="Name"] p')
+        if (p && ROW_META[slug] && !p.querySelector(".g-row-meta")) {
+            const m = document.createElement("span"); m.className = "g-row-meta"; m.textContent = ROW_META[slug]; p.appendChild(m)
+        }
+        if (!fine || reduce || (row as any).__gPx) continue
+        ;(row as any).__gPx = true
+        const cv = document.createElement("canvas"); cv.className = "g-row-px"; cv.setAttribute("aria-hidden", "true"); row.prepend(cv)
+        const ctx = cv.getContext("2d")!
+        let P = 0, to = 0, raf = 0, last = 0
+        const CELL = 14
+        const draw = () => {
+            const w = row.clientWidth, h = row.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+            if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+            if (P <= 0.001) return
+            const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL), maxD = Math.hypot(cols, rows * 2.2)
+            for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+                const d = Math.hypot(cols - 1 - x, y * 2.2) / maxD // 0 at the top-right corner
+                const keep = Math.pow(Math.max(0, 1 - d * 1.35), 2.2) * 1.3 - hash2(x, y, 7) * 0.55 // dense near the corner, thinning out to the left
+                if (keep <= 0) continue
+                const local = Math.min(1, Math.max(0, (P * 1.35 - d * 0.85 - hash2(x, y, 3) * 0.15) / 0.3)) // the wave travels from the corner
+                if (local <= 0) continue
+                const glint = hash2(x, y, 11) < 0.06
+                ctx.fillStyle = glint ? `rgba(168, 230, 217, ${0.1 * local})` : `rgba(244, 243, 238, ${(0.02 + Math.min(keep, 1) * 0.05) * local})`
+                ctx.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1) // 1px seam between cubes
+            }
+        }
+        const step = (now: number) => {
+            const dt = Math.min(64, now - (last || now)); last = now
+            P += (to - P) * (1 - Math.exp(-dt / (to ? 130 : 110)))
+            if (Math.abs(to - P) < 0.002) P = to
+            draw()
+            raf = P === to ? 0 : requestAnimationFrame(step)
+            if (!raf) last = 0
+        }
+        const go = (v: number) => { to = v; if (!raf) raf = requestAnimationFrame(step) }
+        row.addEventListener("pointerenter", () => go(1))
+        row.addEventListener("pointerleave", () => go(0))
+    }
+}
+// A strip of cubes that dissolves the page into a solid colour (solid at the end facing the colour).
+function pixelEdge(host: HTMLElement, rgb: [number, number, number], height: number, cell: number) {
+    let cv = host.querySelector<HTMLCanvasElement>(":scope > canvas.g-edge")
+    if (!cv) { cv = document.createElement("canvas"); cv.className = "g-edge g-edge-up"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv) }
+    const c = cv
+    const paint = () => {
+        const w = host.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1)
+        if (!w) return
+        c.style.height = height + "px"; c.width = Math.round(w * dpr); c.height = Math.round(height * dpr)
+        const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, height)
+        const cols = Math.ceil(w / cell), rows = Math.ceil(height / cell), off = height - rows * cell
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 1) / rows // 0 at the top, 1 next to the footer
+            if (hash2(x, y, 5) > Math.pow(t, 1.25) * 1.05) continue
+            const glint = hash2(x, y, 9) < 0.07 && t < 0.8
+            const a = glint ? 0.5 : 0.7 + hash2(x, y, 2) * 0.3
+            ctx.fillStyle = glint ? `rgba(32, 52, 50, ${a})` : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`
+            ctx.fillRect(x * cell, off + y * cell, cell, cell)
+        }
+    }
+    paint()
+    if (!(c as any).__gRO) { const ro = new ResizeObserver(paint); ro.observe(host); (c as any).__gRO = ro }
+}
+function setupFooterEdge() {
+    for (const f of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="06 Footer"]')))
+        if (f.offsetWidth) pixelEdge(f, [10, 10, 9], window.innerWidth < 810 ? 64 : 112, window.innerWidth < 810 ? 12 : 16)
 }
 function setupPhotoHover() {
     const lede = document.querySelector('[data-framer-name="Lede"]')
@@ -1693,6 +1793,8 @@ function setupFX() {
     setupReveal()
     setupPhotoHover()
     setupEmailFill()
+    setupRows()
+    setupFooterEdge()
 
     // CMS lists and page changes add layers after first paint: re-run (debounced).
     if (!watcher && typeof MutationObserver !== "undefined") {
@@ -1705,6 +1807,8 @@ function setupFX() {
                 setupReveal()
                 setupPhotoHover()
                 setupEmailFill()
+                setupRows()
+                setupFooterEdge()
                 gridUpdate && gridUpdate()
             }, 120)
         })

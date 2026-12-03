@@ -785,3 +785,12 @@ Inspired by lanrefadire.com (patterns recreated in our own code and visual langu
   - The "Tap me / Hover me" tag starts after 6s (was 1.2s), so the headline draws and can be read first. Its loop is 4.5s.
   - NowPlaying (`dwtG0tF`): the labels are now "Vibing to" (live) and "Vibed to" (last played). On phones, the "Creating" pill hides while the track pill is open (`data-g-np-open` on the Status row), and the pill gets the full row width. Before this, the track text got 5px on phones.
 - **28 Nov: PUBLISHED (deploy 341e4619d).** The Vibing/Vibed to labels, the full-row track on phones and the 6s Gift tag delay are live and checked on iPhone 13.
+
+## 3 Dec 2026: redesign phase 1 (uploaded, NOT published)
+- **Nav:** once scrolled, the nav bar is transparent. The logo (`Nav > :first-child > *`, its wrapper is display:contents) and the actions frame (`Nav > :last-child`) are each a glass pill (same glass values as before). There's a light-theme override too.
+- **Project rows (`ROW`):**
+  - Layout: `Num` hidden. Title weight 300, `clamp(24px, 2.6vw, 38px)`, -0.012em. Rows are full-bleed (100vw with `calc(50vw - 50%)` padding), 44px vertical padding.
+  - Hover: a pixel wash (`.g-row-px` canvas, screen blend) comes in from the top-right corner, and the arrow fades in.
+  - Year · industry: a `.g-row-meta` span is injected into the title. Values are in `ROW_META`, keyed by slug: years from Gift, industry from the CMS. Shown on hover, always on touch screens.
+  - The cursor preview image is replaced by a rounded "See what we did →" chip (`#g-preview`), which stands in for the cursor (`cursor: none` on rows).
+- **Footer:** `#0A0A09` on every page. `pixelEdge()` draws a 112px (64 on phones) strip of cubes above it that dissolves the page into black. Framer's top border (`::after`) is hidden, and Back to top is square.
