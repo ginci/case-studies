@@ -834,3 +834,5 @@ Batch A went live with this publish too.
   - The breakdown shows on hover (always on touch). It comes from the new "Inside" prop, or by title from the example counts (Resources: Kits 12 · Templates 2 · Freebies 5 and so on). Swap in the real counts when Gift sends them.
 - `upload.mjs` now also uploads HandHeadline.tsx (found by name).
 - Still on Gift: set the home Work list Limit to 5 in Framer. Open question: should "More about me" become "About the studio"?
+
+- 4 Dec (later): the About button text "More about me" now reads "The studio". Changed in the Framer project (text layer DTigWzyFK, inside the button component), not published yet. Layer names are unchanged, so the CSS still applies.
