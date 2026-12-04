@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType } from "framer"
 
-// Folders: a row of folder icons. On hover the folder lifts and three cards
-// fan out of its pocket (labelled cards, or photo prints). Click, tap or the
-// shortcut key opens the folder's page. Hover motion only on mouse devices.
+// Folders: a row of sharp folder containers (4 in a row on desktop). Icon and text sit left; an arrow in the top-right
+// corner opens the folder. On hover the folder lifts, three cards fan out of its pocket, cubes wash in from the edges
+// (square cells, the icon and text stay clear), a breakdown of what's inside appears, and the cursor becomes a chip.
+// Click, tap or the shortcut key opens the folder's page. Hover motion only on mouse devices.
 
 type Folder = {
     title: string
@@ -14,6 +15,132 @@ type Folder = {
     cards: string[]
     photos: { src?: string; alt?: string }[]
     captions: string[]
+    breakdown?: string
+}
+
+// What's inside each folder, shown on hover. "Name count · Name count". Example counts until the real ones come in.
+const BREAKDOWN: Record<string, string> = {
+    resources: "Kits 12 · Templates 2 · Freebies 5",
+    writing: "Medium 4 · Substack 2 · Other 3",
+    photography: "Pictures 16 · Videos · Others",
+    "other outlets": "Fashion · Modelling · Studio",
+    outlets: "Fashion · Modelling · Studio",
+}
+const hash = (x: number, y: number, k: number) => {
+    let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0
+    h = Math.imul(h ^ (h >>> 13), 1274126177)
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296
+}
+// Cubes coming in from all four edges on hover. Square cells, the same size on every side; the given areas stay clear.
+function useWash(host: HTMLElement | null, on: boolean, clear: () => (Element | null)[]) {
+    const st = useRef({ P: 0, raf: 0, cv: null as HTMLCanvasElement | null })
+    useEffect(() => {
+        if (!host || typeof window === "undefined") return
+        const s = st.current
+        if (!s.cv) {
+            const cv = document.createElement("canvas")
+            cv.setAttribute("aria-hidden", "true")
+            Object.assign(cv.style, { position: "absolute", inset: "0", width: "100%", height: "100%", pointerEvents: "none", mixBlendMode: "screen", zIndex: "0" })
+            host.prepend(cv); s.cv = cv
+        }
+        const cv = s.cv, ctx = cv.getContext("2d")!, T = on ? 1 : 0, CELL = 12
+        const draw = () => {
+            const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+            if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+            if (s.P < 0.002) return
+            const hr = host.getBoundingClientRect()
+            const zones = clear().filter(Boolean).map((e) => { const r = e!.getBoundingClientRect(); return [r.left - hr.left - 6, r.top - hr.top - 6, r.right - hr.left + 6, r.bottom - hr.top + 6] })
+            const cols = Math.floor(w / CELL), rows = Math.floor(h / CELL)
+            const ox = (w - cols * CELL) / 2, oy = (h - rows * CELL) / 2, half = Math.min(w, h) / 2
+            for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+                const cx = ox + x * CELL + CELL / 2, cy = oy + y * CELL + CELL / 2
+                const d = Math.min(cx, w - cx, cy, h - cy) / half
+                let keep = Math.pow(Math.max(0, 1 - d * 1.5), 1.6) * 1.3 - hash(x, y, 3) * 0.55
+                for (const z of zones) if (cx > z[0] && cx < z[2] && cy > z[1] && cy < z[3]) keep = -1
+                if (keep <= 0) continue
+                const local = Math.min(1, Math.max(0, (s.P * 1.35 - d * 1.1 - hash(x, y, 5) * 0.15) / 0.3))
+                if (local <= 0) continue
+                ctx.fillStyle = hash(x, y, 7) < 0.07 ? `rgba(168, 230, 217, ${0.14 * local})` : `rgba(244, 243, 238, ${((0.03 + keep * 0.07) * local).toFixed(3)})`
+                ctx.fillRect(ox + x * CELL, oy + y * CELL, CELL - 1, CELL - 1)
+            }
+        }
+        const tick = () => {
+            s.P += (T - s.P) * 0.11
+            if (Math.abs(T - s.P) < 0.004) s.P = T
+            draw()
+            s.raf = s.P === T ? 0 : requestAnimationFrame(tick)
+        }
+        cancelAnimationFrame(s.raf); s.raf = requestAnimationFrame(tick)
+        return () => cancelAnimationFrame(s.raf)
+    }, [host, on])
+}
+const FOLDER_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h7l2 2.5h9V19H3z"/><path d="M3 10h18"/></svg>`
+// The cursor chip: a folder icon plus "Open <folder>", following the mouse (same look as the project chip).
+function chipMove(on: boolean, x: number, y: number, title: string, soon?: boolean) {
+    let el = document.getElementById("g-fchip")
+    if (!el) {
+        el = document.createElement("div"); el.id = "g-fchip"; el.className = "g-chip"; el.setAttribute("aria-hidden", "true")
+        document.body.appendChild(el)
+    }
+    const html = soon ? `${FOLDER_ICON}${title.replace(/[<&]/g, "")}: coming soon` : `${FOLDER_ICON}Open ${title.replace(/[<&]/g, "")}<b>↗</b>`
+    if (on && el.innerHTML !== html) el.innerHTML = html
+    el.classList.toggle("g-on", on)
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`
+}
+
+function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; compact: boolean; s: number; accent: string; comingSoon?: boolean; hover: boolean; setHover: (i: number) => void }) {
+    const { f, i, fine, reduce, compact, s, accent, comingSoon, hover } = props
+    const [el, setEl] = useState<HTMLAnchorElement | null>(null)
+    const icon = useRef<HTMLDivElement | null>(null), text = useRef<HTMLDivElement | null>(null)
+    const open = fine && hover
+    useWash(fine && !reduce ? el : null, open, () => [icon.current, text.current])
+    const breakdown = f.breakdown || BREAKDOWN[(f.title || "").trim().toLowerCase()] || ""
+    const showBreak = breakdown && (open || !fine)
+    return (
+        <a ref={setEl} href={comingSoon ? undefined : f.link} aria-label={comingSoon ? `${f.title}, coming soon` : `${f.title}, ${breakdown || f.meta}`}
+            aria-disabled={comingSoon || undefined} tabIndex={comingSoon ? -1 : undefined}
+            onMouseEnter={(e) => { props.setHover(i); chipMove(true, e.clientX, e.clientY, f.title, comingSoon) }}
+            onMouseMove={(e) => chipMove(true, e.clientX, e.clientY, f.title, comingSoon)}
+            onMouseLeave={(e) => { props.setHover(-1); chipMove(false, e.clientX, e.clientY, f.title) }}
+            onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
+            className="g-fcard"
+            style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: compact ? 10 : 16,
+                padding: compact ? "44px 14px 16px" : "64px 22px 24px", borderRadius: 0, minWidth: 0, textAlign: "left",
+                border: "1px solid rgba(244,243,238," + (open ? "0.22" : "0.1") + ")", textDecoration: "none", color: "inherit",
+                background: open ? "rgba(244,243,238,0.03)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
+                transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
+            <span aria-hidden="true" style={{ position: "absolute", top: compact ? 12 : 18, right: compact ? 12 : 18, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
+                color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
+                transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
+            <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
+            <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 6, maxWidth: "100%" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ font: `500 ${compact ? 14 : 17}px/1.2 Outfit, sans-serif`, color: "#F4F3EE", whiteSpace: "nowrap" }}>{f.title}</span>
+                    {fine && f.shortcut && !comingSoon ? (
+                        <kbd style={{ font: "500 10px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.18)",
+                            borderRadius: 0, padding: "3px 5px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
+                    ) : null}
+                </div>
+                {comingSoon ? (
+                    <span style={{ font: `500 ${compact ? 9 : 10}px/1 'Geist Mono', monospace`, letterSpacing: ".1em", textTransform: "uppercase", color: "#A3A29C",
+                        border: "1px solid rgba(244,243,238,0.18)", borderRadius: 0, padding: compact ? "4px 8px" : "5px 10px", marginTop: 2 }}>Coming soon</span>
+                ) : (
+                    <span style={{ font: `400 ${compact ? 12.5 : 14}px/1.3 'Nunito', sans-serif`, color: "#85847E" }}>{f.meta}</span>
+                )}
+                {breakdown ? (
+                    <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4, font: `400 ${compact ? 10 : 11}px/1.25 'Geist Mono', monospace`,
+                        letterSpacing: ".06em", textTransform: "uppercase", color: "#A3A29C", opacity: showBreak ? 1 : 0,
+                        transform: showBreak || reduce ? "none" : "translateY(-4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
+                        {breakdown.split("·").map((b, j) => {
+                            const m = b.trim().match(/^(.*?)\s*(\d+)?$/)
+                            return <span key={j}>{m ? m[1] : b.trim()}{m && m[2] ? <b style={{ color: "#F4F3EE", fontWeight: 500, marginLeft: 8 }}>{m[2]}</b> : null}</span>
+                        })}
+                    </div>
+                ) : null}
+            </div>
+        </a>
+    )
 }
 
 const SPRING = "cubic-bezier(.34,1.4,.64,1)"
@@ -38,7 +165,7 @@ function FolderIcon({ f, open, accent, reduce }: { f: Folder; open: boolean; acc
     const W = 168, H = 120
     const t = (d: number) => (reduce ? "none" : `transform ${d}s ${SPRING}`)
     return (
-        <div aria-hidden="true" style={{ position: "relative", width: W, height: H, margin: "0 auto",
+        <div aria-hidden="true" style={{ position: "relative", width: W, height: H, margin: 0,
             transform: open && !reduce ? "translateY(-4px) scale(1.03)" : "none", transition: reduce ? "none" : "transform .3s ease-out" }}>
             {/* back plate + tab */}
             <div style={{ position: "absolute", inset: 0, borderRadius: 18, background: "#232321", border: "1px solid rgba(244,243,238,0.14)",
@@ -108,47 +235,20 @@ export default function Folders(props: { folders: Folder[]; accent: string; colu
         window.addEventListener("keydown", key)
         return () => window.removeEventListener("keydown", key)
     }, [folders, props.comingSoon])
-    // Columns = the most per row. All of them sit on one row when each gets at least 180px;
-    // otherwise they wrap to two per row (never a lone folder on a row of its own).
-    const max = props.columns || 4
+    // Desktop: all four on one row (each gets at least 180px). Narrower: two per row (never a lone folder on a row).
+    const max = Math.max(props.columns || 4, folders.length <= 4 ? folders.length : 4)
     const gap = gridW && gridW < 520 ? 8 : 16
     const fits = (n: number) => !gridW || (gridW - gap * (n - 1)) / n >= 180
     const cols = fits(max) ? max : Math.min(max, 2)
     const colW = gridW ? (gridW - gap * (cols - 1)) / cols : 9999
-    const s = Math.max(0.5, Math.min(1, (colW - 20) / 176))
-    const compact = s < 0.95
+    const s = Math.max(0.5, Math.min(1, (colW - 44) / 176))
+    const compact = colW < 230
     return (
-        <div ref={grid} className="g-folders" style={{ ...props.style, display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap, width: "100%", maxWidth: cols > 2 ? "none" : 760, margin: "0 auto" }}>
-            <style>{`@media (max-width: 809px) { .g-folders .g-fi > * { zoom: .75 } .g-folders > a { padding: 16px 4px 12px !important; gap: 6px !important } }`}</style>
-            {folders.map((f, i) => {
-                const open = fine && hover === i
-                return (
-                    <a key={i} href={props.comingSoon ? undefined : f.link} aria-label={props.comingSoon ? `${f.title}, coming soon` : `${f.title}, ${f.meta}`}
-                        aria-disabled={props.comingSoon || undefined} tabIndex={props.comingSoon ? -1 : undefined}
-                        onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(-1)}
-                        onFocus={() => setHover(i)} onBlur={() => setHover(-1)}
-                        style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 8 : 14, padding: compact ? "24px 6px 16px" : "40px 16px 26px", borderRadius: compact ? 16 : 20, minWidth: 0,
-                            textDecoration: "none", color: "inherit", background: open ? "rgba(244,243,238,0.04)" : "transparent", cursor: props.comingSoon ? "default" : "pointer",
-                            transition: "background-color .3s ease", outlineOffset: 2 }}>
-                        <div className="g-fi" style={{ zoom: s }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
-                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginTop: 6 }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                                <span style={{ font: `500 ${compact ? 14 : 16}px/1.2 Outfit, sans-serif`, color: "#F4F3EE", whiteSpace: "nowrap" }}>{f.title}</span>
-                                {fine && f.shortcut && !props.comingSoon ? (
-                                    <kbd style={{ font: "500 10px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.18)",
-                                        borderRadius: 4, padding: "3px 5px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
-                                ) : null}
-                            </div>
-                            {props.comingSoon ? (
-                                <span style={{ font: `500 ${compact ? 9 : 10}px/1 'Geist Mono', monospace`, letterSpacing: ".1em", textTransform: "uppercase", color: "#A3A29C",
-                                    border: "1px solid rgba(244,243,238,0.18)", borderRadius: 999, padding: compact ? "4px 8px" : "5px 10px", marginTop: 2 }}>Coming soon</span>
-                            ) : (
-                                <span style={{ font: `400 ${compact ? 12.5 : 14}px/1.3 'Nunito', sans-serif`, color: "#85847E", textAlign: "center" }}>{f.meta}</span>
-                            )}
-                        </div>
-                    </a>
-                )
-            })}
+        <div ref={grid} className="g-folders" style={{ ...props.style, display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap, width: "100%", maxWidth: "none", margin: 0 }}>
+            <style>{`@media (max-width: 809px) { .g-folders .g-fi > * { zoom: .75 } }`}</style>
+            {folders.map((f, i) => (
+                <Card key={i} f={f} i={i} fine={fine} reduce={reduce} compact={compact} s={s} accent={accent} comingSoon={props.comingSoon} hover={hover === i} setHover={setHover} />
+            ))}
         </div>
     )
 }
@@ -180,6 +280,7 @@ addPropertyControls(Folders, {
                 cards: { type: ControlType.Array, title: "Labels", maxCount: 3, control: { type: ControlType.String }, hidden: (p: any) => p.kind === "photos" },
                 photos: { type: ControlType.Array, title: "Photos", maxCount: 3, control: { type: ControlType.ResponsiveImage }, hidden: (p: any) => p.kind !== "photos" },
                 captions: { type: ControlType.Array, title: "Captions", maxCount: 3, control: { type: ControlType.String }, hidden: (p: any) => p.kind !== "photos" },
+                breakdown: { type: ControlType.String, title: "Inside", placeholder: "Kits 12 · Templates 2" },
             },
         },
         defaultValue: DEFAULTS,

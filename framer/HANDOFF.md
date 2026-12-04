@@ -817,3 +817,20 @@ Inspired by lanrefadire.com (patterns recreated in our own code and visual langu
 - **Status tags:** `placeStatus()` pins the Status row next to the logo pill (fixed). Music sits above "Creating", bottom-aligned with the logo. Each tag is 23px (19 on phones). `sizeHeroPhoto` now anchors the photo to the headline.
 - **Footer:** the pixel edge is 240px (120 on phones).
 - **Home list, 5th project:** the item limit isn't in the API. Set it in Framer: home "Work list" collection → Limit 5.
+
+## 4 Dec 2026: batches B + C, published (aba8d21cd, then fix 7e7096f80)
+Batch A went live with this publish too.
+- **Headline** (`HandHeadline.tsx`, Framer `sUpXFm8`): Space Grotesk 500 on a canvas. Each phrase forms from square pixels left to right (a mint flash as each lands), resolves to crisp type, holds, breaks back into pixels that drop out, then the next phrase. Same props. The width comes from the phrases, so it works in the fit-content box; each phrase is centred. The font is loaded from Google Fonts, and the component waits for the stylesheet before measuring. The Framer canvas and reduced motion show plain text.
+- **Cube band** (`#g-band`): placed after `#g-grid` in the page frame. It covers the top 24% of the first screen and scrolls away. Light and dark cubes blend over the shader in overlay mode. Cubes pop in on load and on page switches, and about 9% twinkle while the band is on screen (~30fps).
+- **Page switch** (`#g-boot`): clicking a link to another page covers the screen in dark cubes. Once the DOM has been quiet for 150ms (1.8s at most), the cubes break up top-down. Framer's router changes the URL before our click listener runs, so the path is read at pointer-down.
+- **Feed-off** (`canvas.g-feed`): sits in the footer, 64px on desktop and 40px on phones. Light cubes thicken toward the bottom and flicker at ~12fps while visible.
+- **Grid rails** snap to the cube size (24px, or 16px on phones), so the lines run along cube seams.
+- **Interlude** (`.g-inter`): inserted by JS before "03 Shelf", one screen tall. Its `pixelPanel` edges are 20% of the height each, with a dark middle. The middle runs two marquee rows of the 5 project covers, with the "Case study coming soon" placeholder left out.
+  - Desktop hover: a cube wash from both sides and the "View shots" chip (`.g-chip`). The link goes to /work#shots.
+- **Folders** (`Folders.tsx`):
+  - 4 per row whenever each card gets 180px or more, whatever the instance's "Max per row" says.
+  - Sharp bordered cards with the icon and text on the left and a ↗ in the top-right corner.
+  - Hover: a 12px-cell cube wash from all four edges, with the icon and text kept clear. The cursor becomes a chip: "Open X", or "X: coming soon" while Coming soon is on.
+  - The breakdown shows on hover (always on touch). It comes from the new "Inside" prop, or by title from the example counts (Resources: Kits 12 · Templates 2 · Freebies 5 and so on). Swap in the real counts when Gift sends them.
+- `upload.mjs` now also uploads HandHeadline.tsx (found by name).
+- Still on Gift: set the home Work list Limit to 5 in Framer. Open question: should "More about me" become "About the studio"?

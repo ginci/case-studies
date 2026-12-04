@@ -721,6 +721,38 @@ html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :first-chi
 .g-edge-up { bottom: calc(100% - 1px); }
 ${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visible { border-radius: 0 !important; }
 
+/* 4 Dec, batch B: cube band at the top of the page, page-switch cubes, feed-off at the very bottom. */
+#g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; mix-blend-mode: overlay; }
+#g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; }
+${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+/* Batch C: the interlude before the folders. Page, cubes into a dark space (20%), gallery (60%), cubes back out (20%). */
+.g-inter { position: relative; flex: none; width: 100vw; margin-left: calc(50% - 50vw); height: 100vh; min-height: 600px; max-height: 1100px; isolation: isolate; color: #F4F3EE; }
+.g-inter > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.g-inter-link { position: absolute; left: 0; right: 0; top: 20%; height: 60%; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  overflow: hidden; text-decoration: none; color: inherit; outline-offset: -4px; }
+.g-inter-row { display: flex; gap: 16px; width: max-content; height: min(23vh, 230px); animation: g-marq 80s linear infinite; }
+.g-inter-row.g-r2 { animation-direction: reverse; animation-duration: 100s; }
+.g-inter-row img { height: 100%; width: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; opacity: .42; filter: saturate(.75);
+  transition: opacity .6s ease, filter .6s ease; }
+.g-inter-link:hover .g-inter-row img, .g-inter-link:focus-visible .g-inter-row img { opacity: .8; filter: none; }
+.g-inter-link:hover .g-inter-row { animation-play-state: paused; }
+@keyframes g-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.g-inter-cap { position: absolute; z-index: 3; left: var(--g-m, 24px); bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px; background: #0A0A09; }
+.g-inter-cap span { font: 400 11px/1 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #A3A29C; }
+.g-inter-cap p { margin: 0; font: 300 clamp(20px, 1.9vw, 28px)/1.2 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; }
+.g-inter-cap em { font: 400 13px/1 Outfit, sans-serif; font-style: normal; color: #A3A29C; margin-top: 4px; }
+.g-inter-px { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
+@media (hover: hover) and (pointer: fine) { .g-inter-link, .g-inter-link * { cursor: none !important; } .g-inter-cap em { display: none; } }
+@media (max-width: 809px) { .g-inter { height: 92vh; min-height: 520px; } .g-inter-row { height: 17vh; gap: 10px; } .g-inter-link { gap: 10px; } .g-inter-cap { left: 16px; padding: 14px 16px 16px; } }
+@media (prefers-reduced-motion: reduce) { .g-inter-row { animation: none; } }
+/* Cursor chip shared by the interlude and the folders (same look as the project chip). */
+.g-chip { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px 12px 14px; background: #F4F3EE; color: #121211; white-space: nowrap; font: 500 14px/1 Outfit, sans-serif; letter-spacing: .01em;
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); opacity: 0; transform: translate3d(-200px, -200px, 0) translate(-50%, -50%) scale(.6);
+  transition: opacity .3s ease, transform .38s cubic-bezier(.2, .7, .2, 1); will-change: transform, opacity; }
+.g-chip.g-on { opacity: 1; }
+.g-chip svg { width: 18px; height: 18px; flex: 0 0 18px; overflow: visible; }
+.g-chip b { font-weight: 500; font-size: 15px; line-height: 1; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1466,6 +1498,256 @@ function setupFooterEdge() {
     for (const f of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="06 Footer"]')))
         if (f.offsetWidth) pixelEdge(f, [10, 10, 9], window.innerWidth < 810 ? 120 : 240, window.innerWidth < 810 ? 12 : 16)
 }
+// ---------- 4 Dec, batch B + C: cube band, page-switch cubes, feed-off, interlude ----------
+// One cube size everywhere (band, page switch, grid rails), so the moving lines run along the seams between cubes.
+const CUBE = () => (window.innerWidth < 810 ? 16 : 24)
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+// Top of the page: a band of cubes over the first 24% of the screen. Light and dark cubes in overlay blend, so they
+// pick up the shader's colours. It belongs to the page (scrolls away). Cubes pop in on load and on page switches,
+// then a few keep twinkling while the band is on screen.
+function setupBand() {
+    const grid = document.getElementById("g-grid")
+    if (!grid || !grid.parentElement) return
+    let c = document.getElementById("g-band") as HTMLCanvasElement | null
+    if (!c) { c = document.createElement("canvas"); c.id = "g-band"; c.setAttribute("aria-hidden", "true") }
+    if (c.previousElementSibling !== grid) grid.after(c)
+    const b = c as any
+    if (b.__gInit) return
+    b.__gInit = true
+    const cv = c, ctx = c.getContext("2d")!
+    const still = reduceMotion()
+    let w = 0, H = 0, cell = 24, dpr = 1, t0 = performance.now(), raf = 0, lastT = 0
+    const size = () => {
+        dpr = Math.min(2, window.devicePixelRatio || 1); w = document.documentElement.clientWidth; cell = CUBE()
+        H = Math.max(cell * 4, Math.round((window.innerHeight * 0.24) / cell) * cell)
+        cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"
+    }
+    const draw = (now: number) => {
+        const el = (now - t0) / 1000
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
+        const cols = Math.ceil(w / cell), rows = Math.round(H / cell)
+        let busy = false
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 0.5) / rows
+            const keep = Math.pow(1 - t, 1.35) * 1.25 - hash2(x, y, 31) * 0.6
+            if (keep <= 0) continue
+            const dark = hash2(x, y, 33) < 0.45
+            let a = dark ? 0.1 + keep * 0.32 : 0.05 + keep * 0.22
+            const at = 0.1 + y * 0.05 + hash2(x, y, 35) * 0.7
+            const k = still ? 1 : clamp01((el - at) / 0.24)
+            if (k < 1) busy = true
+            if (k <= 0) continue
+            if (!still && hash2(x, y, 37) < 0.09) a *= 0.55 + 0.45 * Math.sin(el * (0.7 + hash2(x, y, 39) * 1.3) + hash2(x, y, 41) * 6.28)
+            a *= k
+            ctx.fillStyle = k < 1 ? `rgba(168, 230, 217, ${Math.min(1, a * 1.8).toFixed(3)})` : dark ? `rgba(0, 0, 0, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+            ctx.fillRect(x * cell + 1, y * cell + 1, cell - 1, cell - 1)
+        }
+        return busy
+    }
+    const loop = (now: number) => {
+        raf = 0
+        if (!cv.isConnected) return
+        const onScreen = window.scrollY < H + 40 && !document.hidden
+        if (now - lastT > 33) { lastT = now; draw(now) } // ~30fps is plenty for a slow shimmer
+        if (!still && onScreen) raf = requestAnimationFrame(loop)
+    }
+    const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
+    size(); draw(performance.now()); start()
+    b.__gReplay = () => { t0 = performance.now(); start() }
+    window.addEventListener("scroll", start, { passive: true })
+    document.addEventListener("visibilitychange", start)
+    let rt: any = 0
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); lastT = 0; start(); draw(performance.now()) }, 150) })
+}
+// Page switches: a click on a link to another page covers the screen in dark cubes at once; when the new page is in,
+// the cubes break up and drop out (top first, a little loose), with a brief teal glint, and the band cubes pop back in.
+function bootCover() {
+    let c = document.getElementById("g-boot") as HTMLCanvasElement | null
+    if (!c) { c = document.createElement("canvas"); c.id = "g-boot"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c) }
+    const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
+    const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.fillStyle = "#0A0A09"; ctx.fillRect(0, 0, w, h)
+    ;(c as any).__gT = 0
+}
+function bootDissolve() {
+    const c = document.getElementById("g-boot") as HTMLCanvasElement | null
+    if (!c || (c as any).__gRun) return
+    ;(c as any).__gRun = true
+    const ctx = c.getContext("2d")!, cell = CUBE()
+    const w = c.width / Math.min(2, window.devicePixelRatio || 1), h = c.height / Math.min(2, window.devicePixelRatio || 1)
+    const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), t0 = performance.now()
+    const band = document.getElementById("g-band") as any
+    band && band.__gReplay && band.__gReplay()
+    const frame = (now: number) => {
+        const el = (now - t0) / 1000
+        ctx.clearRect(0, 0, w, h)
+        let left = false
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const at = 0.04 + (y / rows) * 0.3 + hash2(x, y, 61) * 0.36
+            const k = (el - at) / 0.2
+            if (k >= 1) continue
+            left = true
+            if (k <= 0) { ctx.fillStyle = "#0A0A09"; ctx.fillRect(x * cell, y * cell, cell, cell); continue }
+            ctx.fillStyle = k < 0.35 ? `rgba(36, 60, 57, ${1 - k})` : `rgba(10, 10, 9, ${1 - k})`
+            ctx.fillRect(x * cell + 1, y * cell + 1, cell - 1, cell - 1)
+        }
+        if (left && el < 2) requestAnimationFrame(frame)
+        else c.remove()
+    }
+    requestAnimationFrame(frame)
+}
+function setupBoot() {
+    const d = document as any
+    if (d.__gBoot) return
+    d.__gBoot = true
+    // Framer's router handles the click first (window capture) and may already have changed the URL, so the path
+    // is read at pointer-down and relative links are resolved against it.
+    let downPath = location.pathname
+    const mark = () => { downPath = location.pathname }
+    document.addEventListener("pointerdown", mark, true)
+    document.addEventListener("keydown", mark, true)
+    document.addEventListener("click", (e) => {
+        if (reduceMotion() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        const a = (e.target as Element)?.closest?.("a[href]") as HTMLAnchorElement | null
+        if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return
+        let u: URL
+        try { u = new URL(a.getAttribute("href") || "", location.origin + downPath) } catch { return }
+        if (u.origin !== location.origin || u.pathname === downPath) return
+        bootCover()
+        // Break up the cubes once the new page has painted: when the DOM has been quiet for 150ms (at most 1.8s).
+        let quiet: any = 0, done = false
+        const finish = () => { if (done) return; done = true; mo.disconnect(); bootDissolve() }
+        const mo = new MutationObserver(() => { clearTimeout(quiet); quiet = setTimeout(finish, 150) })
+        mo.observe(document.body, { childList: true, subtree: true })
+        quiet = setTimeout(finish, 450)
+        setTimeout(finish, 1800)
+    }, true)
+    window.addEventListener("pageshow", () => document.getElementById("g-boot")?.remove())
+}
+// The very end of the page: cubes thin out and flicker like a signal cutting out ("transmission ended").
+function setupFeedOff() {
+    const f = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="06 Footer"]')).find((e) => e.offsetWidth)
+    if (!f || f.querySelector(":scope > canvas.g-feed")) return
+    const c = document.createElement("canvas")
+    c.className = "g-feed"; c.setAttribute("aria-hidden", "true"); f.prepend(c)
+    const ctx = c.getContext("2d")!, still = reduceMotion()
+    let frame = 0, raf = 0, last = 0, seen = false, w = 0, H = 0, cell = 12, dpr = 1
+    const size = () => {
+        dpr = Math.min(2, window.devicePixelRatio || 1); w = f.clientWidth; const phone = window.innerWidth < 810
+        cell = phone ? 8 : 12; H = phone ? 40 : 64
+        c.width = Math.round(w * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px"
+    }
+    const draw = () => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
+        const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell), off = H - rows * cell
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 1) / rows // 1 at the very bottom
+            const slot = Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
+            const n = hash2(x + slot * 131, y, 51)
+            if (n > Math.pow(t, 1.8) * 0.85) continue
+            const glint = hash2(x + slot * 17, y, 57) < 0.05
+            const a = glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))
+            ctx.fillStyle = glint ? `rgba(168, 230, 217, ${a})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+            ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
+        }
+    }
+    const loop = (now: number) => {
+        raf = 0
+        if (!seen || !c.isConnected) return
+        if (now - last > 80) { last = now; frame++; draw() } // ~12fps reads as static
+        raf = requestAnimationFrame(loop)
+    }
+    size(); draw()
+    if (!still) new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop) }).observe(c)
+    new ResizeObserver(() => { size(); draw() }).observe(f)
+}
+// Cursor chip used by the interlude (same look as the project chip).
+function chipEl(id: string, html: string) {
+    let el = document.getElementById(id)
+    if (!el) { el = document.createElement("div"); el.id = id; el.className = "g-chip"; el.setAttribute("aria-hidden", "true"); el.innerHTML = html; document.body.appendChild(el) }
+    return el
+}
+function chipAt(el: HTMLElement, on: boolean, x: number, y: number) {
+    el.classList.toggle("g-on", on)
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`
+}
+// Hover wash of cubes coming in from both sides (as on the project rows), keeping the given areas clear.
+function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undefined)[]) {
+    const cv = document.createElement("canvas"); cv.className = "g-inter-px"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv)
+    const ctx = cv.getContext("2d")!
+    let P = 0, T = 0, raf = 0
+    const draw = () => {
+        const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+        if (P < 0.002) return
+        const hr = host.getBoundingClientRect()
+        const zones = clear().filter(Boolean).map((r) => [r!.left - hr.left - cell, r!.top - hr.top - cell, r!.right - hr.left + cell, r!.bottom - hr.top + cell])
+        const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell)
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const cx = x * cell + cell / 2, cy = y * cell + cell / 2
+            const d = Math.min(cx, w - cx) / (w / 2)
+            let keep = Math.pow(Math.max(0, 1 - d * 1.15), 1.8) * 1.3 - hash2(x, y, 71) * 0.55
+            for (const z of zones) if (cx > z[0] && cx < z[2] && cy > z[1] && cy < z[3]) keep -= 0.9
+            if (keep <= 0) continue
+            const local = clamp01((P * 1.35 - d * 0.85 - hash2(x, y, 73) * 0.15) / 0.3)
+            if (local <= 0) continue
+            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${0.12 * local})` : `rgba(244, 243, 238, ${((0.025 + keep * 0.06) * local).toFixed(3)})`
+            ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1)
+        }
+    }
+    const tick = () => {
+        P += (T - P) * 0.1
+        if (Math.abs(T - P) < 0.004) P = T
+        draw()
+        raf = P === T ? 0 : requestAnimationFrame(tick)
+    }
+    return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
+}
+// Batch C: the interlude before the folders ("03 Shelf"). About one screen tall: the page breaks into cubes and
+// falls into a dark space, a slow gallery of website shots runs through the middle, then cubes lead back out.
+const SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
+    "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
+const SHOTS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14"/><path d="M3 8h18"/><rect x="6" y="11" width="5" height="4" fill="currentColor" stroke="none"/></svg>`
+function setupInterlude() {
+    const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
+    if (!shelf || !shelf.parentElement) return
+    let sec = document.querySelector<HTMLElement>(".g-inter")
+    if (sec && sec.nextElementSibling === shelf) return
+    if (!sec) {
+        sec = document.createElement("section")
+        sec.className = "g-inter"
+        const a = document.createElement("a")
+        a.className = "g-inter-link"; a.href = "/work#shots"; a.setAttribute("aria-label", "View shots: screens we’ve designed and shipped")
+        const imgs = (o: number[]) => o.map((i) => `<img src="${SHOTS[i]}" alt="" loading="lazy" decoding="async" draggable="false">`).join("")
+        const r1 = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4], r2 = [3, 1, 4, 0, 2, 3, 1, 4, 0, 2] // each half outruns a wide screen
+        a.innerHTML = `<div class="g-inter-row" aria-hidden="true">${imgs(r1)}${imgs(r1)}</div><div class="g-inter-row g-r2" aria-hidden="true">${imgs(r2)}${imgs(r2)}</div>` +
+            `<div class="g-inter-cap"><span>Shots</span><p>Screens we’ve designed and shipped</p><em>View shots →</em></div>`
+        sec.appendChild(a)
+        const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        if (fine) {
+            const cap = a.querySelector(".g-inter-cap") as HTMLElement
+            const wash = reduceMotion() ? null : cubeWash(a, 20, () => [cap.getBoundingClientRect()])
+            const chip = chipEl("g-ichip", `${SHOTS_ICON}View shots<b>→</b>`)
+            a.addEventListener("pointerenter", (e) => { wash && wash(1); chipAt(chip, true, e.clientX, e.clientY) })
+            a.addEventListener("pointermove", (e) => chipAt(chip, true, e.clientX, e.clientY))
+            a.addEventListener("pointerleave", (e) => { wash && wash(0); chipAt(chip, false, e.clientX, e.clientY) })
+        }
+    }
+    shelf.before(sec)
+    pixelPanel(sec, [10, 10, 9], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE())
+}
+let gPath = ""
+function onRouteChange() {
+    if (gPath === location.pathname) return
+    const first = !gPath
+    gPath = location.pathname
+    if (first) return
+    const band = document.getElementById("g-band") as any
+    band && band.__gReplay && band.__gReplay()
+}
 function setupPhotoHover() {
     const lede = document.querySelector('[data-framer-name="Lede"]')
     if (!lede) return
@@ -1762,13 +2044,15 @@ function setupFX() {
         // Desktop: rails at 20/40/60/80%. Phone: two near the middle, two on the edges (half in, half off screen).
         const centre = phone ? [0, 0.36, 0.64, 1][i] : 0.2 + 0.2 * i
         const band = phone ? w * 0.3 : w * 0.2
-        const cell = Math.max(30, Math.min(84, band / 3.4))
+        // 4 Dec: every turn sits on the cube grid (multiples of the cube size), so the lines run along cube seams.
+        const C = CUBE()
+        const cell = Math.max(2, Math.round(Math.max(30, Math.min(84, band / 3.4)) / C)) * C
         const cols = Math.max(3, Math.round(band / cell))
-        const rows = Math.max(4, Math.round(h / cell) + 1)
-        const stepY = h / (rows - 1)
-        const x0 = w * centre - ((cols - 1) * cell) / 2
-        let pts = maze(cols, rows, Math.floor(cols / 2), rng((Math.random() * 2 ** 31) | 0)).map(([c, r]) => [x0 + c * cell, r * stepY])
-        if (i % 2 === 1) pts = pts.map(([x, y]) => [x, h - y]) // rails 2 and 4 travel from the bottom up
+        const rows = Math.max(4, Math.ceil(h / cell) + 1)
+        const stepY = cell
+        const x0 = Math.round((w * centre - ((cols - 1) * cell) / 2) / C) * C + 0.5
+        let pts = maze(cols, rows, Math.floor(cols / 2), rng((Math.random() * 2 ** 31) | 0)).map(([c, r]) => [x0 + c * cell, r * stepY + 0.5])
+        if (i % 2 === 1) pts = pts.map(([x, y]) => [x, (rows - 1) * stepY + 1 - y]) // rails 2 and 4 travel from the bottom up
         const keep = pts.filter((p, k) => k === 0 || k === pts.length - 1 ||
             !((pts[k - 1][0] === p[0] && p[0] === pts[k + 1][0]) || (pts[k - 1][1] === p[1] && p[1] === pts[k + 1][1])))
         return keep.map((p, k) => `${k ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")
@@ -1928,6 +2212,11 @@ function setupFX() {
     setupRows()
     setupFooterEdge()
     setupStatus()
+    setupBand()
+    setupBoot()
+    setupFeedOff()
+    setupInterlude()
+    onRouteChange()
 
     // CMS lists and page changes add layers after first paint: re-run (debounced).
     if (!watcher && typeof MutationObserver !== "undefined") {
@@ -1943,6 +2232,10 @@ function setupFX() {
                 setupRows()
                 setupFooterEdge()
                 setupStatus()
+                setupBand()
+                setupFeedOff()
+                setupInterlude()
+                onRouteChange()
                 gridUpdate && gridUpdate()
             }, 120)
         })
