@@ -61,7 +61,7 @@ function useWash(host: HTMLElement | null, on: boolean, clear: () => (Element | 
                 if (keep <= 0) continue
                 const local = Math.min(1, Math.max(0, (s.P * 1.35 - d * 1.1 - hash(x, y, 5) * 0.15) / 0.3))
                 if (local <= 0) continue
-                ctx.fillStyle = hash(x, y, 7) < 0.07 ? `rgba(168, 230, 217, ${0.14 * local})` : `rgba(244, 243, 238, ${((0.03 + keep * 0.07) * local).toFixed(3)})`
+                ctx.fillStyle = hash(x, y, 7) < 0.07 ? `rgba(168, 230, 217, ${(0.22 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.05 + keep * 0.13) * local).toFixed(3)})`
                 ctx.fillRect(ox + x * CELL, oy + y * CELL, CELL - 1, CELL - 1)
             }
         }
@@ -94,7 +94,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
     const [el, setEl] = useState<HTMLAnchorElement | null>(null)
     const icon = useRef<HTMLDivElement | null>(null), text = useRef<HTMLDivElement | null>(null)
     const open = fine && hover
-    useWash(fine && !reduce ? el : null, open, () => [icon.current, text.current])
+    useWash(fine && !reduce ? el : null, open, () => [icon.current, text.current, el && el.querySelector(".g-fbd")])
     const breakdown = f.breakdown || BREAKDOWN[(f.title || "").trim().toLowerCase()] || ""
     const showBreak = breakdown && (open || !fine)
     return (
@@ -106,13 +106,24 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
             className="g-fcard"
             style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: compact ? 10 : 16,
-                padding: compact ? "44px 14px 16px" : "64px 22px 24px", borderRadius: 0, minWidth: 0, textAlign: "left",
+                padding: compact ? "70px 14px 16px" : "88px 22px 24px", borderRadius: 0, minWidth: 0, textAlign: "left",
                 border: "1px solid rgba(244,243,238," + (open ? "0.22" : "0.1") + ")", textDecoration: "none", color: "inherit",
                 background: open ? "rgba(244,243,238,0.03)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
             <span aria-hidden="true" style={{ position: "absolute", top: compact ? 12 : 18, right: compact ? 12 : 18, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
                 color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
                 transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
+            {breakdown ? (
+                <div aria-hidden="true" className="g-fbd" style={{ position: "absolute", zIndex: 1, top: compact ? 12 : 18, left: compact ? 14 : 22, right: compact ? 36 : 56,
+                    display: "flex", flexWrap: "wrap", gap: compact ? "3px 10px" : "4px 14px", font: `400 ${compact ? 9.5 : 10.5}px/1.25 'Geist Mono', monospace`,
+                    letterSpacing: ".06em", textTransform: "uppercase", color: "#A3A29C", opacity: showBreak ? 1 : 0,
+                    transform: showBreak || reduce ? "none" : "translateY(-4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
+                    {breakdown.split("·").map((b, j) => {
+                        const m = b.trim().match(/^(.*?)\s*(\d+)?$/)
+                        return <span key={j} style={{ whiteSpace: "nowrap" }}>{m ? m[1] : b.trim()}{m && m[2] ? <b style={{ color: "#F4F3EE", fontWeight: 500, marginLeft: 6 }}>{m[2]}</b> : null}</span>
+                    })}
+                </div>
+            ) : null}
             <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
             <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 6, maxWidth: "100%" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -128,16 +139,6 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                 ) : (
                     <span style={{ font: `400 ${compact ? 12.5 : 14}px/1.3 'Nunito', sans-serif`, color: "#85847E" }}>{f.meta}</span>
                 )}
-                {breakdown ? (
-                    <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4, font: `400 ${compact ? 10 : 11}px/1.25 'Geist Mono', monospace`,
-                        letterSpacing: ".06em", textTransform: "uppercase", color: "#A3A29C", opacity: showBreak ? 1 : 0,
-                        transform: showBreak || reduce ? "none" : "translateY(-4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
-                        {breakdown.split("·").map((b, j) => {
-                            const m = b.trim().match(/^(.*?)\s*(\d+)?$/)
-                            return <span key={j}>{m ? m[1] : b.trim()}{m && m[2] ? <b style={{ color: "#F4F3EE", fontWeight: 500, marginLeft: 8 }}>{m[2]}</b> : null}</span>
-                        })}
-                    </div>
-                ) : null}
             </div>
         </a>
     )

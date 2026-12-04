@@ -680,7 +680,7 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 ${N("04 About")} { position: relative !important; }
 ${N("04 About")} > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 ${N("04 About")} > *:not(canvas) { position: relative; z-index: 1; }
-html[data-g-about] ${N("04 About")} { padding-top: 112px !important; padding-bottom: 112px !important; }
+html[data-g-about] ${N("04 About")} { padding-top: 64px !important; padding-bottom: 64px !important; }
 [data-g-studio] { display: none !important; }
 .g-studio { display: flex; flex-direction: column; gap: 36px; width: 100%; box-sizing: border-box; margin-top: 40px; }
 .g-sp { margin: 0; max-width: 34ch; font: 300 clamp(22px, 2.1vw, 32px)/1.35 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; text-wrap: pretty; }
@@ -691,7 +691,7 @@ html[data-g-about] ${N("04 About")} { padding-top: 112px !important; padding-bot
   transition: color .3s ease, background-size .3s ease; } /* one continuous line under the split words */
 .g-sp-cta a:hover { color: #F4F3EE; background-image: linear-gradient(#F4F3EE, #F4F3EE); }
 .g-aw { display: inline-block; }
-@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 72px !important; padding-bottom: 72px !important; } }
+@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 40px !important; padding-bottom: 40px !important; } }
 ${N("01 Hero")} > *:not(${N("About toggle")}) { transition: filter .7s ${EASE}, opacity .7s ${EASE}; }
 html[data-g-about] ${N("01 Hero")} > *:not(${N("About toggle")}) { filter: blur(3px); opacity: .6; }
 html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
@@ -699,14 +699,14 @@ html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
 /* 4 Dec: sharp edges everywhere (buttons, nav pills, status tags, folders, chips) */
 *, *::before, *::after { border-radius: 0 !important; }
 
-/* 4 Dec: the status tags (music above "Creating") sit in the nav, right of the logo, bottom-aligned with it (placeStatus) */
+/* 5 Dec: the status tags ("Creating", then the music tag on the same line) sit in the nav, right of the logo, bottom-aligned with it (placeStatus) */
 html[data-g-status] ${N("Status row")} { position: fixed !important; z-index: 21; left: var(--g-st-x, 0); top: var(--g-st-y, 0); transform: translateY(-100%);
-  flex-direction: column-reverse !important; align-items: flex-start !important; gap: 4px !important; width: auto !important; margin: 0 !important;
+  flex-direction: row !important; align-items: center !important; gap: 6px !important; width: auto !important; margin: 0 !important;
   transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}; }
 html[data-g-status] ${N("Status row")} > * { height: 23px !important; min-height: 23px !important; }
 html[data-g-status] ${N("Status row")} .g-np { height: 23px; min-height: 23px; max-height: 23px; }
 @media (max-width: 809px) {
-  html[data-g-status] ${N("Status row")} { gap: 3px !important; }
+  html[data-g-status] ${N("Status row")} { gap: 4px !important; }
   html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 19px !important; min-height: 19px !important; max-height: 19px; }
   html[data-g-status] ${N("Status row")} * { font-size: 10px !important; }
 }
@@ -722,7 +722,7 @@ html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :first-chi
 ${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visible { border-radius: 0 !important; }
 
 /* 4 Dec, batch B: cube band at the top of the page, page-switch cubes, feed-off at the very bottom. */
-#g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; mix-blend-mode: overlay; }
+#g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
 #g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; }
 ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 /* Batch C: the interlude before the folders. Page, cubes into a dark space (20%), gallery (60%), cubes back out (20%). */
@@ -741,7 +741,7 @@ ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; widt
 .g-inter-cap span { font: 400 11px/1 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #A3A29C; }
 .g-inter-cap p { margin: 0; font: 300 clamp(20px, 1.9vw, 28px)/1.2 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; }
 .g-inter-cap em { font: 400 13px/1 Outfit, sans-serif; font-style: normal; color: #A3A29C; margin-top: 4px; }
-.g-inter-px { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
+.g-inter-px { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
 @media (hover: hover) and (pointer: fine) { .g-inter-link, .g-inter-link * { cursor: none !important; } .g-inter-cap em { display: none; } }
 @media (max-width: 809px) { .g-inter { height: 92vh; min-height: 520px; } .g-inter-row { height: 17vh; gap: 10px; } .g-inter-link { gap: 10px; } .g-inter-cap { left: 16px; padding: 14px 16px 16px; } }
 @media (prefers-reduced-motion: reduce) { .g-inter-row { animation: none; } }
@@ -945,7 +945,10 @@ function renderStudio(): HTMLElement | null {
     let hide: HTMLElement = st // the outermost wrapper inside the section that holds only the statement
     for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
-    pixelPanel(sec, [12, 18, 17], window.innerWidth < 810 ? 56 : 96, window.innerWidth < 810 ? 12 : 16)
+    // 5 Dec: the panel uses the hover style (light cubes in from the edges, text kept clear) instead of a dark block.
+    const S = sec as any
+    if (!S.__gWash) S.__gWash = cubeWash(sec, window.innerWidth < 810 ? 12 : 16, () =>
+        Array.from(sec.querySelectorAll<HTMLElement>(".g-sp, .g-sp-cta, [data-framer-name='About']")).map((e) => e.getBoundingClientRect()), 0.45)
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -953,6 +956,8 @@ function playAboutWords(open: boolean) {
     if (typeof document === "undefined") return
     aboutAnims.forEach((a) => a.cancel()); aboutAnims = []
     const st = renderStudio()
+    const wash = st && (st as any).__gWash
+    wash && wash(open ? 1 : 0)
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1532,15 +1537,14 @@ function setupBand() {
             const t = (y + 0.5) / rows
             const keep = Math.pow(1 - t, 1.35) * 1.25 - hash2(x, y, 31) * 0.6
             if (keep <= 0) continue
-            const dark = hash2(x, y, 33) < 0.45
-            let a = dark ? 0.1 + keep * 0.32 : 0.05 + keep * 0.22
+            let a = 0.03 + keep * 0.1 // 5 Dec: light cubes only, low contrast
             const at = 0.1 + y * 0.05 + hash2(x, y, 35) * 0.7
             const k = still ? 1 : clamp01((el - at) / 0.24)
             if (k < 1) busy = true
             if (k <= 0) continue
             if (!still && hash2(x, y, 37) < 0.09) a *= 0.55 + 0.45 * Math.sin(el * (0.7 + hash2(x, y, 39) * 1.3) + hash2(x, y, 41) * 6.28)
             a *= k
-            ctx.fillStyle = k < 1 ? `rgba(168, 230, 217, ${Math.min(1, a * 1.8).toFixed(3)})` : dark ? `rgba(0, 0, 0, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+            ctx.fillStyle = k < 1 || hash2(x, y, 33) < 0.06 ? `rgba(168, 230, 217, ${Math.min(1, a * 1.8).toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
             ctx.fillRect(x * cell + 1, y * cell + 1, cell - 1, cell - 1)
         }
         return busy
@@ -1673,29 +1677,32 @@ function chipAt(el: HTMLElement, on: boolean, x: number, y: number) {
     el.classList.toggle("g-on", on)
     el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`
 }
-// Hover wash of cubes coming in from both sides (as on the project rows), keeping the given areas clear.
-function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undefined)[]) {
+// The hover style shared with the folders: light cubes coming in from all four edges, square cells of one size on every
+// side, thinning toward the middle; the given areas stay clear. Returns a setter for the target (0 = off, 1 = on).
+function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undefined)[], depth = 1) {
     const cv = document.createElement("canvas"); cv.className = "g-inter-px"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv)
     const ctx = cv.getContext("2d")!
     let P = 0, T = 0, raf = 0
     const draw = () => {
         const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+        if (!w || !h) return
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
         if (P < 0.002) return
         const hr = host.getBoundingClientRect()
-        const zones = clear().filter(Boolean).map((r) => [r!.left - hr.left - cell, r!.top - hr.top - cell, r!.right - hr.left + cell, r!.bottom - hr.top + cell])
-        const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell)
+        const zones = clear().filter(Boolean).map((r) => [r!.left - hr.left - 6, r!.top - hr.top - 6, r!.right - hr.left + 6, r!.bottom - hr.top + 6])
+        const cols = Math.floor(w / cell), rows = Math.floor(h / cell)
+        const ox = (w - cols * cell) / 2, oy = (h - rows * cell) / 2, half = Math.min(w, h) / 2
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-            const cx = x * cell + cell / 2, cy = y * cell + cell / 2
-            const d = Math.min(cx, w - cx) / (w / 2)
-            let keep = Math.pow(Math.max(0, 1 - d * 1.15), 1.8) * 1.3 - hash2(x, y, 71) * 0.55
-            for (const z of zones) if (cx > z[0] && cx < z[2] && cy > z[1] && cy < z[3]) keep -= 0.9
+            const cx = ox + x * cell + cell / 2, cy = oy + y * cell + cell / 2
+            const d = Math.min(cx, w - cx, cy, h - cy) / half
+            let keep = Math.pow(Math.max(0, 1 - (d * 1.5) / depth), 1.6) * 1.3 - hash2(x, y, 71) * 0.55 // depth < 1 keeps the cubes nearer the edges
+            for (const z of zones) if (cx > z[0] && cx < z[2] && cy > z[1] && cy < z[3]) keep = -1
             if (keep <= 0) continue
-            const local = clamp01((P * 1.35 - d * 0.85 - hash2(x, y, 73) * 0.15) / 0.3)
+            const local = clamp01((P * 1.35 - d * 1.1 - hash2(x, y, 73) * 0.15) / 0.3)
             if (local <= 0) continue
-            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${0.12 * local})` : `rgba(244, 243, 238, ${((0.025 + keep * 0.06) * local).toFixed(3)})`
-            ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1)
+            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${(0.22 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.05 + keep * 0.13) * local).toFixed(3)})`
+            ctx.fillRect(ox + x * cell, oy + y * cell, cell - 1, cell - 1)
         }
     }
     const tick = () => {
@@ -1704,6 +1711,7 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
         draw()
         raf = P === T ? 0 : requestAnimationFrame(tick)
     }
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!raf) draw() }).observe(host)
     return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
 }
 // Batch C: the interlude before the folders ("03 Shelf"). About one screen tall: the page breaks into cubes and
@@ -1729,7 +1737,7 @@ function setupInterlude() {
         const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
         if (fine) {
             const cap = a.querySelector(".g-inter-cap") as HTMLElement
-            const wash = reduceMotion() ? null : cubeWash(a, 20, () => [cap.getBoundingClientRect()])
+            const wash = reduceMotion() ? null : cubeWash(a, 12, () => [cap.getBoundingClientRect()])
             const chip = chipEl("g-ichip", `${SHOTS_ICON}View shots<b>→</b>`)
             a.addEventListener("pointerenter", (e) => { wash && wash(1); chipAt(chip, true, e.clientX, e.clientY) })
             a.addEventListener("pointermove", (e) => chipAt(chip, true, e.clientX, e.clientY))

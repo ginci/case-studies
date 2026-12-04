@@ -836,3 +836,10 @@ Batch A went live with this publish too.
 - Still on Gift: set the home Work list Limit to 5 in Framer. Open question: should "More about me" become "About the studio"?
 
 - 4 Dec (later): the About button text "More about me" now reads "The studio". Changed in the Framer project (text layer DTigWzyFK, inside the button component), not published yet. Layer names are unchanged, so the CSS still applies.
+
+## 5 Dec 2026: hover-style cubes everywhere (uploaded, not published)
+- Status tags now sit on one line next to the logo: "Creating", then the music tag.
+- The studio panel (opened from the About button) has less padding: 64px (40px on phones). Its dark pixel block is replaced by the shared hover wash: light cubes in from the edges, with the text kept clear. It fades in on open and out on close (`sec.__gWash`, depth 0.45).
+- Top band: light cubes only, at low contrast (screen blend), with a few mint glints.
+- `cubeWash(host, cell, clear, depth)` is now the folder hover style: all four edges, square cells, lighter (alpha .05–.18). The interlude hover uses it with 12px cells. The folders' own wash is lighter to match.
+- Folders: the breakdown sits at the top-left of the card, beside the ↗. The card top padding is 88px (70px compact), so the fanned-out cards clear it.
