@@ -805,3 +805,15 @@ Inspired by lanrefadire.com (patterns recreated in our own code and visual langu
 - **Hero while the About is open:** its content softens (blur 3px, opacity .6). The "More about me" button stays sharp, and the Gift tag hides.
 - Preview tip: the live script rewrites `#ginci-site-css` when the toggle is clicked, so for previews add a separate style tag at the end of `<body>`.
 - **3 Dec: PUBLISHED (deploy c8213e4ee)** phases 1 and 2, checked live on desktop and iPhone 13 with no page errors. After that, `setupRows` ignores `?query`/`#hash` in row links (uploaded, goes out with the next publish).
+
+## 4 Dec 2026: batch A (uploaded, NOT published)
+- **Shapes:** sharp edges everywhere (`* { border-radius: 0 !important }`).
+- **Margins:** `--g-m` = 120px on desktop. The nav pills sit exactly on the margins (`--g-pill-w = pw - 2m`). Project rows add 40px of inner padding.
+- **Project rows:**
+  - The arrow is gone. Titles are `clamp(28px, 3.3vw, 50px)`, weight 300.
+  - `ROW_META` is now `[year, industry]`, rendered under the title: the year (`<b>`), with the industry wrapping under it.
+  - The wash comes in from both top corners across the full width. The title's text box (measured with a Range) stays clear.
+- **Cursor chip:** sharp, 14px, with a blinking eye SVG (`.g-lid`, `g-blink`). Its phrase rotates per row: See what we did / Take a closer look / Read the case study / See how we did it.
+- **Status tags:** `placeStatus()` pins the Status row next to the logo pill (fixed). Music sits above "Creating", bottom-aligned with the logo. Each tag is 23px (19 on phones). `sizeHeroPhoto` now anchors the photo to the headline.
+- **Footer:** the pixel edge is 240px (120 on phones).
+- **Home list, 5th project:** the item limit isn't in the API. Set it in Framer: home "Work list" collection → Limit 5.

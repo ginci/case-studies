@@ -510,7 +510,7 @@ html[data-g-scrolled] #g-topblur { opacity: 1; }
    Full-width sections get it as padding, so backgrounds stay full-bleed. Below 1200px the canvas paddings apply.
    The resting nav keeps max-width 100% (not "none") so its width animates to the pill. */
 @media (min-width: 1200px) {
-  :root { --g-m: max(64px, calc((100vw - 1200px) / 2 + 64px)); }
+  :root { --g-m: 120px; } /* 4 Dec: 120px from both edges (was centred, 184 at 1440) */
   ${N("Page content column")} { max-width: none !important; }
   ${N("Page content column")} > :not([data-framer-name^="Background"]):not(${N("Nav (fixed)")}),
   ${N("Case study page")} > :not([data-framer-name^="Background"]):not(${N("Nav (fixed)")}),
@@ -644,32 +644,35 @@ html[data-g-scrolled] ${N("Nav (fixed)")} > :last-child { padding: 6px !importan
 
 /* Project rows: no numbers, lighter and a little larger, taller, running edge to edge */
 ${ROW} ${N("Num")} { display: none !important; }
-${ROW} ${N("Name")} p { font-weight: 300 !important; font-size: clamp(24px, 2.6vw, 38px) !important; letter-spacing: -0.012em !important; line-height: 1.15 !important; }
+${ROW} ${N("Arrow")} { display: none !important; }
+${ROW} ${N("Name")} p { font-weight: 300 !important; font-size: clamp(28px, 3.3vw, 50px) !important; letter-spacing: -0.012em !important; line-height: 1.15 !important; }
 ${ROW} { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important;
-  padding-left: calc(50vw - 50%) !important; padding-right: calc(50vw - 50%) !important; padding-top: 44px !important; padding-bottom: 44px !important;
+  padding-left: calc(50vw - 50% + 40px) !important; padding-right: calc(50vw - 50% + 40px) !important; padding-top: 44px !important; padding-bottom: 44px !important;
   border-radius: 0 !important; isolation: isolate; }
 ${ROW}::after { left: 0 !important; right: 0 !important; }
 ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 @media (max-width: 809px) { ${ROW} { padding-top: 26px !important; padding-bottom: 26px !important; } }
 /* year · industry: appears beside the title on hover (always shown on touch screens) */
-.g-row-meta { display: inline-block; margin-left: 18px; vertical-align: .55em; font: 400 11px/1 "Geist Mono", ui-monospace, monospace !important;
-  letter-spacing: .08em !important; text-transform: uppercase; color: #A3A29C !important; white-space: nowrap;
-  opacity: 0; transform: translateX(-8px); transition: opacity .45s ${EASE}, transform .55s ${EASE}; }
-@media not all and (hover: hover) and (pointer: fine) { .g-row-meta { display: block; margin: 8px 0 0; opacity: 1; transform: none; vertical-align: 0; } }
+.g-row-meta { display: flex; flex-direction: column; gap: 6px; margin: 14px 0 0 !important; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace !important;
+  letter-spacing: .08em !important; text-transform: uppercase; color: #A3A29C !important;
+  opacity: 0; transform: translateY(-6px); transition: opacity .45s ${EASE}, transform .55s ${EASE}; }
+.g-row-meta b { font-weight: 400; color: #F4F3EE !important; } /* the year first, the industry wraps under it */
+@media not all and (hover: hover) and (pointer: fine) { .g-row-meta { opacity: 1; transform: none; margin-top: 10px; } }
 /* pixel wash: cubes come in from the top-right corner and settle into a faint, blended surface */
 .g-row-px { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; mix-blend-mode: screen; }
 @media (hover: hover) and (pointer: fine) {
   ${ROW}, ${ROW} * { cursor: none !important; }
   ${ROW}:hover, ${ROW}:focus-visible { background-color: transparent !important; }
-  ${ROW} ${N("Arrow")} { opacity: 0; transform: translate(-14px, 6px) !important; transition: opacity .4s ${EASE} .08s, transform .6s ${EASE} .08s !important; }
-  ${ROW}:hover ${N("Arrow")} { opacity: 1; transform: none !important; }
   ${ROW}:hover .g-row-meta { opacity: 1; transform: none; transition-delay: .1s; }
 }
 /* cursor: a rounded "See what we did" chip follows the pointer over projects */
 #g-preview { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 18px 12px 14px; border-radius: 999px; background: #F4F3EE; color: #121211; white-space: nowrap;
-  font: 500 13px/1 Outfit, sans-serif; letter-spacing: .01em; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); will-change: transform, opacity; }
-#g-preview i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+  padding: 12px 18px 12px 14px; background: #F4F3EE; color: #121211; white-space: nowrap;
+  font: 500 14px/1 Outfit, sans-serif; letter-spacing: .01em; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); will-change: transform, opacity; }
+#g-preview svg { width: 18px; height: 18px; flex: 0 0 18px; overflow: visible; }
+#g-preview .g-lid { transform-box: fill-box; transform-origin: 50% 50%; animation: g-blink 3.6s ease-in-out infinite; }
+@keyframes g-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.08); } } /* a quick blink every few seconds */
+@media (prefers-reduced-motion: reduce) { #g-preview .g-lid { animation: none; } }
 #g-preview b { font-weight: 500; font-size: 15px; line-height: 1; }
 
 /* About becomes the studio: a panel with pixel-torn top and bottom edges; paragraphs alternate left and right; the hero
@@ -692,6 +695,21 @@ html[data-g-about] ${N("04 About")} { padding-top: 112px !important; padding-bot
 ${N("01 Hero")} > *:not(${N("About toggle")}) { transition: filter .7s ${EASE}, opacity .7s ${EASE}; }
 html[data-g-about] ${N("01 Hero")} > *:not(${N("About toggle")}) { filter: blur(3px); opacity: .6; }
 html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
+
+/* 4 Dec: sharp edges everywhere (buttons, nav pills, status tags, folders, chips) */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* 4 Dec: the status tags (music above "Creating") sit in the nav, right of the logo, bottom-aligned with it (placeStatus) */
+html[data-g-status] ${N("Status row")} { position: fixed !important; z-index: 21; left: var(--g-st-x, 0); top: var(--g-st-y, 0); transform: translateY(-100%);
+  flex-direction: column-reverse !important; align-items: flex-start !important; gap: 4px !important; width: auto !important; margin: 0 !important;
+  transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}; }
+html[data-g-status] ${N("Status row")} > * { height: 23px !important; min-height: 23px !important; }
+html[data-g-status] ${N("Status row")} .g-np { height: 23px; min-height: 23px; max-height: 23px; }
+@media (max-width: 809px) {
+  html[data-g-status] ${N("Status row")} { gap: 3px !important; }
+  html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 19px !important; min-height: 19px !important; max-height: 19px; }
+  html[data-g-status] ${N("Status row")} * { font-size: 10px !important; }
+}
 
 /* Footer: black on every page, entered through a pixel edge (cubes dissolve the page into it); square button */
 ${N("06 Footer")} { background-color: #0A0A09 !important; overflow: visible !important; }
@@ -1106,8 +1124,9 @@ export function withMobileMenu(Component: any): ComponentType {
 // its accent (Accent swatch), its name, and its Preview image (Preview swatch).
 // Rows without a Preview image show a placeholder card in the project colour.
 // Rendered into <body>, so it isn't clipped by the Work section.
-type PreviewData = { color: string; label: string; src: string | null }
+type PreviewData = { color: string; label: string; src: string | null; phrase?: string }
 
+const CHIP_PHRASES = ["See what we did", "Take a closer look", "Read the case study", "See how we did it"] // one per project, in turn
 function rowData(row: Element): PreviewData {
     const color =
         getComputedStyle(row as HTMLElement).getPropertyValue("--g-accent").trim() ||
@@ -1119,6 +1138,7 @@ function rowData(row: Element): PreviewData {
     return {
         color,
         label: (name && name.textContent ? name.textContent : "").trim(),
+        phrase: CHIP_PHRASES[Math.max(0, Array.from(document.querySelectorAll('[data-framer-name^="Row / "]')).filter((r) => (r as HTMLElement).offsetWidth).indexOf(row)) % CHIP_PHRASES.length],
         src: img ? img.currentSrc || img.src : null,
     }
 }
@@ -1235,8 +1255,10 @@ export function withFollowPreview(Component: any): ComponentType {
                     transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`,
                     transition: reduce ? "opacity .2s ease" : `opacity .3s ease, transform .38s cubic-bezier(0.16, 1, 0.3, 1)`,
                 }}>
-                <i style={{ background: data?.color || "#121211" }} />
-                See what we did
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">
+                    <g className="g-lid"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none" /></g>
+                </svg>
+                {data?.phrase || CHIP_PHRASES[0]}
                 <b>→</b>
             </div>,
             document.body
@@ -1295,7 +1317,7 @@ let giftTag: HTMLElement | null = null, giftTarget: HTMLElement | null = null
 // Desktop hero photo: from the top of the screen down to just above the "Creating" / listening tags (only its torn edge reaches them).
 function sizeHeroPhoto() {
     const hero = [...document.querySelectorAll('[data-framer-name="01 Hero"]')].find((e) => e.getBoundingClientRect().width) as HTMLElement | undefined
-    const row = hero?.querySelector('[data-framer-name="Status row"]')
+    const row = hero?.querySelector('[data-framer-name^="Headline"]') // the status row moved to the nav; the photo stops above the headline
     if (!hero || !row || !hero.querySelector('[data-framer-name="Hero portrait"]')) return
     const h = row.getBoundingClientRect().top - hero.getBoundingClientRect().top + 16 // + nav height is added in CSS
     if (h > 0) document.documentElement.style.setProperty("--g-photo-h", Math.round(h) + "px")
@@ -1309,9 +1331,9 @@ function placeGiftTag() {
 }
 
 // ---------- 3 Dec redesign, phase 1: project rows (year · industry, pixel wash) and the footer's pixel edge ----------
-const ROW_META: Record<string, string> = { // year · industry, from the Projects CMS (Industry) and Gift (years)
-    tranzakt: "2026 · B2B fintech", dado: "2023 · Food delivery", "9mobile": "2024 · Telecoms",
-    nsia: "2023 · Agriculture supply chain", contentscribe: "2024 · AI creator tools", mobile: "Mobile product design",
+const ROW_META: Record<string, [string, string]> = { // [year, industry]: industry from the Projects CMS, years from Gift
+    tranzakt: ["2026", "B2B fintech"], dado: ["2023", "Food delivery"], "9mobile": ["2024", "Telecoms"],
+    nsia: ["2023", "Agriculture supply chain"], contentscribe: ["2024", "AI creator tools"], mobile: ["", "Mobile product design"],
 }
 const hash2 = (x: number, y: number, k: number) => { let h = Math.imul(x * 374761393 + y * 668265263 + k * 2246822519, 3266489917); h ^= h >>> 15; h = Math.imul(h, 668265263); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 }
 function setupRows() {
@@ -1321,7 +1343,11 @@ function setupRows() {
         const slug = ((row.getAttribute("href") || "").split(/[?#]/)[0].split("/").filter(Boolean).pop() || "").toLowerCase()
         const p = row.querySelector('[data-framer-name="Name"] p')
         if (p && ROW_META[slug] && !p.querySelector(".g-row-meta")) {
-            const m = document.createElement("span"); m.className = "g-row-meta"; m.textContent = ROW_META[slug]; p.appendChild(m)
+            const [yr, ind] = ROW_META[slug]
+            const m = document.createElement("span"); m.className = "g-row-meta"
+            if (yr) { const b = document.createElement("b"); b.textContent = yr; m.appendChild(b) }
+            const i = document.createElement("span"); i.textContent = ind; m.appendChild(i)
+            p.appendChild(m)
         }
         if (!fine || reduce || (row as any).__gPx) continue
         ;(row as any).__gPx = true
@@ -1334,10 +1360,17 @@ function setupRows() {
             if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr) }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
             if (P <= 0.001) return
-            const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL), maxD = Math.hypot(cols, rows * 2.2)
+            const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL), maxD = Math.hypot(cols / 2, rows * 2.2)
+            // the title (and its year / industry) stays clear: cubes thin out to nothing inside its box
+            const nm = row.querySelector('[data-framer-name="Name"] p') as HTMLElement | null, rr = row.getBoundingClientRect()
+            let tb: DOMRect | null = null
+            if (nm) { const rg = document.createRange(); rg.selectNodeContents(nm); const meta = nm.querySelector(".g-row-meta"); if (meta) rg.setEndBefore(meta); tb = rg.getBoundingClientRect() }
+            const tx0 = tb ? (tb.left - rr.left) / CELL - 2 : -1, tx1 = tb ? (tb.right - rr.left) / CELL + 3 : -1
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-                const d = Math.hypot(cols - 1 - x, y * 2.2) / maxD // 0 at the top-right corner
-                const keep = Math.pow(Math.max(0, 1 - d * 1.35), 2.2) * 1.3 - hash2(x, y, 7) * 0.55 // dense near the corner, thinning out to the left
+                const d = Math.min(Math.hypot(cols - 1 - x, y * 2.2), Math.hypot(x, y * 2.2)) / maxD // 0 at both top corners
+                let keep = Math.pow(Math.max(0, 1 - d * 1.15), 1.8) * 1.3 - hash2(x, y, 7) * 0.55
+                if (x > tx0 && x < tx1) keep -= 0.9 // leave the product name free
+                else if (x > tx0 - 3 && x < tx1 + 4) keep -= 0.35 // dense near the corner, thinning out to the left
                 if (keep <= 0) continue
                 const local = Math.min(1, Math.max(0, (P * 1.35 - d * 0.85 - hash2(x, y, 3) * 0.15) / 0.3)) // the wave travels from the corner
                 if (local <= 0) continue
@@ -1409,9 +1442,29 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
     paint()
     if (!(c as any).__gRO) { const ro = new ResizeObserver(paint); ro.observe(host); (c as any).__gRO = ro }
 }
+// 4 Dec: the status tags move up next to the logo pill (stacked, bottom-aligned with it).
+function placeStatus() {
+    const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
+    const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
+    const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
+    if (!nav || !row || !logo) return
+    const r = logo.getBoundingClientRect(), html = document.documentElement
+    html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(r.bottom) + "px")
+    html.setAttribute("data-g-status", "")
+}
+let statusRun = false
+function setupStatus() {
+    placeStatus()
+    if (statusRun) return
+    statusRun = true
+    let until = 0, q = 0
+    const follow = () => { placeStatus(); q = performance.now() < until ? requestAnimationFrame(follow) : 0 }
+    const kick = () => { until = performance.now() + 700; if (!q) q = requestAnimationFrame(follow) } // follows the nav while it changes shape
+    window.addEventListener("scroll", kick, { passive: true }); window.addEventListener("resize", kick)
+}
 function setupFooterEdge() {
     for (const f of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="06 Footer"]')))
-        if (f.offsetWidth) pixelEdge(f, [10, 10, 9], window.innerWidth < 810 ? 64 : 112, window.innerWidth < 810 ? 12 : 16)
+        if (f.offsetWidth) pixelEdge(f, [10, 10, 9], window.innerWidth < 810 ? 120 : 240, window.innerWidth < 810 ? 12 : 16)
 }
 function setupPhotoHover() {
     const lede = document.querySelector('[data-framer-name="Lede"]')
@@ -1798,7 +1851,7 @@ function setupFX() {
             // pill width as a plain px value, so the width animates both ways (a min() formula can't be interpolated)
             const pw = navEl.parentElement ? navEl.parentElement.clientWidth : window.innerWidth
             const m = Math.max(64, (window.innerWidth - 1200) / 2 + 64) // same as --g-m
-            html.style.setProperty("--g-pill-w", pw - 2 * m - 32 + "px") // 16px inside the content margins
+            html.style.setProperty("--g-pill-w", pw - 2 * m + "px") // 4 Dec: the logo and action pills sit exactly on the page margins
         }
         // switch back as soon as the visitor is near the top (the page no longer shifts, so little hysteresis is needed)
         const navNext = navOn ? y > 32 : y > 56
@@ -1874,6 +1927,7 @@ function setupFX() {
     setupEmailFill()
     setupRows()
     setupFooterEdge()
+    setupStatus()
 
     // CMS lists and page changes add layers after first paint: re-run (debounced).
     if (!watcher && typeof MutationObserver !== "undefined") {
@@ -1888,6 +1942,7 @@ function setupFX() {
                 setupEmailFill()
                 setupRows()
                 setupFooterEdge()
+                setupStatus()
                 gridUpdate && gridUpdate()
             }, 120)
         })
