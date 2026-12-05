@@ -678,9 +678,10 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 /* About becomes the studio: a panel with pixel-torn top and bottom edges; paragraphs alternate left and right; the hero
    behind softens while it is open. */
 ${N("04 About")} { position: relative !important; }
-${N("04 About")} > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+${N("04 About")} > canvas.g-panel { position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+html[data-g-about] ${N("04 About")} > canvas.g-panel { opacity: 1; }
 ${N("04 About")} > *:not(canvas) { position: relative; z-index: 1; }
-html[data-g-about] ${N("04 About")} { padding-top: 144px !important; padding-bottom: 144px !important; } .g-studio { padding: 0 40px; box-sizing: border-box; }
+html[data-g-about] ${N("04 About")} { padding-top: 224px !important; padding-bottom: 224px !important; } .g-studio { padding: 0 40px; box-sizing: border-box; }
 [data-g-studio] { display: none !important; }
 .g-studio { display: flex; flex-direction: column; gap: 36px; width: 100%; box-sizing: border-box; margin-top: 40px; }
 .g-sp { margin: 0; max-width: 34ch; font: 300 clamp(22px, 2.1vw, 32px)/1.35 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; text-wrap: pretty; }
@@ -691,7 +692,7 @@ html[data-g-about] ${N("04 About")} { padding-top: 144px !important; padding-bot
   transition: color .3s ease, background-size .3s ease; } /* one continuous line under the split words */
 .g-sp-cta a:hover { color: #F4F3EE; background-image: linear-gradient(#F4F3EE, #F4F3EE); }
 .g-aw { display: inline-block; }
-@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 88px !important; padding-bottom: 88px !important; } .g-studio { padding: 0 4px; } }
+@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 136px !important; padding-bottom: 136px !important; } .g-studio { padding: 0 4px; } }
 ${N("01 Hero")} > *:not(${N("About toggle")}) { transition: filter .7s ${EASE}, opacity .7s ${EASE}; }
 html[data-g-about] ${N("01 Hero")} > *:not(${N("About toggle")}) { filter: blur(3px); opacity: .6; }
 html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
@@ -699,17 +700,17 @@ html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
 /* 4 Dec: sharp edges everywhere (buttons, nav pills, status tags, folders, chips) */
 *, *::before, *::after { border-radius: 0 !important; }
 
-/* 5 Dec: the status tags ("Creating", then the music tag on the same line) sit in the nav, right of the logo, bottom-aligned with it (placeStatus) */
+/* 5 Dec: the status tags stack (music on top of "Creating") right of the logo; the stack is as tall as the logo (placeStatus) */
 html[data-g-status] ${N("Status row")} { position: fixed !important; z-index: 21; left: var(--g-st-x, 0); top: var(--g-st-y, 0); transform: translateY(-100%);
-  flex-direction: row !important; align-items: center !important; gap: 6px !important; width: auto !important; margin: 0 !important;
+  flex-direction: column-reverse !important; align-items: flex-start !important; gap: 3px !important; width: auto !important; margin: 0 !important;
   transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}; }
-html[data-g-status] ${N("Status row")} > * { height: 23px !important; min-height: 23px !important; }
-html[data-g-status] ${N("Status row")} .g-np { height: 23px; min-height: 23px; max-height: 23px; }
-@media (max-width: 809px) {
-  html[data-g-status] ${N("Status row")} { gap: 4px !important; }
-  html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 19px !important; min-height: 19px !important; max-height: 19px; }
-  html[data-g-status] ${N("Status row")} * { font-size: 10px !important; }
-}
+html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np {
+  height: max(13px, calc((var(--g-st-h, 32px) - 3px) / 2)) !important; min-height: 0 !important; max-height: max(13px, calc((var(--g-st-h, 32px) - 3px) / 2)) !important;
+  padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box !important; }
+html[data-g-status] ${N("Status row")} * { font-size: 9px !important; line-height: 1 !important; }
+/* The nav's full-width box no longer swallows the pointer: only the logo and action pills take it (so the music tag hovers). */
+${N("Nav (fixed)")} { pointer-events: none !important; }
+${N("Nav (fixed)")} > :first-child > *, ${N("Nav (fixed)")} > :last-child { pointer-events: auto !important; }
 
 /* Footer: black on every page, entered through a pixel edge (cubes dissolve the page into it); square button */
 ${N("06 Footer")} { background-color: #0A0A09 !important; overflow: visible !important; }
@@ -945,10 +946,8 @@ function renderStudio(): HTMLElement | null {
     let hide: HTMLElement = st // the outermost wrapper inside the section that holds only the statement
     for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
-    // 5 Dec: the panel uses the hover style (light cubes in from the edges, text kept clear) instead of a dark block.
-    const S = sec as any
-    if (!S.__gWash) S.__gWash = cubeWash(sec, window.innerWidth < 810 ? 12 : 16, () =>
-        Array.from(sec.querySelectorAll<HTMLElement>(".g-sp, .g-sp-cta, [data-framer-name='About']")).map((e) => e.getBoundingClientRect()), 0.45)
+    // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
+    pixelPanel(sec, [10, 10, 9], window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24)
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1458,7 +1457,7 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
     if (!cv) { cv = document.createElement("canvas"); cv.className = "g-panel"; cv.setAttribute("aria-hidden", "true"); host.prepend(cv) }
     const c = cv
     const paint = () => {
-        const w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
+        const w = c.clientWidth || host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1) // the canvas may be wider than the host (full-bleed)
         if (!w || !h) return
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
         const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
@@ -1485,8 +1484,11 @@ function placeStatus() {
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
     const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
     if (!nav || !row || !logo) return
-    const r = logo.getBoundingClientRect(), html = document.documentElement
-    html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(r.bottom) + "px")
+    // 5 Dec: the stack (music on top, "Creating" below) is exactly as tall as the logo artwork and shares its bottom edge.
+    const r = logo.getBoundingClientRect(), html = document.documentElement, cs = getComputedStyle(logo)
+    const pt = parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth), pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth)
+    html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(r.bottom - pb) + "px")
+    html.style.setProperty("--g-st-h", Math.max(28, Math.round(r.height - pt - pb)) + "px")
     html.setAttribute("data-g-status", "")
 }
 let statusRun = false

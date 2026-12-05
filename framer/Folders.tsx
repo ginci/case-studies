@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType } from "framer"
 
 // Folders: a row of sharp folder containers (4 in a row on desktop). Title and a plain-words line sit at the top, level
-// with the arrow that opens the folder; the folder sits large in the middle. On hover the folder lifts, three cards fan out of its pocket, cubes wash in from the edges
-// (square cells, the icon and text stay clear), a breakdown of what's inside appears, and the cursor becomes a chip.
+// with the arrow that opens the folder; the folder sits at the bottom. On hover the folder lifts, three cards fan out of its pocket, cubes wash in from the edges
+// (square cells, an even ring around the text and the folder), and the cursor becomes a chip.
 // Click, tap or the shortcut key opens the folder's page. Hover motion only on mouse devices.
 
 type Folder = {
@@ -15,18 +15,9 @@ type Folder = {
     cards: string[]
     photos: { src?: string; alt?: string }[]
     captions: string[]
-    breakdown?: string
     description?: string
 }
 
-// What's inside each folder, shown on hover. "Name count · Name count". Example counts until the real ones come in.
-const BREAKDOWN: Record<string, string> = {
-    resources: "Kits 12 · Templates 2 · Freebies 5",
-    writing: "Medium 4 · Substack 2 · Other 3",
-    photography: "Pictures 16 · Videos · Others",
-    "other outlets": "Fashion · Modelling · Studio",
-    outlets: "Fashion · Modelling · Studio",
-}
 // A plain-words line under each title (used when the folder has no "About" text of its own).
 const DESC: Record<string, string> = {
     resources: "Kits, templates and freebies to help you design faster.",
@@ -41,7 +32,7 @@ const hash = (x: number, y: number, k: number) => {
     return ((h ^ (h >>> 16)) >>> 0) / 4294967296
 }
 // Cubes coming in from all four edges on hover. Square cells, the same size on every side; the given areas stay clear.
-function useWash(host: HTMLElement | null, on: boolean, clear: () => (Element | null)[]) {
+function useWash(host: HTMLElement | null, on: boolean, clear: () => (DOMRect | null | undefined)[]) {
     const st = useRef({ P: 0, raf: 0, cv: null as HTMLCanvasElement | null })
     useEffect(() => {
         if (!host || typeof window === "undefined") return
@@ -59,7 +50,7 @@ function useWash(host: HTMLElement | null, on: boolean, clear: () => (Element | 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
             if (s.P < 0.002) return
             const hr = host.getBoundingClientRect()
-            const zones = clear().filter(Boolean).map((e) => { const r = e!.getBoundingClientRect(); return [r.left - hr.left - 6, r.top - hr.top - 6, r.right - hr.left + 6, r.bottom - hr.top + 6] })
+            const zones = clear().filter(Boolean).map((r) => [r!.left - hr.left, r!.top - hr.top, r!.right - hr.left, r!.bottom - hr.top])
             const cols = Math.floor(w / CELL), rows = Math.floor(h / CELL)
             const ox = (w - cols * CELL) / 2, oy = (h - rows * CELL) / 2, half = Math.min(w, h) / 2
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
@@ -103,12 +94,16 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
     const [el, setEl] = useState<HTMLAnchorElement | null>(null)
     const icon = useRef<HTMLDivElement | null>(null), text = useRef<HTMLDivElement | null>(null)
     const open = fine && hover
-    useWash(fine && !reduce ? el : null, open, () => [icon.current, text.current, el && el.querySelector(".g-fbd")])
-    const breakdown = f.breakdown || BREAKDOWN[(f.title || "").trim().toLowerCase()] || ""
-    const showBreak = breakdown && (open || !fine)
+    const P = compact ? 14 : 22, E = compact ? 6 : 10 // card padding; the cubes keep to an even ring of E px around the content
+    useWash(fine && !reduce ? el : null, open, () => {
+        if (!el) return []
+        const c = el.getBoundingClientRect(), t = text.current?.getBoundingClientRect(), ic = icon.current?.getBoundingClientRect()
+        return [t && new DOMRect(c.left + E, c.top + E, c.width - 2 * E, t.bottom + (P - E) - (c.top + E)),
+            ic && new DOMRect(ic.left - (P - E), ic.top - (P - E), ic.width + 2 * (P - E), ic.height + 2 * (P - E))]
+    })
     const desc = f.description || DESC[(f.title || "").trim().toLowerCase()] || (f.meta && !/\[/.test(f.meta) ? f.meta : "")
     // 5 Dec layout: title and plain-words line at the top, level with the arrow; the folder sits large in the middle;
-    // what's inside shows at the bottom on hover.
+    // the folder sits at the bottom.
     return (
         <a ref={setEl} href={comingSoon ? undefined : f.link} aria-label={comingSoon ? `${f.title}, coming soon` : `${f.title}. ${desc}`}
             aria-disabled={comingSoon || undefined} tabIndex={comingSoon ? -1 : undefined}
@@ -118,7 +113,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
             className="g-fcard"
             style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
-                padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 0,
+                padding: P, borderRadius: 0,
                 border: "1px solid rgba(244,243,238," + (open ? "0.2" : "0.1") + ")", textDecoration: "none", color: "inherit",
                 background: open ? "rgba(244,243,238,0.025)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
@@ -126,8 +121,8 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                     <span style={{ font: `500 ${compact ? 15 : 20}px/1.15 Outfit, sans-serif`, letterSpacing: "-0.01em", color: "#F4F3EE", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.title}</span>
                     {fine && f.shortcut && !comingSoon ? (
-                        <kbd style={{ font: "500 10px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.18)",
-                            borderRadius: 0, padding: "3px 5px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
+                        <kbd style={{ font: "500 8.5px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.16)",
+                            borderRadius: 0, padding: "2px 3px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
                     ) : null}
                 </div>
                 {desc ? <span style={{ font: `400 ${compact ? 12 : 14}px/1.4 Outfit, sans-serif`, color: "#B9B8B2" }}>{desc}</span> : null}
@@ -136,23 +131,13 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                         border: "1px solid rgba(244,243,238,0.18)", borderRadius: 0, padding: compact ? "4px 8px" : "5px 10px", marginTop: 4 }}>Coming soon</span>
                 ) : null}
             </div>
-            <span aria-hidden="true" style={{ position: "absolute", top: compact ? 12 : 18, right: compact ? 12 : 18, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
+            <span aria-hidden="true" style={{ position: "absolute", top: P - 4, right: P, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
                 color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
                 transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
-            <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: compact ? "34px 0 26px" : "54px 0 40px" }}>
+            {/* the folder sits at the bottom (same padding as the sides); the space above leaves its cards room to fan out */}
+            <div style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingTop: compact ? 48 : 72 }}>
                 <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
             </div>
-            {breakdown ? (
-                <div aria-hidden="true" className="g-fbd" style={{ position: "relative", zIndex: 1, minHeight: compact ? 26 : 16,
-                    display: "flex", flexWrap: "wrap", gap: compact ? "3px 10px" : "4px 14px", font: `400 ${compact ? 9.5 : 10.5}px/1.25 'Geist Mono', monospace`,
-                    letterSpacing: ".06em", textTransform: "uppercase", color: "#A3A29C", opacity: showBreak ? 1 : 0,
-                    transform: showBreak || reduce ? "none" : "translateY(4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
-                    {breakdown.split("·").map((b, j) => {
-                        const m = b.trim().match(/^(.*?)\s*(\d+)?$/)
-                        return <span key={j} style={{ whiteSpace: "nowrap" }}>{m ? m[1] : b.trim()}{m && m[2] ? <b style={{ color: "#F4F3EE", fontWeight: 500, marginLeft: 6 }}>{m[2]}</b> : null}</span>
-                    })}
-                </div>
-            ) : null}
         </a>
     )
 }
@@ -294,7 +279,6 @@ addPropertyControls(Folders, {
                 cards: { type: ControlType.Array, title: "Labels", maxCount: 3, control: { type: ControlType.String }, hidden: (p: any) => p.kind === "photos" },
                 photos: { type: ControlType.Array, title: "Photos", maxCount: 3, control: { type: ControlType.ResponsiveImage }, hidden: (p: any) => p.kind !== "photos" },
                 captions: { type: ControlType.Array, title: "Captions", maxCount: 3, control: { type: ControlType.String }, hidden: (p: any) => p.kind !== "photos" },
-                breakdown: { type: ControlType.String, title: "Inside", placeholder: "Kits 12 · Templates 2" },
                 description: { type: ControlType.String, title: "About", placeholder: "Kits, templates and freebies…" },
             },
         },

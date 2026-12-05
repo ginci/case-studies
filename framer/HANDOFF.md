@@ -849,3 +849,13 @@ Batch A went live with this publish too.
 - Studio panel: padding is now 144px top and bottom (88px on phones), and the text block has 40px side padding, so the first line and the closing line sit clear of the cubes.
 - Cube washes (`cubeWash`: studio panel and interlude; the folders' `useWash`) use the project-row alpha: .02 + keep × .05, with mint glints at .1.
 - Folder card: the title (20px) and a plain-words line sit at the top, level with the ↗. The text comes from the new "About" prop, or by title from `DESC`. The folder sits centred and up to 1.3× bigger. "What's inside" shows at the bottom on hover. The phone .75 zoom is gone, because the scale handles it.
+
+## 5 Dec 2026 (3): status stack as tall as the logo, studio opens like the interlude, simpler folders (uploaded, not published)
+- Status tags are stacked again (music on top of "Creating"). The stack's height is the logo artwork's height (`--g-st-h`, set by placeStatus) and it shares the logo's bottom edge. Tag text is 9px.
+- Music hover fix: the nav's full-width box was catching the pointer. The nav is now `pointer-events: none`, and only the logo and action pills take it.
+- Studio panel: `pixelPanel(sec, [10,10,9], 168/96, 24/16)`, full-bleed (100vw canvas). It fades in when opened, matching the interlude: page, cubes, dark space, cubes, page. Padding is 224px (136px on phones). `pixelPanel` now measures its own canvas width.
+- Folders:
+  - The breakdown is removed (the prop and the data).
+  - Title and copy sit at the top. The folder sits at the bottom, with the same 22px padding all round (14px compact) and 72px of free space above it for the fan-out.
+  - Key tags are smaller (8.5px).
+  - The hover cubes keep an even ring of E px (10, or 6 compact) around the text block and the folder.
