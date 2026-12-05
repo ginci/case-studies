@@ -901,3 +901,19 @@ Batch A went live with this publish too.
 - Case study images: the 8 green-backdrop images re-staged on neutral graphite by `mockups/neutral.cjs` (windows lifted from the published images; section windows scaled to sit fully inside the frame). Uploaded with `tools/kit/neutralup.mjs`; old URLs in `drafts/cms-images-before-2026-12-06.json`. Interlude SHOTS updated to the new covers.
 - **Uploaded, not published:** Next project block z-index 2 (the footer is z 1 and came later, so its cube edge covered "Next project" on case studies).
 - Not done, needs Gift: footer CTA "increase" (the email is already 128px; size, brightness or spacing?).
+
+## 7 Dec 2026: Gift's follow-up round (uploaded, NOT published)
+- Case study images: the 8 neutral re-stagings reverted to the original green ones (CMS fields restored from `drafts/cms-images-before-2026-12-06.json`; interlude SHOTS back to the original covers). `mockups/neutral.cjs` kept in case.
+- Interlude: back to the original row sizes (23vh rows, 16px gap), shots at full strength under a dim veil; on hover a soft light follows the pointer (CSS mask + `@property --g-r`). No blend modes anywhere (`.g-inter-px` no longer screen-blends; the hover filter rule that flipped images in light mode is overridden). Panel is blue [20,29,54] at 90% opacity so the shader drifts through.
+- Top band: footer-sized cubes (12 / 8px), falls into place once and holds still; replays on page switches and after "Back to top". Full width on every page (JS sets its width, CSS centres it). `#g-topblur` (6px) shows at all times behind the nav.
+- Footer: the cube edge above the footer is gone; the feed-off at the very bottom is the only footer effect.
+- Every page without a "05 Contact" gets the same contact block (`setupContact`: label, line, big email, socials) above the footer. Cross-page layer copies through the API don't work (setParent across pages is a silent no-op); a stray clone on the home page was removed.
+- Next project block: soft cube hover only (`setupNextWash`, cubeWash).
+- Case studies: grid lines blurred (2px) and at 40%.
+- Theme toggle: filled sun, inactive icon #3A3A37.
+- Project rows: arrow in a 56px square (40 phone), like the next-project arrow.
+- Status tags: 20px (17 phone), weight 600; stacked, each (logo height − 12)/2, centred on the logo.
+- Studio: text weight 400; panel no longer clipped at the page margins (overflow visible + clip-path inset(-40px -100vw 0)); auto-close past halfway snaps shut and scrolls Featured work to the top of the screen.
+- Contact email: clamp(40px, 10.2vw, 160px) (about 147px at 1440).
+- More from me cards: blur 4px; hover lifts the card 4px with a drop shadow, brighter outline and bolder title; arrow smaller (19 / 15px), bolder on hover.
+- Hero options: `mockups/hero-options/hero-A/B/C.png` (wire.html).

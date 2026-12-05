@@ -114,14 +114,15 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             className="g-fcard"
             style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
                 padding: `${P}px ${P}px ${P + 10}px`, borderRadius: 0,
-                border: "1px solid rgba(244,243,238," + (open ? "0.2" : "0.1") + ")", textDecoration: "none", color: "inherit",
-                // 6 Dec: frosted glass like the nav pills: blurred enough to read, not so thick it hides what is behind
-                background: open ? "rgba(40,40,37,0.5)" : "rgba(30,30,28,0.38)", backdropFilter: "blur(10px) saturate(1.3)", WebkitBackdropFilter: "blur(10px) saturate(1.3)",
-                boxShadow: "inset 0 1px 0 rgba(244,243,238,0.06)", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
-                transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
+                border: "1px solid rgba(244,243,238," + (open ? "0.42" : "0.1") + ")", textDecoration: "none", color: "inherit",
+                // 7 Dec: lighter frosted glass; on hover the card lifts: brighter outline, a drop shadow and a small rise
+                background: open ? "rgba(40,40,37,0.55)" : "rgba(30,30,28,0.38)", backdropFilter: "blur(4px) saturate(1.2)", WebkitBackdropFilter: "blur(4px) saturate(1.2)",
+                boxShadow: open ? "inset 0 1px 0 rgba(244,243,238,0.08), 0 22px 40px -14px rgba(0,0,0,0.6), 0 8px 16px -8px rgba(0,0,0,0.45)" : "inset 0 1px 0 rgba(244,243,238,0.06), 0 0 0 rgba(0,0,0,0)",
+                transform: open && !reduce ? "translateY(-4px)" : "none", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
+                transition: "background-color .3s ease, border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)", outlineOffset: 2 }}>
             <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: compact ? 4 : 6, paddingRight: compact ? 26 : 40, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                    <span style={{ font: `500 ${compact ? 15 : 20}px/1.15 Outfit, sans-serif`, letterSpacing: "-0.01em", color: "#F4F3EE", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.title}</span>
+                    <span style={{ font: `${open ? 600 : 500} ${compact ? 15 : 20}px/1.15 Outfit, sans-serif`, letterSpacing: "-0.01em", color: "#F4F3EE", transition: "font-weight .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.title}</span>
                     {fine && f.shortcut && !comingSoon ? (
                         <kbd style={{ font: "500 8.5px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.16)",
                             borderRadius: 0, padding: "2px 3px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
@@ -133,7 +134,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                         border: "1px solid rgba(244,243,238,0.18)", borderRadius: 0, padding: compact ? "4px 8px" : "5px 10px", marginTop: 4 }}>Coming soon</span>
                 ) : null}
             </div>
-            <span aria-hidden="true" style={{ position: "absolute", top: P - 4, right: P, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
+            <span aria-hidden="true" style={{ position: "absolute", top: P - 2, right: P, zIndex: 1, font: `${open ? 500 : 300} ${compact ? 15 : 19}px/1 Outfit, sans-serif`, // 7 Dec: smaller, bolder on hover
                 color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
                 transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
             {/* the folder sits at the bottom (same padding as the sides); the space above leaves its cards room to fan out */}
