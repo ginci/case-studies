@@ -859,3 +859,21 @@ Batch A went live with this publish too.
   - Title and copy sit at the top. The folder sits at the bottom, with the same 22px padding all round (14px compact) and 72px of free space above it for the fan-out.
   - Key tags are smaller (8.5px).
   - The hover cubes keep an even ring of E px (10, or 6 compact) around the text block and the folder.
+
+## 5 Dec 2026 (4): grid, status, panels, rows, footer, page switch (uploaded, not published)
+- Grid rails: one maze step is two cubes (48px desktop, 32px phone), and vertical runs are 1–3 steps. Shorter runs and more turns, still on the cube seams.
+- Status tags: side by side at rest, 23px, on the logo's baseline. Once the nav floats they stack (music on top), as tall as the logo pill, on glass chips. `#g-topblur` now has a mask hole where the tags sit (`--g-hole-*` from placeStatus), so the blur band no longer blurs them.
+- Theme toggle buttons are 34px, so the toggle is 40px, the same as "Get in touch".
+- `pixelPanel` fixes:
+  - The top edge was flipped (densest at the very top), which caused the hard line where the studio panel and the interlude began. Fixed.
+  - Both ends now have a soft gradient under the cubes, and the cubes fade with depth.
+  - It measures its canvas, not the host.
+- Studio panel: drawn in the page colour (from the page frame, rgb 18,18,17), not #0A0A09. The canvas starts 40px above the section.
+- Interlude: no cube wash on hover (the chip stays).
+- Rows:
+  - Year and industry sit above the title, on one line.
+  - The cubes run behind the title, slightly thinner there (keep −0.2).
+  - The Arrow layer is back, shown on hover (always on touch).
+- Footer edge under the socials (`pixelEdge`): a live ~12fps flicker like the feed-off, with a soft gradient underneath. The page now flows into and out of the dark footer the same way.
+- Folders: bottom padding is the side padding + 10px.
+- Page switch: the cover fades in over .18s in the page colour. Each cube fades out with a smoothstep over .42s, with no teal flash.

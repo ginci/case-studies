@@ -490,6 +490,9 @@ html[data-g-scrolled] ${N("Nav (fixed)")} ${S("CTA / Email")} { padding-left: 12
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent);
   transition: opacity 0.7s ${NAVEASE}; }
 html[data-g-scrolled] #g-topblur { opacity: 1; }
+/* 5 Dec: leave the status tags out of the blur band (they have their own glass chips) */
+html[data-g-status] #g-topblur { -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent); mask-composite: exclude; }
 @media (max-width: 809px) { #g-topblur { height: 76px; } }
 
 /* Constellation "Dots" images (top and bottom of Home): slow breathing, a soft band of light that drifts across so
@@ -644,7 +647,9 @@ html[data-g-scrolled] ${N("Nav (fixed)")} > :last-child { padding: 6px !importan
 
 /* Project rows: no numbers, lighter and a little larger, taller, running edge to edge */
 ${ROW} ${N("Num")} { display: none !important; }
-${ROW} ${N("Arrow")} { display: none !important; }
+${ROW} ${N("Arrow")} { opacity: 0; transition: opacity .35s ease, transform 0.4s ${EASE} !important; } /* 5 Dec: back, shown on hover */
+${ROW}:hover ${N("Arrow")} { opacity: 1; }
+@media not all and (hover: hover) and (pointer: fine) { ${ROW} ${N("Arrow")} { opacity: 1; } }
 ${ROW} ${N("Name")} p { font-weight: 300 !important; font-size: clamp(28px, 3.3vw, 50px) !important; letter-spacing: -0.012em !important; line-height: 1.15 !important; }
 ${ROW} { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; margin-right: 0 !important;
   padding-left: calc(50vw - 50% + 40px) !important; padding-right: calc(50vw - 50% + 40px) !important; padding-top: 44px !important; padding-bottom: 44px !important;
@@ -653,11 +658,11 @@ ${ROW}::after { left: 0 !important; right: 0 !important; }
 ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 @media (max-width: 809px) { ${ROW} { padding-top: 26px !important; padding-bottom: 26px !important; } }
 /* year · industry: appears beside the title on hover (always shown on touch screens) */
-.g-row-meta { display: flex; flex-direction: column; gap: 6px; margin: 14px 0 0 !important; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace !important;
+.g-row-meta { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px !important; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace !important;
   letter-spacing: .08em !important; text-transform: uppercase; color: #A3A29C !important;
-  opacity: 0; transform: translateY(-6px); transition: opacity .45s ${EASE}, transform .55s ${EASE}; }
-.g-row-meta b { font-weight: 400; color: #F4F3EE !important; } /* the year first, the industry wraps under it */
-@media not all and (hover: hover) and (pointer: fine) { .g-row-meta { opacity: 1; transform: none; margin-top: 10px; } }
+  opacity: 0; transform: translateY(6px); transition: opacity .45s ${EASE}, transform .55s ${EASE}; }
+.g-row-meta b { font-weight: 400; color: #F4F3EE !important; } /* the year first, then the industry */
+@media not all and (hover: hover) and (pointer: fine) { .g-row-meta { opacity: 1; transform: none; margin-bottom: 8px !important; } }
 /* pixel wash: cubes come in from the top-right corner and settle into a faint, blended surface */
 .g-row-px { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; mix-blend-mode: screen; }
 @media (hover: hover) and (pointer: fine) {
@@ -678,7 +683,7 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 /* About becomes the studio: a panel with pixel-torn top and bottom edges; paragraphs alternate left and right; the hero
    behind softens while it is open. */
 ${N("04 About")} { position: relative !important; }
-${N("04 About")} > canvas.g-panel { position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+${N("04 About")} > canvas.g-panel { position: absolute; top: -40px; left: 50%; width: 100vw; height: calc(100% + 40px); /* starts a little above the section, so there is no hard line where it begins */ transform: translateX(-50%); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
 html[data-g-about] ${N("04 About")} > canvas.g-panel { opacity: 1; }
 ${N("04 About")} > *:not(canvas) { position: relative; z-index: 1; }
 html[data-g-about] ${N("04 About")} { padding-top: 224px !important; padding-bottom: 224px !important; } .g-studio { padding: 0 40px; box-sizing: border-box; }
@@ -700,14 +705,22 @@ html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
 /* 4 Dec: sharp edges everywhere (buttons, nav pills, status tags, folders, chips) */
 *, *::before, *::after { border-radius: 0 !important; }
 
-/* 5 Dec: the status tags stack (music on top of "Creating") right of the logo; the stack is as tall as the logo (placeStatus) */
+/* 5 Dec: status tags right of the logo. At rest: side by side on the logo's baseline. Nav floating: stacked (music on top),
+   as tall as the logo pill, each on a glass chip so they stay readable over the blur band. (placeStatus sets the variables) */
 html[data-g-status] ${N("Status row")} { position: fixed !important; z-index: 21; left: var(--g-st-x, 0); top: var(--g-st-y, 0); transform: translateY(-100%);
-  flex-direction: column-reverse !important; align-items: flex-start !important; gap: 3px !important; width: auto !important; margin: 0 !important;
+  flex-direction: row !important; align-items: center !important; gap: 6px !important; width: auto !important; margin: 0 !important;
   transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}; }
-html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np {
-  height: max(13px, calc((var(--g-st-h, 32px) - 3px) / 2)) !important; min-height: 0 !important; max-height: max(13px, calc((var(--g-st-h, 32px) - 3px) / 2)) !important;
-  padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box !important; }
-html[data-g-status] ${N("Status row")} * { font-size: 9px !important; line-height: 1 !important; }
+html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 23px !important; min-height: 0 !important; max-height: 23px !important; box-sizing: border-box !important; }
+html[data-g-status][data-g-scrolled] ${N("Status row")} { flex-direction: column-reverse !important; align-items: flex-start !important; gap: 4px !important; }
+html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} .g-np {
+  height: calc((var(--g-st-h, 52px) - 4px) / 2) !important; max-height: calc((var(--g-st-h, 52px) - 4px) / 2) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+html[data-g-status][data-g-scrolled] ${N("Status row")} > * { background-color: rgba(24, 24, 22, .62) !important; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
+html[data-ginci-theme="light"][data-g-status][data-g-scrolled] ${N("Status row")} > * { background-color: rgba(0, 0, 0, .5) !important; }
+html[data-g-status] ${N("Status row")} * { font-size: 10px !important; line-height: 1 !important; }
+@media (max-width: 809px) {
+  html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 19px !important; max-height: 19px !important; }
+  html[data-g-status] ${N("Status row")} { gap: 4px !important; }
+}
 /* The nav's full-width box no longer swallows the pointer: only the logo and action pills take it (so the music tag hovers). */
 ${N("Nav (fixed)")} { pointer-events: none !important; }
 ${N("Nav (fixed)")} > :first-child > *, ${N("Nav (fixed)")} > :last-child { pointer-events: auto !important; }
@@ -724,7 +737,7 @@ ${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visibl
 
 /* 4 Dec, batch B: cube band at the top of the page, page-switch cubes, feed-off at the very bottom. */
 #g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
-#g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; }
+#g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; transition: opacity .18s ease-out; }
 ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 /* Batch C: the interlude before the folders. Page, cubes into a dark space (20%), gallery (60%), cubes back out (20%). */
 .g-inter { position: relative; flex: none; width: 100vw; margin-left: calc(50% - 50vw); height: 100vh; min-height: 600px; max-height: 1100px; isolation: isolate; color: #F4F3EE; }
@@ -832,7 +845,7 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
                 }}
                 className="g-pill-btn"
                 style={{
-                    width: 30, height: 30, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, cursor: "pointer",
+                    width: 34, height: 34, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, cursor: "pointer",
                     border: 0, background: on ? "#2E2E2B" : "transparent", color: on ? "#F4F3EE" : "#85847E",
                     boxShadow: on ? "0 1px 2px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(244,243,238,0.08)" : "none",
                     transition: "background-color 0.2s ease, color 0.2s ease",
@@ -947,7 +960,9 @@ function renderStudio(): HTMLElement | null {
     for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
     // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
-    pixelPanel(sec, [10, 10, 9], window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24)
+    // in the page's own background colour (not a darker block)
+    const pg = (getComputedStyle(document.getElementById("g-grid")?.parentElement || document.body).backgroundColor.match(/\d+/g) || ["18", "18", "17"]).slice(0, 3).map(Number) as [number, number, number]
+    pixelPanel(sec, pg, window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24)
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1383,7 +1398,7 @@ function setupRows() {
             const m = document.createElement("span"); m.className = "g-row-meta"
             if (yr) { const b = document.createElement("b"); b.textContent = yr; m.appendChild(b) }
             const i = document.createElement("span"); i.textContent = ind; m.appendChild(i)
-            p.appendChild(m)
+            p.prepend(m) // 5 Dec: year and industry sit above the title
         }
         if (!fine || reduce || (row as any).__gPx) continue
         ;(row as any).__gPx = true
@@ -1405,8 +1420,7 @@ function setupRows() {
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
                 const d = Math.min(Math.hypot(cols - 1 - x, y * 2.2), Math.hypot(x, y * 2.2)) / maxD // 0 at both top corners
                 let keep = Math.pow(Math.max(0, 1 - d * 1.15), 1.8) * 1.3 - hash2(x, y, 7) * 0.55
-                if (x > tx0 && x < tx1) keep -= 0.9 // leave the product name free
-                else if (x > tx0 - 3 && x < tx1 + 4) keep -= 0.35 // dense near the corner, thinning out to the left
+                if (x > tx0 && x < tx1) keep -= 0.2 // 5 Dec: the cubes run behind the title too, just a little thinner
                 if (keep <= 0) continue
                 const local = Math.min(1, Math.max(0, (P * 1.35 - d * 0.85 - hash2(x, y, 3) * 0.15) / 0.3)) // the wave travels from the corner
                 if (local <= 0) continue
@@ -1432,24 +1446,41 @@ function setupRows() {
 function pixelEdge(host: HTMLElement, rgb: [number, number, number], height: number, cell: number) {
     let cv = host.querySelector<HTMLCanvasElement>(":scope > canvas.g-edge")
     if (!cv) { cv = document.createElement("canvas"); cv.className = "g-edge g-edge-up"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv) }
-    const c = cv
+    const c = cv, C = c as any
+    if (C.__gInit) return
+    C.__gInit = true
+    // 5 Dec: the same live flicker as the feed-off at the very bottom, so the page flows into the dark footer the way the
+    // footer flows out: solid next to the footer, sparser and flickering further up.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let frame = 0, raf = 0, last = 0, seen = false
     const paint = () => {
         const w = host.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1)
         if (!w) return
-        c.style.height = height + "px"; c.width = Math.round(w * dpr); c.height = Math.round(height * dpr)
+        if (c.width !== Math.round(w * dpr) || c.height !== Math.round(height * dpr)) { c.style.height = height + "px"; c.width = Math.round(w * dpr); c.height = Math.round(height * dpr) }
         const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, height)
         const cols = Math.ceil(w / cell), rows = Math.ceil(height / cell), off = height - rows * cell
+        const g = ctx.createLinearGradient(0, 0, 0, height) // soft start under the cubes
+        g.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`); g.addColorStop(0.6, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.3)`); g.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)`)
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, height)
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
             const t = (y + 1) / rows // 0 at the top, 1 next to the footer
-            if (hash2(x, y, 5) > Math.pow(t, 1.25) * 1.05) continue
-            const glint = hash2(x, y, 9) < 0.07 && t < 0.8
-            const a = glint ? 0.5 : 0.7 + hash2(x, y, 2) * 0.3
+            const slot = t > 0.85 ? 0 : Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
+            if (hash2(x + slot * 131, y, 5) > Math.pow(t, 1.5)) continue
+            const glint = hash2(x + slot * 17, y, 9) < 0.05 && t < 0.8
+            const a = (glint ? 0.45 : 0.6 + hash2(x, y, 2) * 0.4) * (0.35 + 0.65 * t)
             ctx.fillStyle = glint ? `rgba(32, 52, 50, ${a})` : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`
             ctx.fillRect(x * cell, off + y * cell, cell, cell)
         }
     }
+    const loop = (now: number) => {
+        raf = 0
+        if (!seen || !c.isConnected) return
+        if (now - last > 80) { last = now; frame++; paint() } // ~12fps, like the feed-off
+        raf = requestAnimationFrame(loop)
+    }
     paint()
-    if (!(c as any).__gRO) { const ro = new ResizeObserver(paint); ro.observe(host); (c as any).__gRO = ro }
+    if (!still) new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop) }).observe(c)
+    new ResizeObserver(paint).observe(host)
 }
 // A panel whose top and bottom edges break into cubes: solid in the middle, dissolving into the page at both ends.
 function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: number, cell: number) {
@@ -1457,20 +1488,26 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
     if (!cv) { cv = document.createElement("canvas"); cv.className = "g-panel"; cv.setAttribute("aria-hidden", "true"); host.prepend(cv) }
     const c = cv
     const paint = () => {
-        const w = c.clientWidth || host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1) // the canvas may be wider than the host (full-bleed)
+        const w = c.clientWidth || host.clientWidth, h = c.clientHeight || host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1) // the canvas may be wider than the host (full-bleed)
         if (!w || !h) return
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
         const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
-        const col = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`
+        const col = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`, rgba = (a: number) => `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`
         ctx.fillStyle = col; ctx.fillRect(0, edge, w, Math.max(0, h - edge * 2))
+        // 5 Dec: a soft gradient under the cubes, so each end starts gently instead of with a hard line
+        for (const side of [0, 1]) {
+            const g = ctx.createLinearGradient(0, side ? h : 0, 0, side ? h - edge : edge)
+            g.addColorStop(0, rgba(0)); g.addColorStop(0.55, rgba(0.35)); g.addColorStop(1, rgba(1))
+            ctx.fillStyle = g; ctx.fillRect(0, side ? h - edge : 0, w, edge)
+        }
         const cols = Math.ceil(w / cell), rows = Math.ceil(edge / cell)
         for (const side of [0, 1]) for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
             const t = (y + 1) / rows // 1 next to the solid middle
-            if (hash2(x, y, 13 + side) > Math.pow(t, 1.25) * 1.05) continue
-            const glint = hash2(x, y, 17 + side) < 0.07 && t < 0.8
-            ctx.fillStyle = glint ? "rgba(36, 60, 57, 0.6)" : col
-            ctx.globalAlpha = glint ? 1 : 0.72 + hash2(x, y, 19 + side) * 0.28
-            const yy = side ? h - edge + (rows - 1 - y) * cell : edge - (y + 1) * cell
+            if (hash2(x, y, 13 + side) > Math.pow(t, 1.5)) continue
+            const glint = hash2(x, y, 17 + side) < 0.05 && t < 0.8
+            ctx.fillStyle = glint ? "rgba(36, 60, 57, 0.5)" : col
+            ctx.globalAlpha = (glint ? 1 : 0.6 + hash2(x, y, 19 + side) * 0.4) * (0.35 + 0.65 * t) // fainter where the panel begins
+            const yy = side ? h - edge + (rows - 1 - y) * cell : edge - (rows - y) * cell // 5 Dec fix: the top edge was flipped (densest at the very top)
             ctx.fillRect(x * cell, yy, cell, cell)
             ctx.globalAlpha = 1
         }
@@ -1484,11 +1521,15 @@ function placeStatus() {
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
     const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
     if (!nav || !row || !logo) return
-    // 5 Dec: the stack (music on top, "Creating" below) is exactly as tall as the logo artwork and shares its bottom edge.
+    // 5 Dec: at rest the tags sit side by side on the logo's baseline; once the nav floats they stack (music on top),
+    // exactly as tall as the logo pill and sharing its bottom edge.
     const r = logo.getBoundingClientRect(), html = document.documentElement, cs = getComputedStyle(logo)
-    const pt = parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth), pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth)
-    html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(r.bottom - pb) + "px")
-    html.style.setProperty("--g-st-h", Math.max(28, Math.round(r.height - pt - pb)) + "px")
+    const pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth)
+    const floating = html.hasAttribute("data-g-scrolled")
+    html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(floating ? r.bottom : r.bottom - pb) + "px")
+    html.style.setProperty("--g-st-h", Math.max(30, Math.round(r.height)) + "px")
+    const top = Math.round((floating ? r.bottom : r.bottom - pb) - Math.max(30, r.height)) - 4
+    html.style.setProperty("--g-hole-x", Math.round(r.right + 6) + "px"); html.style.setProperty("--g-hole-y", top + "px"); html.style.setProperty("--g-hole-h", Math.round(Math.max(30, r.height)) + 8 + "px")
     html.setAttribute("data-g-status", "")
 }
 let statusRun = false
@@ -1574,7 +1615,9 @@ function bootCover() {
     const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
     const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.fillStyle = "#0A0A09"; ctx.fillRect(0, 0, w, h)
+    ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(0, 0, w, h)
+    // 5 Dec: softer: the cover fades in (CSS) instead of snapping on
+    c.style.opacity = "0"; void c.offsetWidth; c.style.opacity = "1"
     ;(c as any).__gT = 0
 }
 function bootDissolve() {
@@ -1591,13 +1634,14 @@ function bootDissolve() {
         ctx.clearRect(0, 0, w, h)
         let left = false
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-            const at = 0.04 + (y / rows) * 0.3 + hash2(x, y, 61) * 0.36
-            const k = (el - at) / 0.2
+            const at = 0.02 + (y / rows) * 0.35 + hash2(x, y, 61) * 0.3
+            const k = (el - at) / 0.42 // each cube fades out slowly and smoothly
             if (k >= 1) continue
             left = true
-            if (k <= 0) { ctx.fillStyle = "#0A0A09"; ctx.fillRect(x * cell, y * cell, cell, cell); continue }
-            ctx.fillStyle = k < 0.35 ? `rgba(36, 60, 57, ${1 - k})` : `rgba(10, 10, 9, ${1 - k})`
-            ctx.fillRect(x * cell + 1, y * cell + 1, cell - 1, cell - 1)
+            if (k <= 0) { ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(x * cell, y * cell, cell, cell); continue }
+            const e = 1 - k * k * (3 - 2 * k) // smoothstep
+            ctx.fillStyle = `rgba(18, 18, 17, ${e.toFixed(3)})`
+            ctx.fillRect(x * cell, y * cell, cell, cell)
         }
         if (left && el < 2) requestAnimationFrame(frame)
         else c.remove()
@@ -1739,7 +1783,7 @@ function setupInterlude() {
         const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
         if (fine) {
             const cap = a.querySelector(".g-inter-cap") as HTMLElement
-            const wash = reduceMotion() ? null : cubeWash(a, 12, () => [cap.getBoundingClientRect()])
+            const wash: ((t: number) => void) | null = null // 5 Dec: no extra cubes on hover, the section has enough
             const chip = chipEl("g-ichip", `${SHOTS_ICON}View shots<b>→</b>`)
             a.addEventListener("pointerenter", (e) => { wash && wash(1); chipAt(chip, true, e.clientX, e.clientY) })
             a.addEventListener("pointermove", (e) => chipAt(chip, true, e.clientX, e.clientY))
@@ -2030,7 +2074,7 @@ function setupFX() {
             const up = r > 2 && rand() < 0.2 ? 1 + Math.floor(rand() * 2) : 0
             if (up && runFree(0, -1, up)) go(0, -1, up)
             else {
-                const down = Math.min(rows - 1 - r, 2 + Math.floor(rand() * 4))
+                const down = Math.min(rows - 1 - r, 1 + Math.floor(rand() * 3)) // 5 Dec: shorter straight runs, more turns
                 let n = down; while (n > 0 && !runFree(0, 1, n)) n--
                 if (n > 0) go(0, 1, n)
                 else if (free(c, r + 1) || r + 1 <= rows - 1) { c = c; r = r + 1; seen[r * cols + c] = 1; pts.push([c, r]) } // rare: squeeze through
@@ -2056,7 +2100,7 @@ function setupFX() {
         const band = phone ? w * 0.3 : w * 0.2
         // 4 Dec: every turn sits on the cube grid (multiples of the cube size), so the lines run along cube seams.
         const C = CUBE()
-        const cell = Math.max(2, Math.round(Math.max(30, Math.min(84, band / 3.4)) / C)) * C
+        const cell = 2 * C // two cubes per maze step (48px desktop, 32px phone)
         const cols = Math.max(3, Math.round(band / cell))
         const rows = Math.max(4, Math.ceil(h / cell) + 1)
         const stepY = cell

@@ -113,7 +113,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
             className="g-fcard"
             style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
-                padding: P, borderRadius: 0,
+                padding: `${P}px ${P}px ${P + 10}px`, borderRadius: 0,
                 border: "1px solid rgba(244,243,238," + (open ? "0.2" : "0.1") + ")", textDecoration: "none", color: "inherit",
                 background: open ? "rgba(244,243,238,0.025)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
