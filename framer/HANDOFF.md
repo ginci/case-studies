@@ -877,3 +877,9 @@ Batch A went live with this publish too.
 - Footer edge under the socials (`pixelEdge`): a live ~12fps flicker like the feed-off, with a soft gradient underneath. The page now flows into and out of the dark footer the same way.
 - Folders: bottom padding is the side padding + 10px.
 - Page switch: the cover fades in over .18s in the page colour. Each cube fades out with a smoothstep over .42s, with no teal flash.
+
+## 5 Dec 2026: published d7dc4bd45 (everything up to batch 4, plus hero option 3)
+- Hero hierarchy (option 3): HandHeadline fontSize is 72 desktop, 56 tablet and 40 phone (instance controls). The lede in 01 Hero is 17px (14.5px phone), #8E8D87, line-height 1.65.
+- Live check: no page errors. Footer edge flickers. Toggle is 40px. The button reads "The studio". Arrow shows on row hover. Status: row at rest, column-reverse when scrolled.
+- Home still shows 4 projects, so the Work list Limit is still 4 in Framer.
+- After the publish: 20px between the headline and the lede (10px phone). Uploaded, not published; the second publish needs Gift's go-ahead.

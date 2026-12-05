@@ -767,6 +767,11 @@ ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; widt
 .g-chip.g-on { opacity: 1; }
 .g-chip svg { width: 18px; height: 18px; flex: 0 0 18px; overflow: visible; }
 .g-chip b { font-weight: 500; font-size: 15px; line-height: 1; }
+/* 5 Dec: hero hierarchy: the pixel headline carries the hero (bigger, set on the component), the lede steps back */
+${N("01 Hero")} ${N("Lede")} p { font-size: 17px !important; line-height: 1.65 !important; color: #8E8D87 !important; }
+${N("01 Hero")} ${N("Lede")} { margin-top: 20px !important; }
+@media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} { margin-top: 10px !important; } }
+@media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} p { font-size: 14.5px !important; line-height: 1.6 !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
