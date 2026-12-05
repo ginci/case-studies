@@ -883,3 +883,5 @@ Batch A went live with this publish too.
 - Live check: no page errors. Footer edge flickers. Toggle is 40px. The button reads "The studio". Arrow shows on row hover. Status: row at rest, column-reverse when scrolled.
 - Home still shows 4 projects, so the Work list Limit is still 4 in Framer.
 - After the publish: 20px between the headline and the lede (10px phone). Uploaded, not published; the second publish needs Gift's go-ahead.
+
+- 5 Dec: published 13729962c (headline/lede spacing: Lede margin-top 20px desktop, 10px phone). Verified live, no errors. Screenshot 33-live-hero-spacing.png.
