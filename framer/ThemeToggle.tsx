@@ -45,8 +45,8 @@ ${LIGHT} [data-framer-name="Logo art"] img { filter: none !important; }
 /* Phone: smaller logo (Gift 23 Nov). 60x30 on desktop/tablet, 48x24 on phones. */
 @media (max-width: 809px) { [data-framer-name="Logo art"] { width: 48px !important; height: 24px !important; } }
 ${N("Menu button")} { display: none !important; }
-.g-pill-btn:hover { color: #F4F3EE !important; }
-.g-pill-btn:focus-visible { outline: 2px solid #F4F3EE; outline-offset: 1px; }
+.g-pill-btn:hover { color: #121211 !important; } .g-pill-btn[aria-checked="true"]:hover { color: #F4F3EE !important; }
+.g-pill-btn:focus-visible { outline: 2px solid #121211; outline-offset: 1px; }
 
 /* ---------- Background shaders (ShaderGradient) ----------
    Each page has two: "Background shader" (dark theme) and "Background shader (light)" with its own pale palette.
@@ -736,13 +736,13 @@ html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :first-chi
 ${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visible { border-radius: 0 !important; }
 
 /* 4 Dec, batch B: cube band at the top of the page, page-switch cubes, feed-off at the very bottom. */
-#g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; mix-blend-mode: screen; }
+#g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
 #g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; transition: opacity .18s ease-out; }
 ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 /* Batch C: the interlude before the folders. Page, cubes into a dark space (20%), gallery (60%), cubes back out (20%). */
 .g-inter { position: relative; flex: none; width: 100vw; margin-left: calc(50% - 50vw); height: 100vh; min-height: 600px; max-height: 1100px; isolation: isolate; color: #F4F3EE; }
 .g-inter > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.g-inter-link { position: absolute; left: 0; right: 0; top: 20%; height: 60%; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+.g-inter-link { position: absolute; left: 0; right: 0; top: 17%; height: 66%; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
   overflow: hidden; text-decoration: none; color: inherit; outline-offset: -4px; }
 .g-inter-row { display: flex; gap: 16px; width: max-content; height: min(23vh, 230px); animation: g-marq 80s linear infinite; }
 .g-inter-row.g-r2 { animation-direction: reverse; animation-duration: 100s; }
@@ -772,6 +772,35 @@ ${N("01 Hero")} ${N("Lede")} p { font-size: 17px !important; line-height: 1.65 !
 ${N("01 Hero")} ${N("Lede")} { margin-top: 20px !important; }
 @media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} { margin-top: 10px !important; } }
 @media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} p { font-size: 14.5px !important; line-height: 1.6 !important; } }
+/* ---------- 6 Dec ---------- */
+/* The status tags are fixed inside the hero: keep the hero above later sections so they stay visible and hoverable. */
+html[data-g-status] ${N("01 Hero")} { z-index: 5 !important; }
+/* Now playing: a light chip when open or hovered, so the text reads over anything behind it */
+.g-np.g-np-open, .g-np:hover { background-color: #F4F3EE !important; border-color: #F4F3EE !important; color: #121211 !important; }
+.g-np.g-np-open .g-np-label, .g-np:hover .g-np-label { color: #5C5B57 !important; }
+.g-np.g-np-open .g-np-bars i, .g-np:hover .g-np-bars i { background: #1E8A4A !important; }
+/* The footer's cube edge passes under the next-project block on case studies */
+${NEXT} { position: relative; z-index: 2 !important; } /* the footer is z-index 1 too, and comes later */
+/* Section titles: a real heading, not a small label */
+${N("Selected work")} p:first-child, ${N("Selected work")} p:first-child *, ${N("Shelf label")} p, ${N("Shelf label")} p *, .g-sec-title {
+  font: 400 32px/1.15 Outfit, sans-serif !important; letter-spacing: -0.01em !important; color: #F4F3EE !important; text-transform: none !important; }
+@media (max-width: 809px) { ${N("Selected work")} p:first-child, ${N("Selected work")} p:first-child *, ${N("Shelf label")} p, ${N("Shelf label")} p *, .g-sec-title { font-size: 24px !important; } }
+${N("03 Shelf")} { padding-top: 120px !important; }
+/* Interlude: introduced by a short title, more room around and between the rows, lighter shots */
+.g-inter-intro { position: relative; z-index: 1; width: 100%; box-sizing: border-box; align-self: center; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+.g-inter-intro p { margin: 0; }
+.g-inter-sub { font: 300 17px/1.5 Outfit, sans-serif; color: #8E8D87; max-width: 520px; }
+.g-inter-all { width: max-content; margin-top: 6px; font: 400 11px/1 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #A3A29C; text-decoration: none; transition: color .2s ease; }
+.g-inter-all:hover, .g-inter-all:focus-visible { color: #F4F3EE; }
+.g-inter-link { gap: 56px !important; }
+.g-inter-row { height: min(20vh, 200px) !important; }
+.g-inter-row img { opacity: .6 !important; }
+@media (max-width: 809px) { .g-inter-link { gap: 28px !important; } .g-inter-row { height: 15vh !important; } .g-inter-sub { font-size: 15px; } }
+/* Landing on the home page: cover the screen until the script takes over with the logo (gone after 3s regardless) */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(${N("01 Hero")}):not([data-g-boot-done]) body::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: #121211; animation: g-boot-safe 0s linear 3s forwards; }
+}
+@keyframes g-boot-safe { to { visibility: hidden; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -851,8 +880,8 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
                 className="g-pill-btn"
                 style={{
                     width: 34, height: 34, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, cursor: "pointer",
-                    border: 0, background: on ? "#2E2E2B" : "transparent", color: on ? "#F4F3EE" : "#85847E",
-                    boxShadow: on ? "0 1px 2px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(244,243,238,0.08)" : "none",
+                    border: 0, background: on ? "#121211" : "transparent", color: on ? "#F4F3EE" : "#6E6D68", // 6 Dec: light pill, dark active button
+                    boxShadow: on ? "0 1px 2px rgba(0,0,0,0.25)" : "none",
                     transition: "background-color 0.2s ease, color 0.2s ease",
                 }}>
                 {icon}
@@ -863,7 +892,7 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
         <div ref={forwardedRef} role="radiogroup" aria-label="Colour theme" data-framer-name="Theme toggle"
             style={{
                 ...style, width: "auto", height: "auto", display: "flex", alignItems: "center", gap: 2, padding: 2,
-                borderRadius: 999, border: "1px solid rgba(244,243,238,0.14)", background: "#121211", boxSizing: "border-box",
+                borderRadius: 999, border: "1px solid rgba(244,243,238,0.5)", background: "#F4F3EE", boxSizing: "border-box",
             }}>
             {btn("light", "Light", SUN)}
             {btn("dark", "Dark", MOON)}
@@ -966,8 +995,7 @@ function renderStudio(): HTMLElement | null {
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
     // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
     // in the page's own background colour (not a darker block)
-    const pg = (getComputedStyle(document.getElementById("g-grid")?.parentElement || document.body).backgroundColor.match(/\d+/g) || ["18", "18", "17"]).slice(0, 3).map(Number) as [number, number, number]
-    pixelPanel(sec, pg, window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24)
+    pixelPanel(sec, [17, 24, 42], window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24) // 6 Dec: navy, not near-black
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1026,6 +1054,32 @@ export function withAboutToggle(Component: any): ComponentType {
                 }
             }
             clicked.current = false
+        }, [open])
+        // 6 Dec: once more than half of the open studio has scrolled past the top, it closes and the featured work
+        // stays exactly where it is on screen (the scroll position follows the section as it shrinks).
+        useEffect(() => {
+            if (!open) return
+            const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth)
+            if (!sec) return
+            const onScroll = () => {
+                const r = sec.getBoundingClientRect()
+                if (r.height < 200 || r.top + r.height / 2 > 0) return
+                window.removeEventListener("scroll", onScroll)
+                const root = document.documentElement, anchor = root.style.overflowAnchor
+                root.style.overflowAnchor = "none"
+                let h = sec.offsetHeight
+                const end = performance.now() + 1000
+                const hold = () => {
+                    const n = sec.offsetHeight
+                    if (n !== h) { window.scrollBy(0, n - h); h = n }
+                    if (performance.now() < end) requestAnimationFrame(hold)
+                    else root.style.overflowAnchor = anchor
+                }
+                setOpen(false)
+                requestAnimationFrame(hold)
+            }
+            window.addEventListener("scroll", onScroll, { passive: true })
+            return () => window.removeEventListener("scroll", onScroll)
         }, [open])
         const setRef = (node: HTMLElement | null) => {
             local.current = node
@@ -1463,19 +1517,10 @@ function pixelEdge(host: HTMLElement, rgb: [number, number, number], height: num
         if (!w) return
         if (c.width !== Math.round(w * dpr) || c.height !== Math.round(height * dpr)) { c.style.height = height + "px"; c.width = Math.round(w * dpr); c.height = Math.round(height * dpr) }
         const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, height)
-        const cols = Math.ceil(w / cell), rows = Math.ceil(height / cell), off = height - rows * cell
         const g = ctx.createLinearGradient(0, 0, 0, height) // soft start under the cubes
         g.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`); g.addColorStop(0.6, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.3)`); g.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)`)
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, height)
-        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-            const t = (y + 1) / rows // 0 at the top, 1 next to the footer
-            const slot = t > 0.85 ? 0 : Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
-            if (hash2(x + slot * 131, y, 5) > Math.pow(t, 1.5)) continue
-            const glint = hash2(x + slot * 17, y, 9) < 0.05 && t < 0.8
-            const a = (glint ? 0.45 : 0.6 + hash2(x, y, 2) * 0.4) * (0.35 + 0.65 * t)
-            ctx.fillStyle = glint ? `rgba(32, 52, 50, ${a})` : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`
-            ctx.fillRect(x * cell, off + y * cell, cell, cell)
-        }
+        flickerCubes(ctx, w, height, cell, frame, false, 1.2) // 6 Dec: light cubes, the same motion as the feed-off
     }
     const loop = (now: number) => {
         raf = 0
@@ -1556,52 +1601,54 @@ function setupFooterEdge() {
 const CUBE = () => (window.innerWidth < 810 ? 16 : 24)
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+// 6 Dec: one flicker for every cube edge (top band, footer edge, feed-off): light cubes on the dark page, thinning out
+// away from the dense side, each switching on and off at its own slow pace. Drawn at ~12fps.
+function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell: number, frame: number, denseTop: boolean, gain = 1) {
+    const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell), off = denseTop ? 0 : H - rows * cell
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const t = denseTop ? 1 - y / rows : (y + 1) / rows // 1 on the dense side
+        const slot = Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
+        if (hash2(x + slot * 131, y, 51) > Math.pow(t, 1.8) * 0.85) continue
+        const glint = hash2(x + slot * 17, y, 57) < 0.05
+        const a = (glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))) * gain
+        ctx.fillStyle = glint ? `rgba(168, 230, 217, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+        ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
+    }
+}
 // Top of the page: a band of cubes over the first 24% of the screen. Light and dark cubes in overlay blend, so they
 // pick up the shader's colours. It belongs to the page (scrolls away). Cubes pop in on load and on page switches,
 // then a few keep twinkling while the band is on screen.
 function setupBand() {
     const grid = document.getElementById("g-grid")
     if (!grid || !grid.parentElement) return
+    const pf = grid.parentElement
     let c = document.getElementById("g-band") as HTMLCanvasElement | null
     if (!c) { c = document.createElement("canvas"); c.id = "g-band"; c.setAttribute("aria-hidden", "true") }
-    if (c.previousElementSibling !== grid) grid.after(c)
+    // 6 Dec: first thing in the page frame, under the shader layers, so it is part of the page background and scrolls with it
+    if (pf.firstElementChild !== c) pf.prepend(c)
     const b = c as any
     if (b.__gInit) return
     b.__gInit = true
     const cv = c, ctx = c.getContext("2d")!
     const still = reduceMotion()
-    let w = 0, H = 0, cell = 24, dpr = 1, t0 = performance.now(), raf = 0, lastT = 0
+    let w = 0, H = 0, cell = 24, dpr = 1, t0 = performance.now(), raf = 0, lastT = 0, frame = 0
     const size = () => {
         dpr = Math.min(2, window.devicePixelRatio || 1); w = document.documentElement.clientWidth; cell = CUBE()
         H = Math.max(cell * 4, Math.round((window.innerHeight * 0.24) / cell) * cell)
         cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"
     }
+    // The same flicker as the very bottom of the page (mirrored): the page builds itself out of the cubes the footer
+    // dissolved into. Fades in on load and on page switches.
     const draw = (now: number) => {
-        const el = (now - t0) / 1000
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
-        const cols = Math.ceil(w / cell), rows = Math.round(H / cell)
-        let busy = false
-        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-            const t = (y + 0.5) / rows
-            const keep = Math.pow(1 - t, 1.35) * 1.25 - hash2(x, y, 31) * 0.6
-            if (keep <= 0) continue
-            let a = 0.03 + keep * 0.1 // 5 Dec: light cubes only, low contrast
-            const at = 0.1 + y * 0.05 + hash2(x, y, 35) * 0.7
-            const k = still ? 1 : clamp01((el - at) / 0.24)
-            if (k < 1) busy = true
-            if (k <= 0) continue
-            if (!still && hash2(x, y, 37) < 0.09) a *= 0.55 + 0.45 * Math.sin(el * (0.7 + hash2(x, y, 39) * 1.3) + hash2(x, y, 41) * 6.28)
-            a *= k
-            ctx.fillStyle = k < 1 || hash2(x, y, 33) < 0.06 ? `rgba(168, 230, 217, ${Math.min(1, a * 1.8).toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
-            ctx.fillRect(x * cell + 1, y * cell + 1, cell - 1, cell - 1)
-        }
-        return busy
+        const gain = still ? 1 : clamp01((now - t0) / 900)
+        flickerCubes(ctx, w, H, cell, frame, true, 1.15 * gain)
     }
     const loop = (now: number) => {
         raf = 0
         if (!cv.isConnected) return
         const onScreen = window.scrollY < H + 40 && !document.hidden
-        if (now - lastT > 33) { lastT = now; draw(now) } // ~30fps is plenty for a slow shimmer
+        if (now - lastT > 80) { lastT = now; frame++; draw(now) }
         if (!still && onScreen) raf = requestAnimationFrame(loop)
     }
     const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
@@ -1614,7 +1661,7 @@ function setupBand() {
 }
 // Page switches: a click on a link to another page covers the screen in dark cubes at once; when the new page is in,
 // the cubes break up and drop out (top first, a little loose), with a brief teal glint, and the band cubes pop back in.
-function bootCover() {
+function bootCover(instant = false) {
     let c = document.getElementById("g-boot") as HTMLCanvasElement | null
     if (!c) { c = document.createElement("canvas"); c.id = "g-boot"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c) }
     const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1)
@@ -1622,8 +1669,73 @@ function bootCover() {
     const ctx = c.getContext("2d")!; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(0, 0, w, h)
     // 5 Dec: softer: the cover fades in (CSS) instead of snapping on
-    c.style.opacity = "0"; void c.offsetWidth; c.style.opacity = "1"
-    ;(c as any).__gT = 0
+    if (instant) { c.style.transition = "none"; c.style.opacity = "1" } else { c.style.opacity = "0"; void c.offsetWidth; c.style.opacity = "1" }
+    ;(c as any).__gT = 0; (c as any).__gLogo = null
+}
+// 6 Dec: on the way to the home page (and when landing on it) the ginci logo builds itself from cubes in the middle of
+// the cover, "ginci" first, then "designs", holds a beat, then breaks up with the cover.
+type LogoCell = { x: number; y: number; t: number; d: boolean }
+function logoCells(w: number, h: number): Promise<{ cells: LogoCell[]; cell: number } | null> {
+    return new Promise((res) => {
+        let done = false
+        const build = (paint: (x: CanvasRenderingContext2D, W: number, H: number) => void, ratio: number) => {
+            if (done) return
+            done = true
+            const phone = w < 810, cell = phone ? 3 : 4 // fine enough for "designs" to read
+            const W = Math.min(w * 0.62, phone ? 220 : 360), H = W / ratio
+            const o = document.createElement("canvas"); o.width = Math.ceil(W); o.height = Math.ceil(H)
+            const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
+            paint(x, W, H)
+            let d: Uint8ClampedArray
+            try { d = x.getImageData(0, 0, o.width, o.height).data } catch { return res(null) }
+            const cells: LogoCell[] = [], ox = Math.round((w - W) / 2 / cell) * cell, oy = Math.round((h - H) / 2 / cell) * cell
+            for (let yy = 0; yy + cell <= o.height; yy += cell) for (let xx = 0; xx + cell <= o.width; xx += cell) {
+                let a = 0
+                for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) a += d[((yy + j) * o.width + xx + i) * 4 + 3]
+                if (a / (cell * cell) < 90) continue
+                cells.push({ x: ox + xx, y: oy + yy, d: yy > H * 0.7 && xx > W * 0.22, t: (xx / W) * 0.8 + hash2(xx, yy, 71) * 0.2 })
+            }
+            res({ cells, cell })
+        }
+        const text = () => build((x, W, H) => {
+            x.fillStyle = "#000"; x.textBaseline = "alphabetic"
+            x.font = `600 ${Math.round(H * 0.7)}px Outfit, sans-serif`; x.fillText("ginci", 0, H * 0.66)
+            x.font = `500 ${Math.round(H * 0.17)}px 'Geist Mono', monospace`; (x as any).letterSpacing = "0.2em"; x.fillText("DESIGNS", W * 0.3, H * 0.97)
+        }, 2)
+        const el = document.querySelector('[data-framer-name="Logo art"] img') as HTMLImageElement | null
+        if (!el || !el.src) return text()
+        const im = new Image(); im.crossOrigin = "anonymous"
+        im.onload = () => build((x, W, H) => x.drawImage(im, 0, 0, W, H), 2)
+        im.onerror = text
+        im.src = el.currentSrc || el.src
+        setTimeout(text, 1200)
+    })
+}
+function bootLogo(): Promise<void> {
+    const c = document.getElementById("g-boot") as HTMLCanvasElement | null
+    if (!c) return Promise.resolve()
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.width / dpr, h = c.height / dpr
+    return logoCells(w, h).then((L) => new Promise<void>((res) => {
+        if (!L || !c.isConnected) return res()
+        ;(c as any).__gLogo = L
+        const ctx = c.getContext("2d")!, t0 = performance.now(), g = L.cell - 1
+        const frame = (now: number) => {
+            if (!c.isConnected || (c as any).__gRun) return res()
+            const el = (now - t0) / 1000
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(0, 0, w, h)
+            for (const q of L.cells) {
+                const k = (el - (q.d ? 0.62 + q.t * 0.36 : q.t * 0.55)) / 0.14 // "ginci" first, then "designs"
+                if (k <= 0) continue
+                ctx.globalAlpha = Math.min(1, k)
+                ctx.fillStyle = k < 1 || hash2(q.x, q.y, 73) < 0.04 ? "rgb(168, 230, 217)" : "rgb(244, 243, 238)"
+                ctx.fillRect(q.x, q.y, g, g)
+            }
+            ctx.globalAlpha = 1
+            if (el < 1.45) requestAnimationFrame(frame) // formed at about 1.1s, then a short hold
+            else res()
+        }
+        requestAnimationFrame(frame)
+    }))
 }
 function bootDissolve() {
     const c = document.getElementById("g-boot") as HTMLCanvasElement | null
@@ -1634,9 +1746,10 @@ function bootDissolve() {
     const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), t0 = performance.now()
     const band = document.getElementById("g-band") as any
     band && band.__gReplay && band.__gReplay()
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
     const frame = (now: number) => {
         const el = (now - t0) / 1000
-        ctx.clearRect(0, 0, w, h)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
         let left = false
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
             const at = 0.02 + (y / rows) * 0.35 + hash2(x, y, 61) * 0.3
@@ -1647,6 +1760,13 @@ function bootDissolve() {
             const e = 1 - k * k * (3 - 2 * k) // smoothstep
             ctx.fillStyle = `rgba(18, 18, 17, ${e.toFixed(3)})`
             ctx.fillRect(x * cell, y * cell, cell, cell)
+        }
+        const L = (c as any).__gLogo as { cells: LogoCell[]; cell: number } | undefined
+        if (L) for (const q of L.cells) { // the logo breaks up first
+            const k = (el - hash2(q.x, q.y, 75) * 0.22) / 0.2
+            if (k >= 1) continue
+            left = true
+            ctx.globalAlpha = 1 - Math.max(0, k); ctx.fillStyle = "rgb(244, 243, 238)"; ctx.fillRect(q.x, q.y, L.cell - 1, L.cell - 1); ctx.globalAlpha = 1
         }
         if (left && el < 2) requestAnimationFrame(frame)
         else c.remove()
@@ -1671,15 +1791,19 @@ function setupBoot() {
         try { u = new URL(a.getAttribute("href") || "", location.origin + downPath) } catch { return }
         if (u.origin !== location.origin || u.pathname === downPath) return
         bootCover()
+        const logo = u.pathname === "/" ? bootLogo() : Promise.resolve()
         // Break up the cubes once the new page has painted: when the DOM has been quiet for 150ms (at most 1.8s).
         let quiet: any = 0, done = false
-        const finish = () => { if (done) return; done = true; mo.disconnect(); bootDissolve() }
+        const finish = () => { if (done) return; done = true; mo.disconnect(); logo.then(bootDissolve) }
         const mo = new MutationObserver(() => { clearTimeout(quiet); quiet = setTimeout(finish, 150) })
         mo.observe(document.body, { childList: true, subtree: true })
         quiet = setTimeout(finish, 450)
         setTimeout(finish, 1800)
     }, true)
-    window.addEventListener("pageshow", () => document.getElementById("g-boot")?.remove())
+    window.addEventListener("pageshow", (e) => { if ((e as PageTransitionEvent).persisted) document.getElementById("g-boot")?.remove() })
+    // Landing on the home page: the head CSS already covers the screen; take over with the logo, then break up.
+    if (location.pathname === "/" && !reduceMotion()) { bootCover(true); bootLogo().then(bootDissolve) }
+    document.documentElement.setAttribute("data-g-boot-done", "")
 }
 // The very end of the page: cubes thin out and flicker like a signal cutting out ("transmission ended").
 function setupFeedOff() {
@@ -1696,17 +1820,7 @@ function setupFeedOff() {
     }
     const draw = () => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
-        const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell), off = H - rows * cell
-        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-            const t = (y + 1) / rows // 1 at the very bottom
-            const slot = Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
-            const n = hash2(x + slot * 131, y, 51)
-            if (n > Math.pow(t, 1.8) * 0.85) continue
-            const glint = hash2(x + slot * 17, y, 57) < 0.05
-            const a = glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))
-            ctx.fillStyle = glint ? `rgba(168, 230, 217, ${a})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
-            ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
-        }
+        flickerCubes(ctx, w, H, cell, frame, false)
     }
     const loop = (now: number) => {
         raf = 0
@@ -1767,14 +1881,21 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
 }
 // Batch C: the interlude before the folders ("03 Shelf"). About one screen tall: the page breaks into cubes and
 // falls into a dark space, a slow gallery of website shots runs through the middle, then cubes lead back out.
-const SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
-    "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
+const SHOTS = ["VxefrmhPtvL18FnvnH7twBk9d7o.jpg", "H1EDcgR5Ac1YDIZGhQNRUGZ8WKk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
+    "QhqqQ42uKeC4QrV4FNSiA8rNXc.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const SHOTS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14"/><path d="M3 8h18"/><rect x="6" y="11" width="5" height="4" fill="currentColor" stroke="none"/></svg>`
 function setupInterlude() {
     const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
-    if (sec && sec.nextElementSibling === shelf) return
+    let intro = document.querySelector<HTMLElement>(".g-inter-intro")
+    if (sec && intro && sec.nextElementSibling === shelf && intro.nextElementSibling === sec) return
+    if (!intro) { // 6 Dec: a short introduction before the interlude starts
+        intro = document.createElement("div"); intro.className = "g-inter-intro"
+        intro.innerHTML = `<p class="g-sec-title">Shots</p><p class="g-inter-sub">Screens we’ve designed and shipped, from dashboards to checkouts.</p><a class="g-inter-all" href="/work#shots">View all shots →</a>`
+    }
+    const cs = getComputedStyle(shelf)
+    intro.style.paddingLeft = cs.paddingLeft; intro.style.paddingRight = cs.paddingRight; intro.style.maxWidth = shelf.offsetWidth + "px"
     if (!sec) {
         sec = document.createElement("section")
         sec.className = "g-inter"
@@ -1783,11 +1904,10 @@ function setupInterlude() {
         const imgs = (o: number[]) => o.map((i) => `<img src="${SHOTS[i]}" alt="" loading="lazy" decoding="async" draggable="false">`).join("")
         const r1 = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4], r2 = [3, 1, 4, 0, 2, 3, 1, 4, 0, 2] // each half outruns a wide screen
         a.innerHTML = `<div class="g-inter-row" aria-hidden="true">${imgs(r1)}${imgs(r1)}</div><div class="g-inter-row g-r2" aria-hidden="true">${imgs(r2)}${imgs(r2)}</div>` +
-            `<div class="g-inter-cap"><span>Shots</span><p>Screens we’ve designed and shipped</p><em>View shots →</em></div>`
+            ""
         sec.appendChild(a)
         const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
         if (fine) {
-            const cap = a.querySelector(".g-inter-cap") as HTMLElement
             const wash: ((t: number) => void) | null = null // 5 Dec: no extra cubes on hover, the section has enough
             const chip = chipEl("g-ichip", `${SHOTS_ICON}View shots<b>→</b>`)
             a.addEventListener("pointerenter", (e) => { wash && wash(1); chipAt(chip, true, e.clientX, e.clientY) })
@@ -1795,8 +1915,8 @@ function setupInterlude() {
             a.addEventListener("pointerleave", (e) => { wash && wash(0); chipAt(chip, false, e.clientX, e.clientY) })
         }
     }
-    shelf.before(sec)
-    pixelPanel(sec, [10, 10, 9], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE())
+    shelf.before(intro); shelf.before(sec)
+    pixelPanel(sec, [30, 30, 28], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE()) // 6 Dec: a lighter base than the page
 }
 let gPath = ""
 function onRouteChange() {
@@ -2086,7 +2206,7 @@ function setupFX() {
             }
             if (r >= rows - 1) break
             // sideways run to a column whose next step down is open
-            const targets = Array.from({ length: cols }, (_, k) => k).filter((k) => k !== c).sort((x, y) => Math.abs(y - c) + rand() * 1.5 - (Math.abs(x - c) + rand() * 1.5)) // favour long sideways runs
+            const targets = Array.from({ length: cols }, (_, k) => k).filter((k) => k !== c && Math.abs(k - c) <= 2).sort((x, y) => Math.abs(x - c) + rand() * 1.2 - (Math.abs(y - c) + rand() * 1.2)) // 6 Dec: short sideways steps (1-2 cells), so it reads as a maze
             for (const t of targets) {
                 const dc = t > c ? 1 : -1, n = Math.abs(t - c)
                 if (runFree(dc, 0, n) && free(t, r + 1)) { go(dc, 0, n); break }

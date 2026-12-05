@@ -885,3 +885,19 @@ Batch A went live with this publish too.
 - After the publish: 20px between the headline and the lede (10px phone). Uploaded, not published; the second publish needs Gift's go-ahead.
 
 - 5 Dec: published 13729962c (headline/lede spacing: Lede margin-top 20px desktop, 10px phone). Verified live, no errors. Screenshot 33-live-hero-spacing.png.
+
+## 6 Dec 2026: Gift's long round (published 987a414f5, one fix uploaded after)
+- Hero headline back to the hand-written HandHeadline (from 5b07123), centred (svg margin auto). Sizes 48 / 40 / 32.
+- Top band: same flicker as the footer feed-off (shared `flickerCubes`), light cubes, first child of the page frame (under the shader layers, scrolls with the page), no blend mode.
+- Footer edge: light flickering cubes over the gradient into the footer (no dark cubes).
+- Grid maze: sideways steps limited to 1–2 cells, shortest first.
+- Status: `01 Hero` z-index 5 while status is placed, so the fixed tags stay visible/hoverable after scrolling. Now playing chip is light (#F4F3EE, dark text) when hovered/open.
+- Theme toggle: light pill (#F4F3EE) with dark active button in dark theme; inverts with the page in light theme.
+- Interlude: intro block before it ("Shots", line, "View all shots →"), lighter base [30,30,28], rows 20vh with 56px gap, shots at .6 opacity; bottom caption removed.
+- Section titles ("Featured work", "More from me", "Shots") 32px Outfit (24 phone). 03 Shelf padding-top 120px.
+- Folder cards: frosted glass (rgba(30,30,28,.38) + blur(10px) saturate(1.3)).
+- Studio panel navy [17,24,42]. Open studio closes once more than half has scrolled past the top; scroll follows so Featured work stays put.
+- Boot: on landing on / and on navigating to /, the logo (from the Logo art image) builds from cubes in the middle, "ginci" then "designs", then breaks up with the cover. Head CSS covers the home page until the script takes over (3s safety).
+- Case study images: the 8 green-backdrop images re-staged on neutral graphite by `mockups/neutral.cjs` (windows lifted from the published images; section windows scaled to sit fully inside the frame). Uploaded with `tools/kit/neutralup.mjs`; old URLs in `drafts/cms-images-before-2026-12-06.json`. Interlude SHOTS updated to the new covers.
+- **Uploaded, not published:** Next project block z-index 2 (the footer is z 1 and came later, so its cube edge covered "Next project" on case studies).
+- Not done, needs Gift: footer CTA "increase" (the email is already 128px; size, brightness or spacing?).

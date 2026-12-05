@@ -115,7 +115,9 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
                 padding: `${P}px ${P}px ${P + 10}px`, borderRadius: 0,
                 border: "1px solid rgba(244,243,238," + (open ? "0.2" : "0.1") + ")", textDecoration: "none", color: "inherit",
-                background: open ? "rgba(244,243,238,0.025)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
+                // 6 Dec: frosted glass like the nav pills: blurred enough to read, not so thick it hides what is behind
+                background: open ? "rgba(40,40,37,0.5)" : "rgba(30,30,28,0.38)", backdropFilter: "blur(10px) saturate(1.3)", WebkitBackdropFilter: "blur(10px) saturate(1.3)",
+                boxShadow: "inset 0 1px 0 rgba(244,243,238,0.06)", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
             <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: compact ? 4 : 6, paddingRight: compact ? 26 : 40, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
