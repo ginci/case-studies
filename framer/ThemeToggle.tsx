@@ -726,7 +726,7 @@ ${N("Nav (fixed)")} { pointer-events: none !important; }
 ${N("Nav (fixed)")} > :first-child > *, ${N("Nav (fixed)")} > :last-child { pointer-events: auto !important; }
 
 /* Footer: black on every page, entered through a pixel edge (cubes dissolve the page into it); square button */
-${N("06 Footer")} { background-color: #0A0A09 !important; overflow: visible !important; }
+${N("06 Footer")} { overflow: visible !important; } /* 8 Dec: keeps the contact section's colour (#14201F), so there is no line where the footer starts */
 ${N("06 Footer")}::before, ${N("06 Footer")}::after { display: none !important; } /* Framer draws the footer's top border as ::after */
 html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} { background-color: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :first-child > *, html[data-ginci-theme="light"][data-g-scrolled] ${N("Nav (fixed)")} > :last-child {
@@ -799,6 +799,9 @@ ${N("03 Shelf")} { padding-top: 120px !important; }
 }
 @keyframes g-boot-safe { to { visibility: hidden; } }
 /* ---------- 7 Dec ---------- */
+/* 8 Dec: the background shaders were a fixed 3400px tall and ended partway down the longer page (a hard line above the
+   footer). Pinned to the screen instead, so the drifting colours sit behind every section. */
+${N("Background shader")}, ${N("Background shader (light)")} { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100vh !important; }
 /* Top band: full width on every page (case studies were cut at the page margins) */
 #g-band { left: 50% !important; transform: translateX(-50%); }
 /* A soft blur behind the nav at all times, so the cubes behind the logo and buttons never fight them */
@@ -823,7 +826,8 @@ html[data-g-snap] ${N("04 About")}, html[data-g-snap] ${N("04 About")} *, html[d
 /* Contact email: larger, filling the column */
 ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { font-size: clamp(40px, 10.2vw, 160px) !important; line-height: 1 !important; letter-spacing: -0.04em !important; white-space: nowrap !important; }
 /* The same contact block on every other page */
-.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px 120px 200px; color: #F4F3EE; }
+.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px 120px 200px; color: #F4F3EE;
+  background-image: linear-gradient(to bottom, rgba(20, 32, 31, 0) 0%, rgba(20, 32, 31, 0.12) 26%, rgba(20, 32, 31, 0.42) 50%, rgba(20, 32, 31, 0.77) 74%, #14201F 100%); }
 .g-contact p { margin: 0; }
 .g-contact-label { font: 400 12px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: #85847E; margin-bottom: 104px !important; }
 .g-contact-line { font: 400 24px/1.5 'Nunito', 'Nunito Sans', sans-serif; color: #85847E; margin-bottom: 16px !important; }
@@ -833,7 +837,16 @@ ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { f
 .g-contact-soc { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 104px; font: 400 12px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: #F4F3EE; }
 @media (max-width: 809px) { .g-contact { padding: 72px 20px; } .g-contact-label { margin-bottom: 32px !important; } .g-contact-line { font-size: 17px; } .g-contact-soc { margin-top: 32px; gap: 12px 24px; } }
 /* Interlude: shots at full strength under a dim veil; on hover a soft light follows the pointer. No blend modes. */
-.g-inter > canvas.g-panel { opacity: .9; }
+.g-inter > canvas.g-panel { opacity: .62; }
+/* 8 Dec: the section's own shader: teal, navy and violet light drifting slowly across a dark base, like the page background */
+.g-inter-sh { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(38% 46% at 22% 32%, rgba(31, 96, 84, .55), transparent 70%), radial-gradient(44% 52% at 78% 68%, rgba(34, 52, 128, .55), transparent 70%),
+    radial-gradient(30% 38% at 58% 22%, rgba(74, 46, 120, .35), transparent 70%), #0B0C0E;
+  background-size: 180% 180%; background-position: 0% 0%; filter: blur(30px);
+  -webkit-mask-image: linear-gradient(transparent 0, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 24%, #000 76%, transparent 100%); }
+@media (prefers-reduced-motion: no-preference) { .g-inter-sh { animation: g-inter-drift 38s ease-in-out infinite alternate; } }
+@keyframes g-inter-drift { 0% { background-position: 0% 0%; } 50% { background-position: 100% 40%; } 100% { background-position: 30% 100%; } }
+.g-inter-veil { background: rgba(8, 9, 12, .5) !important; }
 .g-inter-row img, .g-inter-link:hover .g-inter-row img, .g-inter-link:focus-visible .g-inter-row img { opacity: 1 !important; filter: none !important; }
 ${LIGHT} .g-inter-row img, ${LIGHT} .g-inter-link:hover .g-inter-row img, ${LIGHT} .g-inter-link:focus-visible .g-inter-row img { filter: invert(1) hue-rotate(180deg) !important; }
 @property --g-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
@@ -1984,7 +1997,8 @@ function setupInterlude() {
         }
     }
     shelf.before(intro); shelf.before(sec)
-    pixelPanel(sec, [20, 29, 54], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE()) // 7 Dec: blue, a little see-through (CSS) so the shader drifts through
+    if (!sec.querySelector(":scope > .g-inter-sh")) { const sh = document.createElement("i"); sh.className = "g-inter-sh"; sh.setAttribute("aria-hidden", "true"); sec.prepend(sh) }
+    pixelPanel(sec, [9, 10, 12], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE()) // 8 Dec: dark and see-through (CSS), over moving shader colours
 }
 let gPath = ""
 function onRouteChange() {

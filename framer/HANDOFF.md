@@ -917,3 +917,11 @@ Batch A went live with this publish too.
 - Contact email: clamp(40px, 10.2vw, 160px) (about 147px at 1440).
 - More from me cards: blur 4px; hover lifts the card 4px with a drop shadow, brighter outline and bolder title; arrow smaller (19 / 15px), bolder on hover.
 - Hero options: `mockups/hero-options/hero-A/B/C.png` (wire.html).
+
+## 8 Dec 2026: published 64806a5fd, then d42f486f8
+- Everything from 7 Dec published, plus:
+- Footer join: the `06 Footer` #0A0A09 override removed, so the footer keeps the contact section's #14201F; `.g-contact` (case studies) has the same fade.
+- The real cause of the "cut off" line: the Background shader layers were a fixed 3400px tall and ended above the footer on the longer page. Now `position: fixed; height: 100vh`, behind every section.
+- Interlude: dark see-through panel [9,10,12] at 62% over its own drifting shader (`.g-inter-sh`: teal / navy / violet radial gradients, blurred, 38s drift, faded at the top and bottom); veil rgba(8,9,12,.5).
+- Hero: Gift will design it; the three options are not being pursued.
+- Verified live: no errors, footer is one colour, edge canvas gone, contact block on case studies, band full width, status 20px, studio auto-close puts Featured work at the top (0px).
