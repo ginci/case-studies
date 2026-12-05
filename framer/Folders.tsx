@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType } from "framer"
 
-// Folders: a row of sharp folder containers (4 in a row on desktop). Icon and text sit left; an arrow in the top-right
-// corner opens the folder. On hover the folder lifts, three cards fan out of its pocket, cubes wash in from the edges
+// Folders: a row of sharp folder containers (4 in a row on desktop). Title and a plain-words line sit at the top, level
+// with the arrow that opens the folder; the folder sits large in the middle. On hover the folder lifts, three cards fan out of its pocket, cubes wash in from the edges
 // (square cells, the icon and text stay clear), a breakdown of what's inside appears, and the cursor becomes a chip.
 // Click, tap or the shortcut key opens the folder's page. Hover motion only on mouse devices.
 
@@ -16,6 +16,7 @@ type Folder = {
     photos: { src?: string; alt?: string }[]
     captions: string[]
     breakdown?: string
+    description?: string
 }
 
 // What's inside each folder, shown on hover. "Name count · Name count". Example counts until the real ones come in.
@@ -25,6 +26,14 @@ const BREAKDOWN: Record<string, string> = {
     photography: "Pictures 16 · Videos · Others",
     "other outlets": "Fashion · Modelling · Studio",
     outlets: "Fashion · Modelling · Studio",
+}
+// A plain-words line under each title (used when the folder has no "About" text of its own).
+const DESC: Record<string, string> = {
+    resources: "Kits, templates and freebies to help you design faster.",
+    writing: "Notes on design, product and the way we work.",
+    photography: "Moments caught behind the lens.",
+    "other outlets": "Fashion, modelling and the studio.",
+    outlets: "Fashion, modelling and the studio.",
 }
 const hash = (x: number, y: number, k: number) => {
     let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0
@@ -61,7 +70,7 @@ function useWash(host: HTMLElement | null, on: boolean, clear: () => (Element | 
                 if (keep <= 0) continue
                 const local = Math.min(1, Math.max(0, (s.P * 1.35 - d * 1.1 - hash(x, y, 5) * 0.15) / 0.3))
                 if (local <= 0) continue
-                ctx.fillStyle = hash(x, y, 7) < 0.07 ? `rgba(168, 230, 217, ${(0.22 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.05 + keep * 0.13) * local).toFixed(3)})`
+                ctx.fillStyle = hash(x, y, 7) < 0.07 ? `rgba(168, 230, 217, ${(0.1 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.02 + keep * 0.05) * local).toFixed(3)})`
                 ctx.fillRect(ox + x * CELL, oy + y * CELL, CELL - 1, CELL - 1)
             }
         }
@@ -97,49 +106,53 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
     useWash(fine && !reduce ? el : null, open, () => [icon.current, text.current, el && el.querySelector(".g-fbd")])
     const breakdown = f.breakdown || BREAKDOWN[(f.title || "").trim().toLowerCase()] || ""
     const showBreak = breakdown && (open || !fine)
+    const desc = f.description || DESC[(f.title || "").trim().toLowerCase()] || (f.meta && !/\[/.test(f.meta) ? f.meta : "")
+    // 5 Dec layout: title and plain-words line at the top, level with the arrow; the folder sits large in the middle;
+    // what's inside shows at the bottom on hover.
     return (
-        <a ref={setEl} href={comingSoon ? undefined : f.link} aria-label={comingSoon ? `${f.title}, coming soon` : `${f.title}, ${breakdown || f.meta}`}
+        <a ref={setEl} href={comingSoon ? undefined : f.link} aria-label={comingSoon ? `${f.title}, coming soon` : `${f.title}. ${desc}`}
             aria-disabled={comingSoon || undefined} tabIndex={comingSoon ? -1 : undefined}
             onMouseEnter={(e) => { props.setHover(i); chipMove(true, e.clientX, e.clientY, f.title, comingSoon) }}
             onMouseMove={(e) => chipMove(true, e.clientX, e.clientY, f.title, comingSoon)}
             onMouseLeave={(e) => { props.setHover(-1); chipMove(false, e.clientX, e.clientY, f.title) }}
             onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
             className="g-fcard"
-            style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: compact ? 10 : 16,
-                padding: compact ? "70px 14px 16px" : "88px 22px 24px", borderRadius: 0, minWidth: 0, textAlign: "left",
-                border: "1px solid rgba(244,243,238," + (open ? "0.22" : "0.1") + ")", textDecoration: "none", color: "inherit",
-                background: open ? "rgba(244,243,238,0.03)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
+            style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
+                padding: compact ? "14px 14px 12px" : "22px 22px 18px", borderRadius: 0,
+                border: "1px solid rgba(244,243,238," + (open ? "0.2" : "0.1") + ")", textDecoration: "none", color: "inherit",
+                background: open ? "rgba(244,243,238,0.025)" : "transparent", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease", outlineOffset: 2 }}>
+            <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: compact ? 4 : 6, paddingRight: compact ? 26 : 40, minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+                    <span style={{ font: `500 ${compact ? 15 : 20}px/1.15 Outfit, sans-serif`, letterSpacing: "-0.01em", color: "#F4F3EE", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.title}</span>
+                    {fine && f.shortcut && !comingSoon ? (
+                        <kbd style={{ font: "500 10px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.18)",
+                            borderRadius: 0, padding: "3px 5px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
+                    ) : null}
+                </div>
+                {desc ? <span style={{ font: `400 ${compact ? 12 : 14}px/1.4 Outfit, sans-serif`, color: "#B9B8B2" }}>{desc}</span> : null}
+                {comingSoon ? (
+                    <span style={{ alignSelf: "flex-start", font: `500 ${compact ? 9 : 10}px/1 'Geist Mono', monospace`, letterSpacing: ".1em", textTransform: "uppercase", color: "#A3A29C",
+                        border: "1px solid rgba(244,243,238,0.18)", borderRadius: 0, padding: compact ? "4px 8px" : "5px 10px", marginTop: 4 }}>Coming soon</span>
+                ) : null}
+            </div>
             <span aria-hidden="true" style={{ position: "absolute", top: compact ? 12 : 18, right: compact ? 12 : 18, zIndex: 1, font: `300 ${compact ? 20 : 26}px/1 Outfit, sans-serif`,
                 color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
                 transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
+            <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: compact ? "34px 0 26px" : "54px 0 40px" }}>
+                <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
+            </div>
             {breakdown ? (
-                <div aria-hidden="true" className="g-fbd" style={{ position: "absolute", zIndex: 1, top: compact ? 12 : 18, left: compact ? 14 : 22, right: compact ? 36 : 56,
+                <div aria-hidden="true" className="g-fbd" style={{ position: "relative", zIndex: 1, minHeight: compact ? 26 : 16,
                     display: "flex", flexWrap: "wrap", gap: compact ? "3px 10px" : "4px 14px", font: `400 ${compact ? 9.5 : 10.5}px/1.25 'Geist Mono', monospace`,
                     letterSpacing: ".06em", textTransform: "uppercase", color: "#A3A29C", opacity: showBreak ? 1 : 0,
-                    transform: showBreak || reduce ? "none" : "translateY(-4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
+                    transform: showBreak || reduce ? "none" : "translateY(4px)", transition: reduce ? "none" : "opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)" }}>
                     {breakdown.split("·").map((b, j) => {
                         const m = b.trim().match(/^(.*?)\s*(\d+)?$/)
                         return <span key={j} style={{ whiteSpace: "nowrap" }}>{m ? m[1] : b.trim()}{m && m[2] ? <b style={{ color: "#F4F3EE", fontWeight: 500, marginLeft: 6 }}>{m[2]}</b> : null}</span>
                     })}
                 </div>
             ) : null}
-            <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
-            <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 6, maxWidth: "100%" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ font: `500 ${compact ? 14 : 17}px/1.2 Outfit, sans-serif`, color: "#F4F3EE", whiteSpace: "nowrap" }}>{f.title}</span>
-                    {fine && f.shortcut && !comingSoon ? (
-                        <kbd style={{ font: "500 10px/1 'Geist Mono', monospace", color: "#85847E", border: "1px solid rgba(244,243,238,0.18)",
-                            borderRadius: 0, padding: "3px 5px", textTransform: "uppercase" }}>{f.shortcut}</kbd>
-                    ) : null}
-                </div>
-                {comingSoon ? (
-                    <span style={{ font: `500 ${compact ? 9 : 10}px/1 'Geist Mono', monospace`, letterSpacing: ".1em", textTransform: "uppercase", color: "#A3A29C",
-                        border: "1px solid rgba(244,243,238,0.18)", borderRadius: 0, padding: compact ? "4px 8px" : "5px 10px", marginTop: 2 }}>Coming soon</span>
-                ) : (
-                    <span style={{ font: `400 ${compact ? 12.5 : 14}px/1.3 'Nunito', sans-serif`, color: "#85847E" }}>{f.meta}</span>
-                )}
-            </div>
         </a>
     )
 }
@@ -242,11 +255,11 @@ export default function Folders(props: { folders: Folder[]; accent: string; colu
     const fits = (n: number) => !gridW || (gridW - gap * (n - 1)) / n >= 180
     const cols = fits(max) ? max : Math.min(max, 2)
     const colW = gridW ? (gridW - gap * (cols - 1)) / cols : 9999
-    const s = Math.max(0.5, Math.min(1, (colW - 44) / 176))
+    const s = Math.max(0.5, Math.min(1.3, (colW - 60) / 176)) // the folder fills more of the card
     const compact = colW < 230
     return (
         <div ref={grid} className="g-folders" style={{ ...props.style, display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap, width: "100%", maxWidth: "none", margin: 0 }}>
-            <style>{`@media (max-width: 809px) { .g-folders .g-fi > * { zoom: .75 } }`}</style>
+            
             {folders.map((f, i) => (
                 <Card key={i} f={f} i={i} fine={fine} reduce={reduce} compact={compact} s={s} accent={accent} comingSoon={props.comingSoon} hover={hover === i} setHover={setHover} />
             ))}
@@ -282,6 +295,7 @@ addPropertyControls(Folders, {
                 photos: { type: ControlType.Array, title: "Photos", maxCount: 3, control: { type: ControlType.ResponsiveImage }, hidden: (p: any) => p.kind !== "photos" },
                 captions: { type: ControlType.Array, title: "Captions", maxCount: 3, control: { type: ControlType.String }, hidden: (p: any) => p.kind !== "photos" },
                 breakdown: { type: ControlType.String, title: "Inside", placeholder: "Kits 12 · Templates 2" },
+                description: { type: ControlType.String, title: "About", placeholder: "Kits, templates and freebies…" },
             },
         },
         defaultValue: DEFAULTS,

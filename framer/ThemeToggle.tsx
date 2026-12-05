@@ -536,7 +536,7 @@ html[data-g-scrolled] #g-topblur { opacity: 1; }
   ${NEXT}::after { right: 32px; width: 72px; height: 72px; margin-top: -36px; background-size: 28px; }
 }
 
-@media (min-width: 810px) and (max-width: 1199px) { html[data-g-scrolled] ${N("Nav (fixed)")} { max-width: calc(100% - 96px) !important; } } /* tablet: 16px inside the 32px margins */
+@media (min-width: 810px) and (max-width: 1199px) { html[data-g-scrolled] ${N("Nav (fixed)")} { max-width: var(--g-pill-w, calc(100% - 96px)) !important; } } /* tablet: 16px inside the 32px margins */
 
 /* Home hero on phones: follows its content (no longer stretched to the screen with "More about me" pinned to the bottom). */
 @media (max-width: 809px) {
@@ -563,7 +563,7 @@ html[data-g-scrolled] #g-topblur { opacity: 1; }
 /* ---------- Phone (up to 809) ---------- */
 @media (max-width: 809px) {
   #main * { max-width: 100%; }
-  html[data-g-scrolled] ${N("Nav (fixed)")} { top: 10px !important; max-width: calc(100% - 56px) !important; padding: 8px 8px 8px 16px !important; margin-bottom: calc(var(--g-nav-pad, 32px) - 16px) !important; } /* 8px inside the 20px phone margins */
+  html[data-g-scrolled] ${N("Nav (fixed)")} { top: 10px !important; max-width: var(--g-pill-w, calc(100% - 56px)) !important; padding: 8px 8px 8px 16px !important; margin-bottom: calc(var(--g-nav-pad, 32px) - 16px) !important; } /* 8px inside the 20px phone margins */
   ${ROW} { padding-top: 22px !important; padding-bottom: 22px !important; gap: 14px !important;
     margin-left: -12px !important; margin-right: -12px !important; padding-left: 12px !important; padding-right: 12px !important; width: calc(100% + 24px) !important; }
   ${ROW}::after { left: 12px; right: 12px; }
@@ -680,7 +680,7 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
 ${N("04 About")} { position: relative !important; }
 ${N("04 About")} > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 ${N("04 About")} > *:not(canvas) { position: relative; z-index: 1; }
-html[data-g-about] ${N("04 About")} { padding-top: 64px !important; padding-bottom: 64px !important; }
+html[data-g-about] ${N("04 About")} { padding-top: 144px !important; padding-bottom: 144px !important; } .g-studio { padding: 0 40px; box-sizing: border-box; }
 [data-g-studio] { display: none !important; }
 .g-studio { display: flex; flex-direction: column; gap: 36px; width: 100%; box-sizing: border-box; margin-top: 40px; }
 .g-sp { margin: 0; max-width: 34ch; font: 300 clamp(22px, 2.1vw, 32px)/1.35 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; text-wrap: pretty; }
@@ -691,7 +691,7 @@ html[data-g-about] ${N("04 About")} { padding-top: 64px !important; padding-bott
   transition: color .3s ease, background-size .3s ease; } /* one continuous line under the split words */
 .g-sp-cta a:hover { color: #F4F3EE; background-image: linear-gradient(#F4F3EE, #F4F3EE); }
 .g-aw { display: inline-block; }
-@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 40px !important; padding-bottom: 40px !important; } }
+@media (max-width: 809px) { .g-studio { gap: 26px; } .g-sp { max-width: 92%; } html[data-g-about] ${N("04 About")} { padding-top: 88px !important; padding-bottom: 88px !important; } .g-studio { padding: 0 4px; } }
 ${N("01 Hero")} > *:not(${N("About toggle")}) { transition: filter .7s ${EASE}, opacity .7s ${EASE}; }
 html[data-g-about] ${N("01 Hero")} > *:not(${N("About toggle")}) { filter: blur(3px); opacity: .6; }
 html[data-g-about] .g-gift-tag { opacity: 0 !important; animation: none; }
@@ -1701,7 +1701,7 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
             if (keep <= 0) continue
             const local = clamp01((P * 1.35 - d * 1.1 - hash2(x, y, 73) * 0.15) / 0.3)
             if (local <= 0) continue
-            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${(0.22 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.05 + keep * 0.13) * local).toFixed(3)})`
+            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${(0.1 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.02 + keep * 0.05) * local).toFixed(3)})` // as soft as the project rows
             ctx.fillRect(ox + x * cell, oy + y * cell, cell - 1, cell - 1)
         }
     }
@@ -2142,8 +2142,9 @@ function setupFX() {
             html.style.setProperty("--g-nav-h", navEl.offsetHeight + "px")
             // pill width as a plain px value, so the width animates both ways (a min() formula can't be interpolated)
             const pw = navEl.parentElement ? navEl.parentElement.clientWidth : window.innerWidth
-            const m = Math.max(64, (window.innerWidth - 1200) / 2 + 64) // same as --g-m
-            html.style.setProperty("--g-pill-w", pw - 2 * m + "px") // 4 Dec: the logo and action pills sit exactly on the page margins
+            // 5 Dec: the pills start just inside where the logo and actions already sit, so they only travel ~10px on scroll
+            const m = Math.max(6, (parseFloat(cs.paddingLeft) || 0) - 10)
+            html.style.setProperty("--g-pill-w", pw - 2 * m + "px")
         }
         // switch back as soon as the visitor is near the top (the page no longer shifts, so little hysteresis is needed)
         const navNext = navOn ? y > 32 : y > 56

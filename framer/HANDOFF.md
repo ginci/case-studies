@@ -843,3 +843,9 @@ Batch A went live with this publish too.
 - Top band: light cubes only, at low contrast (screen blend), with a few mint glints.
 - `cubeWash(host, cell, clear, depth)` is now the folder hover style: all four edges, square cells, lighter (alpha .05–.18). The interlude hover uses it with 12px cells. The folders' own wash is lighter to match.
 - Folders: the breakdown sits at the top-left of the card, beside the ↗. The card top padding is 88px (70px compact), so the fanned-out cards clear it.
+
+## 5 Dec 2026 (later): shorter nav travel, softer cubes, new folder card (uploaded, not published)
+- Nav on scroll: `--g-pill-w` = parent width − 2 × (unscrolled nav padding − 10). The logo and action pills only move ~10px sideways (plus the 22px lift) instead of ~80px. Tablet and phone use the same variable.
+- Studio panel: padding is now 144px top and bottom (88px on phones), and the text block has 40px side padding, so the first line and the closing line sit clear of the cubes.
+- Cube washes (`cubeWash`: studio panel and interlude; the folders' `useWash`) use the project-row alpha: .02 + keep × .05, with mint glints at .1.
+- Folder card: the title (20px) and a plain-words line sit at the top, level with the ↗. The text comes from the new "About" prop, or by title from `DESC`. The folder sits centred and up to 1.3× bigger. "What's inside" shows at the bottom on hover. The phone .75 zoom is gone, because the scale handles it.
