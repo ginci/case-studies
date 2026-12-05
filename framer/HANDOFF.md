@@ -925,3 +925,21 @@ Batch A went live with this publish too.
 - Interlude: dark see-through panel [9,10,12] at 62% over its own drifting shader (`.g-inter-sh`: teal / navy / violet radial gradients, blurred, 38s drift, faded at the top and bottom); veil rgba(8,9,12,.5).
 - Hero: Gift will design it; the three options are not being pursued.
 - Verified live: no errors, footer is one colour, edge canvas gone, contact block on case studies, band full width, status 20px, studio auto-close puts Featured work at the top (0px).
+
+## 9 Dec 2026: published 15aabc2c7 (scroll-stepped cube edges, after Gift's reference video)
+- Reference: a section edge breaking into big square blocks that switch on or off one at a time as you scroll (no fades), with a few stragglers left behind. It's paced by scroll, not by time.
+- One gate for every edge (`gateOn` / `gateTh` in ThemeToggle): each cube has its own threshold (row plus hash, a few stragglers). `out` means the edge breaks up as it rises; `in` means it builds from the dense side. A single rAF-throttled scroll driver (`onScrollFrame`) redraws a canvas only when its step changes.
+- Top band: still falls into place on load and page switches, then breaks up block by block over the first 60% of a screen of scrolling. It comes back on the way up.
+- Footer feed (84px desktop / 48px phone, cubes 12/8): builds up from the bottom edge over the last half-screen and is complete at the very bottom. It keeps its slow twinkle.
+- Interlude:
+  - It's on the page background now (own shader `.g-inter-sh` and the dark `pixelPanel` removed).
+  - The start and end are `canvas.g-iedge` bands, 6×24px cubes on desktop and 5×16px on phone. The colours are solid page tones (near black, deep teal, navy, dark green) with a few light and mint cubes.
+  - The start breaks up as it rises through the screen; the end builds up as you reach it.
+  - The "Shots" heading, line and "View all shots" link moved inside the section, right above the rows.
+  - The height follows the content (padding 168px desktop / 96px phone), so there's no empty screen on phones (604px instead of 92vh).
+- Hover chips (project "See what we did", "View shots", folders): smaller. Padding 8/12/8/10, 12.5px text, 14px icon.
+- Socials to copyright: 48px less on desktop (`05 Contact` padding-bottom 240 → 192; `.g-contact` 200 → 152) and 32px less on phones (72 → 40).
+- Phones:
+  - Project rows line up with the section edge (the 40px indent is gone), so the titles stay on one line, with the year/industry above and the arrow box at the right.
+  - The hero lede sits 24px lower, so the "Tap me" tag no longer covers the headline.
+- Verified live, desktop and phone: no errors, the interlude children are [edges, intro, rows], the band and feed are present, contact padding is 192/40 and the chip padding is 8/12/8/10. Screenshots: `mockups/27nov/40-interlude-edge-live.png`, `41-phone-interlude-live.png`.

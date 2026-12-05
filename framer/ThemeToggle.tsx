@@ -590,6 +590,8 @@ html[data-g-status] #g-topblur { -webkit-mask: linear-gradient(#000, #000) var(-
 ${N("05 Contact")} { background-image: linear-gradient(to bottom, rgba(20, 32, 31, 0) 0%, rgba(20, 32, 31, 0.04) 14%, rgba(20, 32, 31, 0.12) 26%,
   rgba(20, 32, 31, 0.25) 38%, rgba(20, 32, 31, 0.42) 50%, rgba(20, 32, 31, 0.6) 62%, rgba(20, 32, 31, 0.77) 74%, rgba(20, 32, 31, 0.9) 86%, #14201F 100%); }
 ${N("06 Footer")} { background-color: #14201F; position: relative; }
+${N("05 Contact")} { padding-bottom: 192px !important; } /* 9 Dec: socials sit closer to the copyright line */
+@media (max-width: 809px) { ${N("05 Contact")} { padding-bottom: 40px !important; } }
 /* Footer: a hairline above the copyright and the back-to-top button, inside the content margins */
 ${N("06 Footer")}::before { content: ""; position: absolute; top: 0; left: var(--g-fl, 0); right: var(--g-fr, 0); height: 1px; background: rgba(244, 243, 238, 0.12); pointer-events: none; }
 
@@ -656,7 +658,7 @@ ${ROW} { width: 100vw !important; max-width: none !important; margin-left: calc(
   border-radius: 0 !important; isolation: isolate; }
 ${ROW}::after { left: 0 !important; right: 0 !important; }
 ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
-@media (max-width: 809px) { ${ROW} { padding-top: 26px !important; padding-bottom: 26px !important; } }
+@media (max-width: 809px) { ${ROW} { padding-top: 24px !important; padding-bottom: 24px !important; padding-left: calc(50vw - 50%) !important; padding-right: calc(50vw - 50%) !important; } }
 /* year · industry: appears beside the title on hover (always shown on touch screens) */
 .g-row-meta { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px !important; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace !important;
   letter-spacing: .08em !important; text-transform: uppercase; color: #A3A29C !important;
@@ -671,10 +673,10 @@ ${ROW} > *:not(.g-row-px) { position: relative; z-index: 1; }
   ${ROW}:hover .g-row-meta { opacity: 1; transform: none; transition-delay: .1s; }
 }
 /* cursor: a rounded "See what we did" chip follows the pointer over projects */
-#g-preview { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 18px 12px 14px; background: #F4F3EE; color: #121211; white-space: nowrap;
-  font: 500 14px/1 Outfit, sans-serif; letter-spacing: .01em; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); will-change: transform, opacity; }
-#g-preview svg { width: 18px; height: 18px; flex: 0 0 18px; overflow: visible; }
+#g-preview { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 12px 8px 10px; background: #F4F3EE; color: #121211; white-space: nowrap;
+  font: 500 12.5px/1 Outfit, sans-serif; letter-spacing: .01em; box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); will-change: transform, opacity; }
+#g-preview svg { width: 14px; height: 14px; flex: 0 0 14px; overflow: visible; }
 #g-preview .g-lid { transform-box: fill-box; transform-origin: 50% 50%; animation: g-blink 3.6s ease-in-out infinite; }
 @keyframes g-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.08); } } /* a quick blink every few seconds */
 @media (prefers-reduced-motion: reduce) { #g-preview .g-lid { animation: none; } }
@@ -739,12 +741,15 @@ ${S("Back to top")}, ${S("Back to top")}:hover, ${S("Back to top")}:focus-visibl
 #g-band { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
 #g-boot { position: fixed; inset: 0; z-index: 9998; pointer-events: none; width: 100vw; height: 100vh; transition: opacity .18s ease-out; }
 ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
-/* Batch C: the interlude before the folders. Page, cubes into a dark space (20%), gallery (60%), cubes back out (20%). */
-.g-inter { position: relative; flex: none; width: 100vw; margin-left: calc(50% - 50vw); height: 100vh; min-height: 600px; max-height: 1100px; isolation: isolate; color: #F4F3EE; }
-.g-inter > canvas.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.g-inter-link { position: absolute; left: 0; right: 0; top: 20%; height: 60%; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+/* 9 Dec: the interlude sits on the page background. Cube edges at its start and end switch on and off with the scroll;
+   the "Shots" heading sits inside, right above the rows. The height follows the content. */
+.g-inter { position: relative; flex: none; width: 100vw; margin-left: calc(50% - 50vw); display: flex; flex-direction: column; gap: 48px; box-sizing: border-box;
+  padding: 168px 0; isolation: isolate; color: #F4F3EE; }
+.g-inter > canvas.g-iedge { position: absolute; left: 0; width: 100%; z-index: 0; pointer-events: none; }
+.g-inter > canvas.g-top { top: 0; } .g-inter > canvas.g-bot { bottom: 0; }
+.g-inter-link { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px;
   overflow: hidden; text-decoration: none; color: inherit; outline-offset: -4px; }
-.g-inter-row { display: flex; gap: 16px; width: max-content; height: min(23vh, 230px); animation: g-marq 80s linear infinite; }
+.g-inter-row { display: flex; gap: 16px; width: max-content; height: clamp(150px, 22vh, 230px); animation: g-marq 80s linear infinite; }
 .g-inter-row.g-r2 { animation-direction: reverse; animation-duration: 100s; }
 .g-inter-row img { height: 100%; width: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; opacity: .42; filter: saturate(.75);
   transition: opacity .6s ease, filter .6s ease; }
@@ -757,20 +762,20 @@ ${N("06 Footer")} > canvas.g-feed { position: absolute; left: 0; bottom: 0; widt
 .g-inter-cap em { font: 400 13px/1 Outfit, sans-serif; font-style: normal; color: #A3A29C; margin-top: 4px; }
 .g-inter-px { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; } /* 7 Dec: no blend mode (it flipped in the light theme) */
 @media (hover: hover) and (pointer: fine) { .g-inter-link, .g-inter-link * { cursor: none !important; } .g-inter-cap em { display: none; } }
-@media (max-width: 809px) { .g-inter { height: 92vh; min-height: 520px; } .g-inter-row { height: 17vh; gap: 10px; } .g-inter-link { gap: 10px; } .g-inter-cap { left: 16px; padding: 14px 16px 16px; } }
+@media (max-width: 809px) { .g-inter { padding: 96px 0; gap: 28px; } .g-inter-row { height: 124px; gap: 10px; } .g-inter-link { gap: 10px; } .g-inter-cap { left: 16px; padding: 14px 16px 16px; } }
 @media (prefers-reduced-motion: reduce) { .g-inter-row { animation: none; } }
 /* Cursor chip shared by the interlude and the folders (same look as the project chip). */
-.g-chip { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 18px 12px 14px; background: #F4F3EE; color: #121211; white-space: nowrap; font: 500 14px/1 Outfit, sans-serif; letter-spacing: .01em;
+.g-chip { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 12px 8px 10px; background: #F4F3EE; color: #121211; white-space: nowrap; font: 500 12.5px/1 Outfit, sans-serif; letter-spacing: .01em;
   box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); opacity: 0; transform: translate3d(-200px, -200px, 0) translate(-50%, -50%) scale(.6);
   transition: opacity .3s ease, transform .38s cubic-bezier(.2, .7, .2, 1); will-change: transform, opacity; }
 .g-chip.g-on { opacity: 1; }
-.g-chip svg { width: 18px; height: 18px; flex: 0 0 18px; overflow: visible; }
-.g-chip b { font-weight: 500; font-size: 15px; line-height: 1; }
+.g-chip svg { width: 14px; height: 14px; flex: 0 0 14px; overflow: visible; }
+.g-chip b { font-weight: 500; font-size: 13px; line-height: 1; }
 /* 5 Dec: hero hierarchy: the pixel headline carries the hero (bigger, set on the component), the lede steps back */
 ${N("01 Hero")} ${N("Lede")} p { font-size: 17px !important; line-height: 1.65 !important; color: #8E8D87 !important; }
 ${N("01 Hero")} ${N("Lede")} { margin-top: 20px !important; }
-@media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} { margin-top: 10px !important; } }
+@media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} { margin-top: 34px !important; } }
 @media (max-width: 809px) { ${N("01 Hero")} ${N("Lede")} p { font-size: 14.5px !important; line-height: 1.6 !important; } }
 /* ---------- 6 Dec ---------- */
 /* The status tags are fixed inside the hero: keep the hero above later sections so they stay visible and hoverable. */
@@ -826,7 +831,7 @@ html[data-g-snap] ${N("04 About")}, html[data-g-snap] ${N("04 About")} *, html[d
 /* Contact email: larger, filling the column */
 ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { font-size: clamp(40px, 10.2vw, 160px) !important; line-height: 1 !important; letter-spacing: -0.04em !important; white-space: nowrap !important; }
 /* The same contact block on every other page */
-.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px 120px 200px; color: #F4F3EE;
+.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px 120px 152px; color: #F4F3EE;
   background-image: linear-gradient(to bottom, rgba(20, 32, 31, 0) 0%, rgba(20, 32, 31, 0.12) 26%, rgba(20, 32, 31, 0.42) 50%, rgba(20, 32, 31, 0.77) 74%, #14201F 100%); }
 .g-contact p { margin: 0; }
 .g-contact-label { font: 400 12px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: #85847E; margin-bottom: 104px !important; }
@@ -835,17 +840,8 @@ ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { f
   padding-bottom: 10px; background: linear-gradient(#F4F3EE, #F4F3EE) left bottom / 0 2px no-repeat; transition: background-size .6s ${EASE}; }
 .g-contact-email:hover, .g-contact-email:focus-visible { background-size: 100% 2px; outline: none; }
 .g-contact-soc { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 104px; font: 400 12px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: #F4F3EE; }
-@media (max-width: 809px) { .g-contact { padding: 72px 20px; } .g-contact-label { margin-bottom: 32px !important; } .g-contact-line { font-size: 17px; } .g-contact-soc { margin-top: 32px; gap: 12px 24px; } }
+@media (max-width: 809px) { .g-contact { padding: 72px 20px 40px; } .g-contact-label { margin-bottom: 32px !important; } .g-contact-line { font-size: 17px; } .g-contact-soc { margin-top: 32px; gap: 12px 24px; } }
 /* Interlude: shots at full strength under a dim veil; on hover a soft light follows the pointer. No blend modes. */
-.g-inter > canvas.g-panel { opacity: .62; }
-/* 8 Dec: the section's own shader: teal, navy and violet light drifting slowly across a dark base, like the page background */
-.g-inter-sh { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(38% 46% at 22% 32%, rgba(31, 96, 84, .55), transparent 70%), radial-gradient(44% 52% at 78% 68%, rgba(34, 52, 128, .55), transparent 70%),
-    radial-gradient(30% 38% at 58% 22%, rgba(74, 46, 120, .35), transparent 70%), #0B0C0E;
-  background-size: 180% 180%; background-position: 0% 0%; filter: blur(30px);
-  -webkit-mask-image: linear-gradient(transparent 0, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 24%, #000 76%, transparent 100%); }
-@media (prefers-reduced-motion: no-preference) { .g-inter-sh { animation: g-inter-drift 38s ease-in-out infinite alternate; } }
-@keyframes g-inter-drift { 0% { background-position: 0% 0%; } 50% { background-position: 100% 40%; } 100% { background-position: 30% 100%; } }
 .g-inter-veil { background: rgba(8, 9, 12, .5) !important; }
 .g-inter-row img, .g-inter-link:hover .g-inter-row img, .g-inter-link:focus-visible .g-inter-row img { opacity: 1 !important; filter: none !important; }
 ${LIGHT} .g-inter-row img, ${LIGHT} .g-inter-link:hover .g-inter-row img, ${LIGHT} .g-inter-link:focus-visible .g-inter-row img { filter: invert(1) hue-rotate(180deg) !important; }
@@ -1693,6 +1689,54 @@ function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell:
         ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
     }
 }
+// 9 Dec: cube edges tied to the scroll, like a page breaking into blocks. Each cube has its own threshold, so as the
+// edge moves through the screen the cubes switch on or off one at a time (no fades): the thin side first, a few
+// stragglers last. out = the edge breaks up as it rises; in = it builds up from the dense side.
+const gateTh = (x: number, y: number, t: number) => { const q = hash2(x, y, 83); return t * 0.72 + q * q * 0.28 }
+const gateOn = (x: number, y: number, t: number, p: number, out: boolean) => (out ? p < gateTh(x, y, t) : p >= 1 - gateTh(x, y, t))
+const SCROLLERS = new Set<() => void>()
+let scrollHooked = false
+function onScrollFrame(fn: () => void) {
+    if (!scrollHooked) {
+        scrollHooked = true
+        let q = 0
+        const kick = () => { if (!q) q = requestAnimationFrame(() => { q = 0; SCROLLERS.forEach((f) => f()) }) }
+        window.addEventListener("scroll", kick, { passive: true }); window.addEventListener("resize", kick)
+    }
+    SCROLLERS.add(fn); fn()
+}
+// The interlude's start and end: solid cubes in the page's own colours (near black, deep teal, navy) with a few light
+// and mint ones, butting up against each other like the blocks of a breaking edge.
+const IPAL = (x: number, y: number) => {
+    const h = hash2(x, y, 87)
+    return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? "rgba(31, 60, 56, 0.75)" : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : "rgba(168, 230, 217, 0.22)"
+}
+function edgeCubes(host: HTMLElement, cls: string, denseTop: boolean, out: boolean, prog: (r: DOMRect, vh: number) => number) {
+    if (host.querySelector(`:scope > canvas.${cls}`)) return
+    const c = document.createElement("canvas"); c.className = "g-iedge " + cls; c.setAttribute("aria-hidden", "true"); host.prepend(c)
+    const ctx = c.getContext("2d")!, still = reduceMotion()
+    let w = 0, H = 0, cell = 24, rows = 6, dpr = 1, last = -1
+    const size = () => {
+        dpr = Math.min(2, window.devicePixelRatio || 1); w = host.clientWidth; cell = CUBE(); rows = window.innerWidth < 810 ? 5 : 6; H = rows * cell
+        c.width = Math.round(w * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px"; last = -1
+    }
+    const draw = () => {
+        if (!c.isConnected) { SCROLLERS.delete(draw); return }
+        const vh = window.innerHeight, r = c.getBoundingClientRect()
+        const p = still ? (out ? 0 : 1) : Math.round(clamp01(prog(r, vh)) * 200) / 200
+        if (p === last) return
+        last = p
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
+        const cols = Math.ceil(w / cell)
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = denseTop ? 1 - y / rows : (y + 1) / rows // 1 on the dense side
+            if (hash2(x, y, 81) > Math.pow(t, 1.3) * 0.94 || !gateOn(x, y, t, p, out)) continue
+            ctx.fillStyle = IPAL(x, y); ctx.fillRect(x * cell, y * cell, cell, cell)
+        }
+    }
+    size(); onScrollFrame(draw)
+    new ResizeObserver(() => { size(); draw() }).observe(host)
+}
 // Top of the page: a band of cubes over the first 24% of the screen. Light and dark cubes in overlay blend, so they
 // pick up the shader's colours. It belongs to the page (scrolls away). Cubes pop in on load and on page switches,
 // then a few keep twinkling while the band is on screen.
@@ -1722,7 +1766,10 @@ function setupBand() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
         const el = (now - t0) / 1000
         let busy = false
-        flickerCubes(ctx, w, H, cell, 0, true, 1.15, still ? undefined : (x, y, rows) => {
+        const p = still ? 0 : clamp01(window.scrollY / (window.innerHeight * 0.6))
+        flickerCubes(ctx, w, H, cell, 0, true, 1.15, (x, y, rows) => {
+            if (!gateOn(x, y, 1 - y / rows, p, true)) return 0 // 9 Dec: scrolled away, block by block
+            if (still) return 1
             const k = clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
             if (k < 1) busy = true
             return k
@@ -1733,6 +1780,11 @@ function setupBand() {
     const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
     size(); draw(performance.now()); start()
     b.__gReplay = () => { t0 = performance.now(); start() }
+    let lastP = -1
+    onScrollFrame(() => { // redraw while the band is in reach, only when the step changes
+        const p = Math.round(clamp01(window.scrollY / (window.innerHeight * 0.6)) * 200)
+        if (p !== lastP && !raf && cv.isConnected) { lastP = p; draw(performance.now()) }
+    })
     document.addEventListener("click", (e) => {
         if ((e.target as Element)?.closest?.('[data-framer-name^="Back to top"]')) setTimeout(() => b.__gReplay(), 650)
     })
@@ -1892,24 +1944,29 @@ function setupFeedOff() {
     const c = document.createElement("canvas")
     c.className = "g-feed"; c.setAttribute("aria-hidden", "true"); f.prepend(c)
     const ctx = c.getContext("2d")!, still = reduceMotion()
-    let frame = 0, raf = 0, last = 0, seen = false, w = 0, H = 0, cell = 12, dpr = 1
+    let frame = 0, raf = 0, last = 0, seen = false, w = 0, H = 0, cell = 12, dpr = 1, p = 1, lastP = -1
     const size = () => {
         dpr = Math.min(2, window.devicePixelRatio || 1); w = f.clientWidth; const phone = window.innerWidth < 810
-        cell = phone ? 8 : 12; H = phone ? 40 : 64
+        cell = phone ? 8 : 12; H = phone ? 48 : 84
         c.width = Math.round(w * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px"
     }
     const draw = () => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
-        flickerCubes(ctx, w, H, cell, frame, false)
+        flickerCubes(ctx, w, H, cell, frame, false, 1, still ? undefined : (x, y, rows) => (gateOn(x, y, (y + 1) / rows, p, false) ? 1 : 0))
     }
+    // 9 Dec: 0 while the page end is more than half a screen away, 1 at the very bottom
+    const prog = () => { const r = c.getBoundingClientRect(), vh = window.innerHeight; return Math.round(clamp01(1 - (r.bottom - vh) / (vh * 0.5)) * 200) / 200 }
     const loop = (now: number) => {
         raf = 0
         if (!seen || !c.isConnected) return
         if (now - last > 80) { last = now; frame++; draw() } // ~12fps reads as static
         raf = requestAnimationFrame(loop)
     }
-    size(); draw()
-    if (!still) new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop) }).observe(c)
+    size(); p = prog(); draw()
+    if (!still) {
+        new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop) }).observe(c)
+        onScrollFrame(() => { if (!c.isConnected) return; p = prog(); if (p !== lastP) { lastP = p; draw() } })
+    }
     new ResizeObserver(() => { size(); draw() }).observe(f)
 }
 // Cursor chip used by the interlude (same look as the project chip).
@@ -1959,8 +2016,8 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!raf) draw() }).observe(host)
     return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
 }
-// Batch C: the interlude before the folders ("03 Shelf"). About one screen tall: the page breaks into cubes and
-// falls into a dark space, a slow gallery of website shots runs through the middle, then cubes lead back out.
+// Batch C: the interlude before the folders ("03 Shelf"). 9 Dec: on the page background, between two cube edges that follow the scroll, and
+// a slow gallery of website shots right under the "Shots" heading.
 const SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
     "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const SHOTS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14"/><path d="M3 8h18"/><rect x="6" y="11" width="5" height="4" fill="currentColor" stroke="none"/></svg>`
@@ -1969,7 +2026,7 @@ function setupInterlude() {
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
     let intro = document.querySelector<HTMLElement>(".g-inter-intro")
-    if (sec && intro && sec.nextElementSibling === shelf && intro.nextElementSibling === sec) return
+    if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement === sec) return
     if (!intro) { // 6 Dec: a short introduction before the interlude starts
         intro = document.createElement("div"); intro.className = "g-inter-intro"
         intro.innerHTML = `<p class="g-sec-title">Shots</p><p class="g-inter-sub">Screens we’ve designed and shipped, from dashboards to checkouts.</p><a class="g-inter-all" href="/work#shots">View all shots →</a>`
@@ -1996,9 +2053,11 @@ function setupInterlude() {
             a.addEventListener("pointerleave", (e) => { wash && wash(0); chipAt(chip, false, e.clientX, e.clientY) })
         }
     }
-    shelf.before(intro); shelf.before(sec)
-    if (!sec.querySelector(":scope > .g-inter-sh")) { const sh = document.createElement("i"); sh.className = "g-inter-sh"; sh.setAttribute("aria-hidden", "true"); sec.prepend(sh) }
-    pixelPanel(sec, [9, 10, 12], Math.round((sec.clientHeight * 0.2) / CUBE()) * CUBE(), CUBE()) // 8 Dec: dark and see-through (CSS), over moving shader colours
+    shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-inter-link")) // 9 Dec: the heading sits right above the rows
+    sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
+    // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
+    edgeCubes(sec, "g-top", true, true, (r, vh) => (vh * 0.92 - r.top) / (vh * 0.62))
+    edgeCubes(sec, "g-bot", false, false, (r, vh) => (vh - r.top) / (vh * 0.55))
 }
 let gPath = ""
 function onRouteChange() {
