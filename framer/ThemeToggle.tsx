@@ -905,7 +905,7 @@ ${ROW} > .g-pops { position: absolute !important; inset: 0; z-index: 2 !importan
 .g-pops.g-on .g-pop-r { opacity: 1; transform: translate(var(--g-pr, 0px), -36%) scale(1) rotate(4deg); transition-delay: .07s; }
 ${LIGHT} .g-pop { filter: invert(1) hue-rotate(180deg); }
 /* The project cursor is just the eye, in a 40px circle */
-#g-preview { width: 40px; height: 40px; padding: 0 !important; gap: 0 !important; border-radius: 50%; justify-content: center; }
+#g-preview { width: 40px; height: 40px; padding: 0 !important; gap: 0 !important; border-radius: 50% !important; justify-content: center; }
 #g-preview svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
 /* Interlude: more air between and along the rows, rows run edge to edge, heading lines up with "Featured work" */
 .g-inter { gap: 56px; padding: 168px 0 !important; } /* a page-wide side padding was narrowing the rows */
@@ -2140,7 +2140,8 @@ function setupInterlude() {
     let intro = document.querySelector<HTMLElement>(".g-inter-intro")
     const align = () => { // 10 Dec: the heading starts where "Featured work" starts
         const sw = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Selected work"]')).find((e) => e.offsetWidth)
-        const it = document.querySelector<HTMLElement>(".g-inter-intro")
+        const it = document.querySelector<HTMLElement>(".g-inter-intro"), si = document.querySelector<HTMLElement>(".g-inter")
+        if (si) { si.style.setProperty("padding-left", "0px", "important"); si.style.setProperty("padding-right", "0px", "important") } // a page-wide rule pads every section
         if (sw && it) { const x = Math.round(sw.getBoundingClientRect().left) + "px"; if (it.style.paddingLeft !== x) { it.style.paddingLeft = x; it.style.paddingRight = x } }
     }
     if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement === sec) { align(); return }

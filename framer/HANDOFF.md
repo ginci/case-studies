@@ -944,7 +944,7 @@ Batch A went live with this publish too.
   - The hero lede sits 24px lower, so the "Tap me" tag no longer covers the headline.
 - Verified live, desktop and phone: no errors, the interlude children are [edges, intro, rows], the band and feed are present, contact padding is 192/40 and the chip padding is 8/12/8/10. Screenshots: `mockups/27nov/40-interlude-edge-live.png`, `41-phone-interlude-live.png`.
 
-## 10 Dec 2026: Gift's final-changes round (uploaded, NOT published)
+## 10 Dec 2026: Gift's final-changes round (published a1ef61ea2, then d44447a2a)
 - **Top blur:** a 56px drip (48px on phones) that fades out, with no hard edge.
 - **Bottom cubes:** the footer cubes are as tall as the top band (24% of the screen) with the same look, so the page ends the way it starts.
 - **Studio:**
@@ -974,3 +974,12 @@ Batch A went live with this publish too.
 - **Contact:** the line above the email is bigger (22–34px), with more room under it.
 - **Now playing on phones:** it unfolds on tap again. The width used to be measured from the row after the other tags hid, which gave 28px.
 - **Parked:** a more geometric "G" in the logo, to be done last.
+- **Follow-up fix (d44447a2a):**
+  - The eye chip's radius needed `!important`, because a global `* { border-radius: 0 !important }` was winning.
+  - A page-wide rule pads every section 120px, so the interlude now sets inline `padding-left/right: 0 !important`. Its rows run 0–1440.
+- **Verified live:**
+  - No errors.
+  - The eye chip is 40×40 and round.
+  - The studio close holds the screen still, then glides Featured work to 0.
+  - Phone now-playing opens on tap (28px to 169px).
+  - Phone folders are 350px wide, one per row.
