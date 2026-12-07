@@ -20,7 +20,8 @@ export default function NowPlaying(props: Props) {
         if (!open || !root.current) return
         // Phones: the "Creating" pill steps aside while this is open, so the track gets the whole status row.
         const row = window.innerWidth < 810 ? (root.current.closest('[data-framer-name="Status row"]') as HTMLElement | null) : null
-        if (row) { row.setAttribute("data-g-np-open", ""); setRoom(Math.max(28, Math.floor(row.getBoundingClientRect().width))); return () => row.removeAttribute("data-g-np-open") }
+        // 10 Dec fix: measure from the row's left edge to the screen edge; the row's own width shrinks to 28px once the other tags hide
+        if (row) { const left = row.getBoundingClientRect().left; row.setAttribute("data-g-np-open", ""); setRoom(Math.max(28, Math.floor(window.innerWidth - left - 20))); return () => row.removeAttribute("data-g-np-open") }
         const left = root.current.getBoundingClientRect().left
         setRoom(Math.max(28, Math.min(360, Math.floor(window.innerWidth - left - 20))))
     }, [open])

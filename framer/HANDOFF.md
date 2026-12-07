@@ -943,3 +943,34 @@ Batch A went live with this publish too.
   - Project rows line up with the section edge (the 40px indent is gone), so the titles stay on one line, with the year/industry above and the arrow box at the right.
   - The hero lede sits 24px lower, so the "Tap me" tag no longer covers the headline.
 - Verified live, desktop and phone: no errors, the interlude children are [edges, intro, rows], the band and feed are present, contact padding is 192/40 and the chip padding is 8/12/8/10. Screenshots: `mockups/27nov/40-interlude-edge-live.png`, `41-phone-interlude-live.png`.
+
+## 10 Dec 2026: Gift's final-changes round (uploaded, NOT published)
+- **Top blur:** a 56px drip (48px on phones) that fades out, with no hard edge.
+- **Bottom cubes:** the footer cubes are as tall as the top band (24% of the screen) with the same look, so the page ends the way it starts.
+- **Studio:**
+  - Paragraph weight is 300.
+  - Padding is 288px (168px on phones).
+  - The CTA is reworked: the question "Have a product that deserves this kind of care?", one line of copy, and a "Start a project →" button.
+  - The navy fill is replaced by the page shader through a depth layer (`.g-depth`: soft teal centre, dark vignette), with scroll-stepped cube edges.
+  - Grid lines fade (`data-g-deep`) while you're inside the studio or the interlude.
+- **Studio auto-close:**
+  - The content fades out (`data-g-closing`, 380ms).
+  - The section then folds away while what's on screen holds still (scroll compensation).
+  - The page then glides Featured work to the top.
+- **Work list:**
+  - Titles and year/industry are centred. The Name box gets 72px of left padding to balance the arrow box.
+  - Rows are taller (72px padding; 34px on phones).
+  - On hover, two small shots (168px, cover plus one case screen, `ROW_POPS`) pop out beside the title.
+  - The cursor chip is just the eye, in a 40px circle.
+- **Interlude:**
+  - It gets the same depth layer.
+  - The heading lines up with "Featured work".
+  - Rows run edge to edge: a page-wide 120px side padding was narrowing them.
+  - Gaps are 40px between rows and 32px between shots.
+- "More from me" padding-top is 200px (112px on phones).
+- **Folders:**
+  - At rest, the cards take turns peeking out, one folder at a time (1.3s on, 1.5s pause).
+  - On phones the folders stack one per row, with the folder beside the text.
+- **Contact:** the line above the email is bigger (22–34px), with more room under it.
+- **Now playing on phones:** it unfolds on tap again. The width used to be measured from the row after the other tags hid, which gave 28px.
+- **Parked:** a more geometric "G" in the logo, to be done last.

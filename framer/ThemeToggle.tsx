@@ -852,6 +852,74 @@ ${LIGHT} .g-inter-row img, ${LIGHT} .g-inter-link:hover .g-inter-row img, ${LIGH
   -webkit-mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 25%, #000 100%);
   mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 25%, #000 100%); }
 @media not all and (hover: hover) and (pointer: fine) { .g-inter-veil { background: rgba(14, 20, 38, .3); } }
+/* ---------- 10 Dec ---------- */
+/* Top blur: a soft drip 56px deep (48px on phones) that fades out, no hard bottom edge */
+#g-topblur { height: 56px !important; -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; }
+html[data-g-status] #g-topblur {
+  -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
+  mask-composite: exclude !important; }
+@media (max-width: 809px) { #g-topblur { height: 48px !important; } }
+/* Depth layer shared by the studio and the interlude: the page shader shows through, darker toward the edges, so the
+   section reads as a space you look into rather than a flat fill. The grid lines fade while you are inside one. */
+.g-depth { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; z-index: 0; pointer-events: none; display: block;
+  background: radial-gradient(60% 50% at 50% 48%, rgba(31, 96, 84, .16), transparent 70%), radial-gradient(130% 100% at 50% 50%, transparent 40%, rgba(5, 7, 8, .62) 100%);
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+#g-grid { transition: opacity .7s ease; }
+html[data-g-deep] #g-grid { opacity: .1 !important; }
+/* Studio: page shader + depth instead of the navy fill, scroll-stepped cube edges like the interlude */
+${N("04 About")} > i.g-depth, ${N("04 About")} > canvas.g-iedge { position: absolute !important; z-index: 0 !important; left: 50% !important; width: 100vw !important; transform: translateX(-50%); pointer-events: none;
+  opacity: 0; transition: opacity .6s ease; }
+${N("04 About")} > canvas.g-top { top: 0; } ${N("04 About")} > canvas.g-bot { bottom: 0; top: auto; }
+html[data-g-about] ${N("04 About")} > i.g-depth, html[data-g-about] ${N("04 About")} > canvas.g-iedge { opacity: 1; }
+${N("04 About")} > canvas.g-panel { display: none !important; }
+html[data-g-about] ${N("04 About")} { padding-top: 288px !important; padding-bottom: 288px !important; }
+.g-studio { gap: 56px; }
+.g-sp { font-weight: 300 !important; }
+.g-cta { align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; margin-top: 24px; }
+.g-cta .g-sp { max-width: 26ch; }
+.g-cta-sub { margin: 0; max-width: 40ch; font: 300 17px/1.55 Outfit, sans-serif; color: #A3A29C; }
+.g-cta-btn { display: inline-flex; align-items: center; gap: 16px; margin-top: 14px; padding: 18px 22px 18px 24px; background: #F4F3EE; color: #121211 !important; text-decoration: none;
+  font: 500 15px/1 Outfit, sans-serif; letter-spacing: .01em; transition: background-color .3s ease, gap .35s ${EASE}; }
+.g-cta-btn i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; background: #121211; color: #F4F3EE; font-size: 14px; transition: transform .35s ${EASE}; }
+.g-cta-btn:hover, .g-cta-btn:focus-visible { background: #FFFFFF; gap: 22px; outline: none; }
+.g-cta-btn:hover i { transform: translateX(2px); }
+@media (max-width: 809px) { html[data-g-about] ${N("04 About")} { padding-top: 168px !important; padding-bottom: 168px !important; } .g-studio { gap: 36px; } .g-cta-sub { font-size: 15px; } .g-cta-btn { padding: 16px 18px 16px 20px; } }
+/* Closing the studio: its content fades first, then it folds away without moving what is on screen */
+html[data-g-closing] .g-studio, html[data-g-closing] ${N("04 About")} > i.g-depth, html[data-g-closing] ${N("04 About")} > canvas.g-iedge { opacity: 0 !important; transition: opacity .38s ease !important; }
+/* Work list: centred titles and year / industry, taller rows; the arrow box is balanced on the left so the centre is true */
+${ROW} { padding-top: 72px !important; padding-bottom: 72px !important; }
+${ROW} ${N("Name")} { padding-left: 72px !important; box-sizing: border-box; }
+${ROW} ${N("Name")} p { text-align: center !important; }
+.g-row-meta { justify-content: center; }
+@media (max-width: 809px) { ${ROW} { padding-top: 34px !important; padding-bottom: 34px !important; } ${ROW} ${N("Name")} { padding-left: 52px !important; } }
+/* Two small shots pop out beside the title on hover */
+${ROW} > .g-pops { position: absolute !important; inset: 0; z-index: 2 !important; pointer-events: none; }
+.g-pop { position: absolute; left: 0; top: var(--g-py, 50%); width: 168px; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid rgba(244, 243, 238, .22);
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, .65); opacity: 0; transition: opacity .25s ease, transform .5s cubic-bezier(.34, 1.4, .64, 1); }
+.g-pop-l { transform: translate(calc(var(--g-pl, 0px) + 48px), -50%) scale(.55) rotate(0deg); }
+.g-pop-r { transform: translate(calc(var(--g-pr, 0px) - 48px), -50%) scale(.55) rotate(0deg); }
+.g-pops.g-on .g-pop-l { opacity: 1; transform: translate(var(--g-pl, 0px), -64%) scale(1) rotate(-5deg); }
+.g-pops.g-on .g-pop-r { opacity: 1; transform: translate(var(--g-pr, 0px), -36%) scale(1) rotate(4deg); transition-delay: .07s; }
+${LIGHT} .g-pop { filter: invert(1) hue-rotate(180deg); }
+/* The project cursor is just the eye, in a 40px circle */
+#g-preview { width: 40px; height: 40px; padding: 0 !important; gap: 0 !important; border-radius: 50%; justify-content: center; }
+#g-preview svg { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+/* Interlude: more air between and along the rows, rows run edge to edge, heading lines up with "Featured work" */
+.g-inter { gap: 56px; padding: 168px 0 !important; } /* a page-wide side padding was narrowing the rows */
+.g-inter-link { gap: 40px !important; width: 100% !important; max-width: none !important; margin: 0 !important; align-self: stretch !important; padding: 0 !important; }
+.g-inter-row { gap: 32px; }
+.g-inter-intro { max-width: none !important; align-self: stretch !important; }
+@media (max-width: 809px) { .g-inter { gap: 32px; padding: 96px 0 !important; } .g-inter-link { gap: 20px !important; } .g-inter-row { gap: 16px; } }
+${N("03 Shelf")} { padding-top: 200px !important; }
+@media (max-width: 809px) { ${N("03 Shelf")} { padding-top: 112px !important; } }
+/* Contact: a bigger line, with more room above the email */
+.g-cl, .g-cl * { font-size: clamp(22px, 2.2vw, 34px) !important; line-height: 1.35 !important; }
+.g-cl-last { padding-bottom: 32px !important; }
+.g-contact-line { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.35; margin-bottom: 48px !important; }
+@media (max-width: 809px) { .g-cl, .g-cl *, .g-contact-line { font-size: 21px !important; } .g-cl-last { padding-bottom: 20px !important; } .g-contact-line { margin-bottom: 28px !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1024,7 +1092,8 @@ const STUDIO_COPY = [
     "Every project starts with your users. We ask the sharp questions early, prototype fast and test with real people, so every screen earns its place and every decision has a reason.",
     "We bring a stylist’s eye and an engineer’s patience to the details others skip, because that is where trust is won. If it doesn’t feel right, it isn’t done.",
 ]
-const STUDIO_CTA = "Got a product that deserves that care? Let’s build it together."
+const STUDIO_CTA = "Have a product that deserves this kind of care?" // 10 Dec: reworked
+const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea to a live product that needs fixing."
 function renderStudio(): HTMLElement | null {
     const st = document.querySelector<HTMLElement>('[data-framer-name^="Statement"]')
     if (!st) return null
@@ -1034,8 +1103,8 @@ function renderStudio(): HTMLElement | null {
     const box = document.createElement("div"); box.className = "g-studio"
     const words = (t: string) => t.split(/\s+/).map((w) => `<span class="g-aw">${w}</span>`).join(" ")
     STUDIO_COPY.forEach((t, i) => { const p = document.createElement("p"); p.className = "g-sp " + (i % 2 ? "g-sp-r" : "g-sp-l"); p.innerHTML = words(t); box.appendChild(p) })
-    const cta = document.createElement("p"); cta.className = "g-sp g-sp-cta g-sp-r"
-    cta.innerHTML = `<a href="#contact">${words(STUDIO_CTA)}</a>`
+    const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
+    cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
         const c = document.querySelector<HTMLElement>('[data-framer-name="05 Contact"]'); if (!c) return
         e.preventDefault(); c.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -1046,7 +1115,11 @@ function renderStudio(): HTMLElement | null {
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
     // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
     // in the page's own background colour (not a darker block)
-    pixelPanel(sec, [17, 24, 42], window.innerWidth < 810 ? 96 : 168, window.innerWidth < 810 ? 16 : 24) // 6 Dec: navy, not near-black
+    // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
+    sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
+    addDepth(sec)
+    edgeCubes(sec, "g-top", true, true, (r, vh) => (vh * 0.92 - r.top) / (vh * 0.62))
+    edgeCubes(sec, "g-bot", false, false, (r, vh) => (vh - r.top) / (vh * 0.55))
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1065,6 +1138,9 @@ function playAboutWords(open: boolean) {
                 { duration: 760, delay: 260 + k++ * 42, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }))
         k += 6 // a short breath between paragraphs
     }
+    for (const e of Array.from(st.querySelectorAll<HTMLElement>(".g-cta-sub, .g-cta-btn")))
+        aboutAnims.push(e.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+            { duration: 700, delay: 260 + k++ * 42, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }))
 }
 
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
@@ -1115,18 +1191,26 @@ export function withAboutToggle(Component: any): ComponentType {
                 const r = sec.getBoundingClientRect()
                 if (r.height < 200 || r.top + r.height / 2 > 0) return
                 window.removeEventListener("scroll", onScroll)
-                // 7 Dec: close at once (no slide) and bring Featured work in from the top of the screen
+                // 10 Dec: smoother: the studio's content fades out, it folds away while what is on screen holds still, then
+                // the page glides Featured work up to the top of the screen
                 const root = document.documentElement
                 const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
-                root.setAttribute("data-g-snap", "")
-                setOpen(false)
-                let n = 0
-                const place = () => {
-                    if (root.hasAttribute("data-g-about") && n++ < 30) { requestAnimationFrame(place); return }
-                    if (work) window.scrollTo({ top: work.getBoundingClientRect().top + window.scrollY, behavior: "instant" as ScrollBehavior })
-                    requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute("data-g-snap")))
-                }
-                requestAnimationFrame(place)
+                root.setAttribute("data-g-closing", "")
+                setTimeout(() => {
+                    const before = work ? work.getBoundingClientRect().top : 0
+                    root.setAttribute("data-g-snap", "")
+                    setOpen(false)
+                    let n = 0
+                    const place = () => {
+                        if (root.hasAttribute("data-g-about") && n++ < 30) { requestAnimationFrame(place); return }
+                        if (work) window.scrollBy({ top: work.getBoundingClientRect().top - before, behavior: "instant" as ScrollBehavior })
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            root.removeAttribute("data-g-snap"); root.removeAttribute("data-g-closing")
+                            if (work && Math.abs(work.getBoundingClientRect().top) > 4) window.scrollTo({ top: work.getBoundingClientRect().top + window.scrollY, behavior: "smooth" })
+                        }))
+                    }
+                    requestAnimationFrame(place)
+                }, 380)
             }
             window.addEventListener("scroll", onScroll, { passive: true })
             return () => window.removeEventListener("scroll", onScroll)
@@ -1418,8 +1502,6 @@ export function withFollowPreview(Component: any): ComponentType {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">
                     <g className="g-lid"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" /><rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" stroke="none" /></g>
                 </svg>
-                {data?.phrase || CHIP_PHRASES[0]}
-                <b>→</b>
             </div>,
             document.body
         )
@@ -1495,6 +1577,11 @@ const ROW_META: Record<string, [string, string]> = { // [year, industry]: indust
     tranzakt: ["2026", "B2B fintech"], dado: ["2023", "Food delivery"], "9mobile": ["2024", "Telecoms"],
     nsia: ["2023", "Agriculture supply chain"], contentscribe: ["2024", "AI creator tools"], mobile: ["", "Mobile product design"],
 }
+const ROW_POPS: Record<string, [string, string]> = { // cover + one screen from each case study (Projects CMS)
+    tranzakt: ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "LiTD79BsziN2922axPbvJlrm9hg.png"], dado: ["2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "90RdKRi8w1YxqxkIOyopt2fHVnY.png"],
+    "9mobile": ["bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2AW5XUceZ4cW03jczLHSyjz8O8.jpg"], nsia: ["Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"],
+    contentscribe: ["nLpgI2OzLSfll9jHtESn8oh4GD8.jpg", "KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"], mobile: ["IEVLWIBNw0lZAyETdxixXFdNc4A.png", "o7ZxVGCh9YMujU1DGRudt2CA.png"],
+}
 const hash2 = (x: number, y: number, k: number) => { let h = Math.imul(x * 374761393 + y * 668265263 + k * 2246822519, 3266489917); h ^= h >>> 15; h = Math.imul(h, 668265263); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 }
 function setupRows() {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
@@ -1511,6 +1598,27 @@ function setupRows() {
         }
         if (!fine || reduce || (row as any).__gPx) continue
         ;(row as any).__gPx = true
+        // 10 Dec: two small shots pop out beside the title on hover, a quick look before opening the case study
+        const pics = ROW_POPS[slug]
+        if (pics) {
+            const pops = document.createElement("span"); pops.className = "g-pops"; pops.setAttribute("aria-hidden", "true")
+            pops.innerHTML = `<img class="g-pop g-pop-l" alt="" decoding="async"><img class="g-pop g-pop-r" alt="" decoding="async">`
+            row.appendChild(pops)
+            const ims = Array.from(pops.querySelectorAll("img"))
+            row.addEventListener("pointerenter", () => {
+                ims.forEach((im, k) => { if (!im.getAttribute("src")) im.src = "https://framerusercontent.com/images/" + pics[k] + "?scale-down-to=512" })
+                const nm = row.querySelector('[data-framer-name="Name"] p') as HTMLElement | null, rr = row.getBoundingClientRect()
+                if (nm) {
+                    const rg = document.createRange(); rg.selectNodeContents(nm); const meta = nm.querySelector(".g-row-meta"); if (meta) rg.setStartAfter(meta)
+                    const tb = rg.getBoundingClientRect(), W = ims[0].offsetWidth || 168
+                    pops.style.setProperty("--g-pl", Math.round(tb.left - rr.left - W - 44) + "px")
+                    pops.style.setProperty("--g-pr", Math.round(tb.right - rr.left + 44) + "px")
+                    pops.style.setProperty("--g-py", Math.round(tb.top + tb.height / 2 - rr.top) + "px")
+                }
+                pops.classList.add("g-on")
+            })
+            row.addEventListener("pointerleave", () => pops.classList.remove("g-on"))
+        }
         const cv = document.createElement("canvas"); cv.className = "g-row-px"; cv.setAttribute("aria-hidden", "true"); row.prepend(cv)
         const ctx = cv.getContext("2d")!
         let P = 0, to = 0, raf = 0, last = 0
@@ -1711,13 +1819,17 @@ const IPAL = (x: number, y: number) => {
     const h = hash2(x, y, 87)
     return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? "rgba(31, 60, 56, 0.75)" : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : "rgba(168, 230, 217, 0.22)"
 }
+function addDepth(host: HTMLElement) {
+    if (host.querySelector(":scope > i.g-depth")) return
+    const d = document.createElement("i"); d.className = "g-depth"; d.setAttribute("aria-hidden", "true"); host.prepend(d)
+}
 function edgeCubes(host: HTMLElement, cls: string, denseTop: boolean, out: boolean, prog: (r: DOMRect, vh: number) => number) {
     if (host.querySelector(`:scope > canvas.${cls}`)) return
     const c = document.createElement("canvas"); c.className = "g-iedge " + cls; c.setAttribute("aria-hidden", "true"); host.prepend(c)
     const ctx = c.getContext("2d")!, still = reduceMotion()
     let w = 0, H = 0, cell = 24, rows = 6, dpr = 1, last = -1
     const size = () => {
-        dpr = Math.min(2, window.devicePixelRatio || 1); w = host.clientWidth; cell = CUBE(); rows = window.innerWidth < 810 ? 5 : 6; H = rows * cell
+        dpr = Math.min(2, window.devicePixelRatio || 1); w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; cell = CUBE(); rows = window.innerWidth < 810 ? 5 : 6; H = rows * cell
         c.width = Math.round(w * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px"; last = -1
     }
     const draw = () => {
@@ -1947,12 +2059,12 @@ function setupFeedOff() {
     let frame = 0, raf = 0, last = 0, seen = false, w = 0, H = 0, cell = 12, dpr = 1, p = 1, lastP = -1
     const size = () => {
         dpr = Math.min(2, window.devicePixelRatio || 1); w = f.clientWidth; const phone = window.innerWidth < 810
-        cell = phone ? 8 : 12; H = phone ? 48 : 84
+        cell = phone ? 8 : 12; H = Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell) // 10 Dec: as tall as the top band
         c.width = Math.round(w * dpr); c.height = Math.round(H * dpr); c.style.height = H + "px"
     }
     const draw = () => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
-        flickerCubes(ctx, w, H, cell, frame, false, 1, still ? undefined : (x, y, rows) => (gateOn(x, y, (y + 1) / rows, p, false) ? 1 : 0))
+        flickerCubes(ctx, w, H, cell, frame, false, 1.15, still ? undefined : (x, y, rows) => (gateOn(x, y, (y + 1) / rows, p, false) ? 1 : 0))
     }
     // 9 Dec: 0 while the page end is more than half a screen away, 1 at the very bottom
     const prog = () => { const r = c.getBoundingClientRect(), vh = window.innerHeight; return Math.round(clamp01(1 - (r.bottom - vh) / (vh * 0.5)) * 200) / 200 }
@@ -2026,7 +2138,12 @@ function setupInterlude() {
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
     let intro = document.querySelector<HTMLElement>(".g-inter-intro")
-    if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement === sec) return
+    const align = () => { // 10 Dec: the heading starts where "Featured work" starts
+        const sw = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Selected work"]')).find((e) => e.offsetWidth)
+        const it = document.querySelector<HTMLElement>(".g-inter-intro")
+        if (sw && it) { const x = Math.round(sw.getBoundingClientRect().left) + "px"; if (it.style.paddingLeft !== x) { it.style.paddingLeft = x; it.style.paddingRight = x } }
+    }
+    if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement === sec) { align(); return }
     if (!intro) { // 6 Dec: a short introduction before the interlude starts
         intro = document.createElement("div"); intro.className = "g-inter-intro"
         intro.innerHTML = `<p class="g-sec-title">Shots</p><p class="g-inter-sub">Screens we’ve designed and shipped, from dashboards to checkouts.</p><a class="g-inter-all" href="/work#shots">View all shots →</a>`
@@ -2055,9 +2172,26 @@ function setupInterlude() {
     }
     shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-inter-link")) // 9 Dec: the heading sits right above the rows
     sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
+    addDepth(sec); align()
     // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
     edgeCubes(sec, "g-top", true, true, (r, vh) => (vh * 0.92 - r.top) / (vh * 0.62))
     edgeCubes(sec, "g-bot", false, false, (r, vh) => (vh - r.top) / (vh * 0.55))
+}
+// 10 Dec: the contact line is bigger and further from the email; the grid lines fade inside the studio and the interlude.
+function setupExtras() {
+    const c = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="05 Contact"]')).find((e) => e.offsetWidth)
+    if (c && !c.querySelector(".g-cl")) {
+        const ps = Array.from(c.querySelectorAll<HTMLElement>("p")).filter((e) => /in mind|build it together|big idea|real impact/i.test(e.textContent || ""))
+        ps.forEach((e) => e.classList.add("g-cl")); ps.length && ps[ps.length - 1].classList.add("g-cl-last")
+    }
+    if ((window as any).__gDeep) return
+    ;(window as any).__gDeep = true
+    onScrollFrame(() => {
+        const vh = window.innerHeight, html = document.documentElement
+        const inside = (e: Element | null | undefined) => { if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 300 && r.top < vh * 0.35 && r.bottom > vh * 0.65 }
+        const about = html.hasAttribute("data-g-about") ? Array.from(document.querySelectorAll('[data-framer-name="04 About"]')).find((e) => (e as HTMLElement).offsetWidth) : null
+        html.toggleAttribute("data-g-deep", inside(document.querySelector(".g-inter")) || inside(about))
+    })
 }
 let gPath = ""
 function onRouteChange() {
@@ -2539,6 +2673,7 @@ function setupFX() {
     setupBoot()
     setupFeedOff()
     setupInterlude()
+    setupExtras()
     onRouteChange()
 
     // CMS lists and page changes add layers after first paint: re-run (debounced).
@@ -2558,6 +2693,7 @@ function setupFX() {
                 setupBand()
                 setupFeedOff()
                 setupInterlude()
+                setupExtras()
                 onRouteChange()
                 gridUpdate && gridUpdate()
             }, 120)

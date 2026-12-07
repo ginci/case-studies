@@ -89,8 +89,8 @@ function chipMove(on: boolean, x: number, y: number, title: string, soon?: boole
     el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${on ? 1 : 0.6})`
 }
 
-function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; compact: boolean; s: number; accent: string; comingSoon?: boolean; hover: boolean; setHover: (i: number) => void }) {
-    const { f, i, fine, reduce, compact, s, accent, comingSoon, hover } = props
+function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; compact: boolean; s: number; accent: string; comingSoon?: boolean; hover: boolean; peek?: boolean; row?: boolean; setHover: (i: number) => void }) {
+    const { f, i, fine, reduce, compact, s, accent, comingSoon, hover, peek, row } = props
     const [el, setEl] = useState<HTMLAnchorElement | null>(null)
     const icon = useRef<HTMLDivElement | null>(null), text = useRef<HTMLDivElement | null>(null)
     const open = fine && hover
@@ -112,7 +112,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
             onMouseLeave={(e) => { props.setHover(-1); chipMove(false, e.clientX, e.clientY, f.title) }}
             onFocus={() => props.setHover(i)} onBlur={() => props.setHover(-1)}
             className="g-fcard"
-            style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: 0, textAlign: "left",
+            style={{ position: "relative", isolation: "isolate", display: "flex", flexDirection: row ? "row" : "column", alignItems: row ? "flex-end" : "stretch", gap: row ? 12 : 0, // 10 Dec: phones, one per row, folder beside the text minWidth: 0, textAlign: "left",
                 padding: `${P}px ${P}px ${P + 10}px`, borderRadius: 0,
                 border: "1px solid rgba(244,243,238," + (open ? "0.42" : "0.1") + ")", textDecoration: "none", color: "inherit",
                 // 7 Dec: lighter frosted glass; on hover the card lifts: brighter outline, a drop shadow and a small rise
@@ -120,7 +120,7 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                 boxShadow: open ? "inset 0 1px 0 rgba(244,243,238,0.08), 0 22px 40px -14px rgba(0,0,0,0.6), 0 8px 16px -8px rgba(0,0,0,0.45)" : "inset 0 1px 0 rgba(244,243,238,0.06), 0 0 0 rgba(0,0,0,0)",
                 transform: open && !reduce ? "translateY(-4px)" : "none", cursor: fine ? "none" : comingSoon ? "default" : "pointer",
                 transition: "background-color .3s ease, border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)", outlineOffset: 2 }}>
-            <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", gap: compact ? 4 : 6, paddingRight: compact ? 26 : 40, minWidth: 0 }}>
+            <div ref={text} style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignSelf: row ? "flex-start" : undefined, flex: row ? "1 1 auto" : undefined, gap: compact ? 4 : 6, paddingRight: compact ? 26 : 40, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                     <span style={{ font: `${open ? 600 : 500} ${compact ? 15 : 20}px/1.15 Outfit, sans-serif`, letterSpacing: "-0.01em", color: "#F4F3EE", transition: "font-weight .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.title}</span>
                     {fine && f.shortcut && !comingSoon ? (
@@ -138,8 +138,8 @@ function Card(props: { f: Folder; i: number; fine: boolean; reduce: boolean; com
                 color: open ? "#F4F3EE" : "#85847E", transform: open && !reduce ? "translate(3px,-3px)" : "none",
                 transition: reduce ? "none" : "transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease" }}>↗</span>
             {/* the folder sits at the bottom (same padding as the sides); the space above leaves its cards room to fan out */}
-            <div style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingTop: compact ? 48 : 72 }}>
-                <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} accent={accent} reduce={reduce} /></div>
+            <div style={{ flex: row ? "0 0 auto" : 1, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingTop: row ? 36 : compact ? 48 : 72 }}>
+                <div ref={icon} className="g-fi" style={{ zoom: s, position: "relative", zIndex: 1 }}><FolderIcon f={f} open={open} peek={!!peek && !open} accent={accent} reduce={reduce} /></div>
             </div>
         </a>
     )
@@ -163,7 +163,9 @@ function useHover() {
     return fine
 }
 
-function FolderIcon({ f, open, accent, reduce }: { f: Folder; open: boolean; accent: string; reduce: boolean }) {
+// 10 Dec: at rest the cards take turns peeking out of their folder, one folder at a time.
+const PEEK = ["translateY(-14px) rotate(4deg) scale(.93)", "translateY(-9px) rotate(-3deg) scale(.97)", "translateY(-5px) rotate(1deg) scale(1)"]
+function FolderIcon({ f, open, peek, accent, reduce }: { f: Folder; open: boolean; peek?: boolean; accent: string; reduce: boolean }) {
     const W = 168, H = 120
     const t = (d: number) => (reduce ? "none" : `transform ${d}s ${SPRING}`)
     return (
@@ -181,7 +183,7 @@ function FolderIcon({ f, open, accent, reduce }: { f: Folder; open: boolean; acc
                     const label = f.kind === "cards" ? f.cards[i] || "" : f.captions[i] || ""
                     const photo = f.kind === "photos" ? f.photos[i] : undefined
                     const common: CSSProperties = { position: "absolute", top: 0, left: p.inset, right: p.inset, height: 76, borderRadius: 5, zIndex: p.z,
-                        opacity: p.o, transform: open ? p.hover : p.rest, transition: t(0.5), boxShadow: "0 2px 8px rgba(0,0,0,.35)" }
+                        opacity: p.o, transform: open ? p.hover : peek ? PEEK[i] : p.rest, transition: peek || open ? t(0.5) : reduce ? "none" : "transform .7s cubic-bezier(.22,1,.36,1)", boxShadow: "0 2px 8px rgba(0,0,0,.35)" }
                     return f.kind === "photos" ? (
                         <div key={i} style={{ ...common, background: "#F4F3EE", padding: 4, display: "flex", flexDirection: "column", gap: 3 }}>
                             <div style={{ flex: 1, borderRadius: 3, overflow: "hidden",
@@ -212,6 +214,15 @@ export default function Folders(props: { folders: Folder[]; accent: string; colu
     const fine = useHover()
     const [hover, setHover] = useState(-1)
     const [reduce, setReduce] = useState(false)
+    const [peek, setPeek] = useState(-1)
+    useEffect(() => { // one folder peeks for 1.3s, then a pause, then the next one
+        if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !folders.length) return
+        let k = 0, t: any = 0
+        const on = () => { setPeek(k % folders.length); t = setTimeout(off, 1300) }
+        const off = () => { setPeek(-1); k++; t = setTimeout(on, 1500) }
+        t = setTimeout(on, 1800)
+        return () => clearTimeout(t)
+    }, [folders.length])
     const grid = useRef<HTMLDivElement | null>(null)
     const [gridW, setGridW] = useState(0)
     useEffect(() => {
@@ -241,15 +252,15 @@ export default function Folders(props: { folders: Folder[]; accent: string; colu
     const max = Math.max(props.columns || 4, folders.length <= 4 ? folders.length : 4)
     const gap = gridW && gridW < 520 ? 8 : 16
     const fits = (n: number) => !gridW || (gridW - gap * (n - 1)) / n >= 180
-    const cols = fits(max) ? max : Math.min(max, 2)
+    const cols = fits(max) ? max : gridW && gridW < 520 ? 1 : Math.min(max, 2) // 10 Dec: phones stack them
     const colW = gridW ? (gridW - gap * (cols - 1)) / cols : 9999
-    const s = Math.max(0.5, Math.min(1.3, (colW - 60) / 176)) // the folder fills more of the card
+    const s = cols === 1 ? 0.62 : Math.max(0.5, Math.min(1.3, (colW - 60) / 176)) // the folder fills more of the card
     const compact = colW < 230
     return (
         <div ref={grid} className="g-folders" style={{ ...props.style, display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap, width: "100%", maxWidth: "none", margin: 0 }}>
             
             {folders.map((f, i) => (
-                <Card key={i} f={f} i={i} fine={fine} reduce={reduce} compact={compact} s={s} accent={accent} comingSoon={props.comingSoon} hover={hover === i} setHover={setHover} />
+                <Card key={i} f={f} i={i} fine={fine} reduce={reduce} compact={compact} s={s} accent={accent} comingSoon={props.comingSoon} hover={hover === i} peek={peek === i && hover < 0} row={cols === 1} setHover={setHover} />
             ))}
         </div>
     )

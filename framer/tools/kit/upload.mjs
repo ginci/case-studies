@@ -10,7 +10,7 @@ await go(async f => {
   }
   // Other code files, found by name.
   const files = await f.getCodeFiles()
-  for (const name of ["HandHeadline.tsx"]) {
+  for (const name of ["HandHeadline.tsx", "NowPlaying.tsx"]) {
     const c = files.find(x => x.name === name); if (!c) throw new Error("no " + name)
     await c.setFileContent(fs.readFileSync("../../" + name, "utf8")); console.log("uploaded", c.name, c.id)
   }
