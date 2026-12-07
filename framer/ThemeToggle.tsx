@@ -891,10 +891,11 @@ html[data-g-about] ${N("04 About")} { padding-top: 288px !important; padding-bot
 html[data-g-closing] .g-studio, html[data-g-closing] ${N("04 About")} > i.g-depth, html[data-g-closing] ${N("04 About")} > canvas.g-iedge { opacity: 0 !important; transition: opacity .38s ease !important; }
 /* Work list: centred titles and year / industry, taller rows; the arrow box is balanced on the left so the centre is true */
 ${ROW} { padding-top: 72px !important; padding-bottom: 72px !important; }
-${ROW} ${N("Name")} { padding-left: 72px !important; box-sizing: border-box; }
+${ROW} ${N("Arrow")} { display: none !important; } /* 11 Dec: no arrows on the list */
+${ROW} ${N("Name")} p { font-weight: 200 !important; } /* 11 Dec: lighter titles */
 ${ROW} ${N("Name")} p { text-align: center !important; }
 .g-row-meta { justify-content: center; }
-@media (max-width: 809px) { ${ROW} { padding-top: 34px !important; padding-bottom: 34px !important; } ${ROW} ${N("Name")} { padding-left: 52px !important; } }
+@media (max-width: 809px) { ${ROW} { padding-top: 34px !important; padding-bottom: 34px !important; }  }
 /* Two small shots pop out beside the title on hover */
 ${ROW} > .g-pops { position: absolute !important; inset: 0; z-index: 2 !important; pointer-events: none; }
 .g-pop { position: absolute; left: 0; top: var(--g-py, 50%); width: 168px; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid rgba(244, 243, 238, .22);

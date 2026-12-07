@@ -983,3 +983,7 @@ Batch A went live with this publish too.
   - The studio close holds the screen still, then glides Featured work to 0.
   - Phone now-playing opens on tap (28px to 169px).
   - Phone folders are 350px wide, one per row.
+
+## 11 Dec 2026: published 6c31b71de
+- Work list: arrows removed (`Arrow` display none) and with them the 72px/52px left padding that balanced them; titles at weight 200.
+- Verified live, desktop and phone: no arrows, weight 200, no errors.
