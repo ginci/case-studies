@@ -988,7 +988,7 @@ Batch A went live with this publish too.
 - Work list: arrows removed (`Arrow` display none) and with them the 72px/52px left padding that balanced them; titles at weight 200.
 - Verified live, desktop and phone: no arrows, weight 200, no errors.
 
-## 12 Dec 2026: the page breaks into a fill (uploaded, NOT published)
+## 12 Dec 2026: the page breaks into a fill (published c1ddbebd5)
 - **`breakPanel`:** a dark green fill, rgb(17,33,29), with a faint cube texture.
   - The start grows up into the page block by block as you scroll in (12 rows of 24px on desktop, 8 of 16px on phones).
   - The end drops away so the page builds back.
@@ -998,3 +998,9 @@ Batch A went live with this publish too.
 - **Shader:** now scrolls with the page (`position: absolute; height: 100%`). It's no longer fixed at 100vh.
 - **Grid (`#g-grid`):** now absolute and as tall as the page. The routes span the page and redraw when its height changes by more than 300px. The clip under the nav is measured at the top.
 - **Shots tab on /work:** `Shots.tsx` shows the home page's five shots (no device frame) when no shots are set in Framer.
+- Verified live:
+  - No errors.
+  - The shader is absolute and page-tall (desktop; phones hide it by design).
+  - The grid is absolute and page-tall (viewBox 1440x5190).
+  - There are two break panels (studio, interlude).
+  - The /work Shots tab shows 5 shots.
