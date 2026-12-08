@@ -6,11 +6,20 @@ import { addPropertyControls, ControlType } from "framer"
 // show an animated placeholder screen. Motion: tiles rise in on scroll, devices float gently, placeholders shimmer.
 // Respects prefers-reduced-motion.
 
-type Shot = { kind?: "phone" | "browser"; title?: string; image?: { src: string; alt?: string } | string; video?: string; link?: string }
+type Shot = { kind?: "phone" | "browser"; pos?: string; title?: string; image?: { src: string; alt?: string } | string; video?: string; link?: string }
 
 // 11 Dec: with no shots set, the tab shows the same five shots as the home page's Shots section
 const HOME_SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"]
     .map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
+const U = (f: string) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024"
+const REAL: Shot[] = [
+    { kind: "phone", title: "Dado: cart and categories", image: U("90RdKRi8w1YxqxkIOyopt2fHVnY.png"), pos: "0% 0%", link: "/work/dado" },
+    { kind: "browser", title: "Tranzakt: merchant dashboard", image: U("sUb0IXkxt96xuvzMDnzeltlvg.jpg"), link: "/work/tranzakt" },
+    { kind: "browser", title: "Dado: vendor dashboard", image: U("ccuXK5INu4NS2xl7BQrORf37M.jpg"), link: "/work/dado" },
+    { kind: "phone", title: "Dado: rider shifts", image: U("Jgj6vLsxi3F816ePPrWEi1478.png"), pos: "0% 0%", link: "/work/dado" },
+    { kind: "browser", title: "9mobile: eShop", image: U("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), link: "/work/9mobile" },
+    { kind: "browser", title: "Contentscribe: script writer", image: U("KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"), link: "/work/contentscribe" },
+]
 const PLACEHOLDERS: Shot[] = [
     { kind: "phone", title: "Shot 01" },
     { kind: "phone", title: "Shot 02" },
@@ -83,12 +92,12 @@ const Skeleton = ({ kind }: { kind: "phone" | "browser" }) =>
 function Screen({ shot, kind }: { shot: Shot; kind: "phone" | "browser" }) {
     const img = typeof shot.image === "string" ? shot.image : shot.image?.src
     if (shot.video) return <video src={shot.video} autoPlay muted loop playsInline poster={img} />
-    if (img) return <img src={img} alt={(typeof shot.image === "object" && shot.image?.alt) || shot.title || ""} loading="lazy" />
+    if (img) return <img src={img} alt={(typeof shot.image === "object" && shot.image?.alt) || shot.title || ""} loading="lazy" style={shot.pos ? { objectPosition: shot.pos } : undefined} />
     return <Skeleton kind={kind} />
 }
 
 export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) {
-    const list: Shot[] = props.shots && props.shots.length ? props.shots : HOME_SHOTS.map((image) => ({ kind: "full" as any, image }))
+    const list: Shot[] = props.shots && props.shots.length ? props.shots : REAL // 13 Dec: the device listing, with real screens
     const root = useRef<HTMLDivElement | null>(null)
     useEffect(() => {
         const el = root.current

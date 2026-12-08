@@ -1004,3 +1004,11 @@ Batch A went live with this publish too.
   - The grid is absolute and page-tall (viewBox 1440x5190).
   - There are two break panels (studio, interlude).
   - The /work Shots tab shows 5 shots.
+
+## 13 Dec — breathing room, broken-page interlude, menu, filled tags (published 441358be8 … 645eb44cc)
+- Interlude padding 416px (phone 224); studio drop-down 392/360 (phone 216/200); more space under the pixel edge before the first paragraph.
+- Studio fill softened (SOFT palette, close to the page bg); interlude uses DEEP palette so it reads as the page breaking into a separate dark section, cubes rebuild at the end.
+- Shots tab: real device shots (Dado, Tranzakt, 9mobile, Contentscribe) linking to their case studies.
+- Menu on the logo ("+" mark): Work W, Shots S, Studio A, Contact C, All projects P; Esc / outside click closes.
+- Status tags (Creating, music) filled: light on dark, dark on light via the theme inversion; no glass blur.
+- Top blur strip now starts right of the logo + tags (`left: var(--g-hole-w)`): Chromium ignored the cut-out mask under backdrop-filter, which blurred the tags when scrolled.

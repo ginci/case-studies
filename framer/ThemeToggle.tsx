@@ -491,8 +491,8 @@ html[data-g-scrolled] ${N("Nav (fixed)")} ${S("CTA / Email")} { padding-left: 12
   transition: opacity 0.7s ${NAVEASE}; }
 html[data-g-scrolled] #g-topblur { opacity: 1; }
 /* 5 Dec: leave the status tags out of the blur band (they have their own glass chips) */
-html[data-g-status] #g-topblur { -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent);
-  -webkit-mask-composite: xor; mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent); mask-composite: exclude; }
+html[data-g-status] #g-topblur { -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / var(--g-hole-w, 480px) var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent);
+  -webkit-mask-composite: xor; mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / var(--g-hole-w, 480px) var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 40%, transparent); mask-composite: exclude; }
 @media (max-width: 809px) { #g-topblur { height: 76px; } }
 
 /* Constellation "Dots" images (top and bottom of Home): slow breathing, a soft band of light that drifts across so
@@ -857,9 +857,9 @@ ${LIGHT} .g-inter-row img, ${LIGHT} .g-inter-link:hover .g-inter-row img, ${LIGH
 #g-topblur { height: 56px !important; -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
   mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; }
 html[data-g-status] #g-topblur {
-  -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
+  -webkit-mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / var(--g-hole-w, 480px) var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
   -webkit-mask-composite: xor !important;
-  mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / 480px var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
+  mask: linear-gradient(#000, #000) var(--g-hole-x, -999px) var(--g-hole-y, 0) / var(--g-hole-w, 480px) var(--g-hole-h, 0) no-repeat, linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
   mask-composite: exclude !important; }
 @media (max-width: 809px) { #g-topblur { height: 48px !important; } }
 /* Depth layer shared by the studio and the interlude: the page shader shows through, darker toward the edges, so the
@@ -869,6 +869,7 @@ html[data-g-status] #g-topblur {
   -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
 #g-grid { transition: opacity .7s ease; }
 html[data-g-deep] #g-grid { opacity: .1 !important; }
+html:not([data-g-scrolled]) #g-topblur { opacity: 0 !important; } /* 13 Dec: nothing sits under the nav at the very top */
 /* Studio: page shader + depth instead of the navy fill, scroll-stepped cube edges like the interlude */
 ${N("04 About")} > i.g-depth, ${N("04 About")} > canvas.g-iedge { position: absolute !important; z-index: 0 !important; left: 50% !important; width: 100vw !important; transform: translateX(-50%); pointer-events: none;
   opacity: 0; transition: opacity .6s ease; }
@@ -921,14 +922,41 @@ ${N("03 Shelf")} { padding-top: 200px !important; }
 .g-cl-last { padding-bottom: 32px !important; }
 .g-contact-line { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.35; margin-bottom: 48px !important; }
 @media (max-width: 809px) { .g-cl, .g-cl *, .g-contact-line { font-size: 21px !important; } .g-cl-last { padding-bottom: 20px !important; } .g-contact-line { margin-bottom: 28px !important; } }
+/* ---------- 13 Dec ---------- */
+/* Status tags (Creating, music): filled light on the dark page; the light theme's inversion makes them dark on white */
+html[data-g-status] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-status][data-g-scrolled] ${N("Status row")} > *,
+html[data-g-status] ${N("Status row")} .g-np { background-color: #F4F3EE !important; border-color: #F4F3EE !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } /* opaque now: no glass blur */
+/* 13 Dec: Chromium ignores the cut-out mask under backdrop-filter, so the blur strip simply starts right of the logo + tags */
+html[data-g-status] #g-topblur { left: var(--g-hole-w, 0px) !important; right: 0 !important; width: auto !important;
+  -webkit-mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; -webkit-mask-composite: source-over !important; mask-composite: add !important; }
+html[data-g-status] ${N("Status row")} > * p, html[data-g-status] ${N("Status row")} > * p *, html[data-g-status] ${N("Status row")} .g-np, html[data-g-status] ${N("Status row")} .g-np-text { color: #121211 !important; }
+html[data-g-status] ${N("Status row")} .g-np-label { color: #5C5B57 !important; }
+html[data-g-status] ${N("Status row")} .g-np-bars i { background: #1E8A4A !important; }
+/* Menu: the logo opens it; a small "+" on the logo's corner says so */
+.g-logo-menu { position: relative; cursor: pointer; }
+.g-menu-mark { position: absolute; right: -5px; bottom: -5px; width: 11px; height: 11px; background: #F4F3EE; pointer-events: none; z-index: 2; }
+.g-menu-mark::before, .g-menu-mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 1.5px; background: #121211; transform: translate(-50%, -50%); transition: transform .3s ${EASE}; }
+.g-menu-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+html[data-g-menu] .g-menu-mark::before { transform: translate(-50%, -50%) rotate(45deg); } html[data-g-menu] .g-menu-mark::after { transform: translate(-50%, -50%) rotate(135deg); }
+#g-menu { position: fixed; z-index: 70; min-width: 248px; padding: 6px; box-sizing: border-box; background: rgba(18, 18, 17, .94); border: 1px solid rgba(244, 243, 238, .18);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .22s ease, transform .3s ${EASE}; }
+#g-menu.g-on { opacity: 1; transform: none; pointer-events: auto; }
+.g-menu-head { margin: 0; padding: 10px 12px 6px; font: 400 10px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #85847E; }
+.g-mi { all: unset; box-sizing: border-box; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; padding: 12px; cursor: pointer; font: 400 18px/1 Outfit, sans-serif; color: #F4F3EE; transition: background-color .2s ease; }
+.g-mi kbd { font: 400 11px/1 'Geist Mono', monospace; color: #85847E; border: 1px solid rgba(244, 243, 238, .18); padding: 4px 6px; transition: color .2s ease; }
+.g-mi:hover, .g-mi:focus-visible { background: rgba(244, 243, 238, .08); } .g-mi:hover kbd, .g-mi:focus-visible kbd { color: #F4F3EE; }
+@media (hover: none) { .g-mi kbd { display: none; } }
 /* ---------- 11 Dec ---------- */
 #g-grid { position: absolute !important; inset: 0 !important; } /* scrolls with the page */
 canvas.g-break { position: absolute !important; top: 0 !important; left: 50% !important; width: 100vw !important; height: 100% !important; transform: translateX(-50%); z-index: 0 !important; pointer-events: none; }
 ${N("04 About")} > canvas.g-break { opacity: 0; transition: opacity .6s ease; }
 html[data-g-about] ${N("04 About")} > canvas.g-break { opacity: 1; }
 html[data-g-closing] ${N("04 About")} > canvas.g-break { opacity: 0 !important; transition: opacity .38s ease !important; }
-.g-inter { padding: 320px 0 !important; }
-@media (max-width: 809px) { .g-inter { padding: 168px 0 !important; } }
+.g-inter { padding: 416px 0 !important; } /* 13 Dec: more room between the cube edges and the content */
+@media (max-width: 809px) { .g-inter { padding: 224px 0 !important; } }
+html[data-g-about] ${N("04 About")} { padding-top: 392px !important; padding-bottom: 360px !important; } /* 13 Dec: more room above the first paragraph */
+@media (max-width: 809px) { html[data-g-about] ${N("04 About")} { padding-top: 216px !important; padding-bottom: 200px !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1745,7 +1773,10 @@ function placeStatus() {
     html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(floating ? r.bottom : r.bottom - pb) + "px")
     html.style.setProperty("--g-st-h", Math.max(30, Math.round(r.height)) + "px")
     const top = Math.round((floating ? r.bottom : r.bottom - pb) - Math.max(30, r.height)) - 4
-    html.style.setProperty("--g-hole-x", Math.round(r.right + 6) + "px"); html.style.setProperty("--g-hole-y", top + "px"); html.style.setProperty("--g-hole-h", Math.round(Math.max(30, r.height)) + 8 + "px")
+    // 13 Dec: a roomier hole, so the filled tags never pick up the blur at their edges
+    // 13 Dec: no blur anywhere around the logo and the filled tags: the hole covers the whole top-left corner
+    html.style.setProperty("--g-hole-x", "0px"); html.style.setProperty("--g-hole-y", "0px"); html.style.setProperty("--g-hole-h", "160px")
+    html.style.setProperty("--g-hole-w", Math.round(Math.max(r.right + 260, row.getBoundingClientRect().right + 32)) + "px") // wide enough for the open music tag
     html.setAttribute("data-g-status", "")
 }
 let statusRun = false
@@ -1830,9 +1861,12 @@ const IPAL = (x: number, y: number) => {
 // 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
 // fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
 // cubes drop away so the page builds itself back. Full width, the same in both themes (the light theme inverts it).
-const FILL = "rgb(17, 33, 29)"
-const fillCube = (x: number, y: number) => { const h = hash2(x, y, 91); return h < 0.1 ? "rgb(31, 58, 51)" : h < 0.16 ? "rgb(10, 18, 16)" : FILL }
-function breakPanel(host: HTMLElement) {
+const FILL = "rgba(21, 29, 27, 0.9)" // 13 Dec: close to the page background, a hint of green, a little of the shader through it
+type Pal = [string, string, string] // fill, lighter cube, darker cube
+const SOFT: Pal = [FILL, "rgba(31, 43, 40, 0.92)", "rgba(16, 20, 19, 0.92)"]
+const DEEP: Pal = ["rgb(9, 10, 12)", "rgb(24, 28, 31)", "rgb(4, 5, 6)"] // 13 Dec: the interlude: clearly a different, darker space
+const fillCube = (x: number, y: number, pal: Pal = SOFT) => { const h = hash2(x, y, 91); return h < 0.1 ? pal[1] : h < 0.16 ? pal[2] : pal[0] }
+function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     if (host.querySelector(":scope > canvas.g-break")) return
     const c = document.createElement("canvas"); c.className = "g-break"; c.setAttribute("aria-hidden", "true"); host.prepend(c)
     const ctx = c.getContext("2d")!, still = reduceMotion()
@@ -1853,7 +1887,7 @@ function breakPanel(host: HTMLElement) {
         if (key === last) return
         last = key
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
-        ctx.fillStyle = FILL; ctx.fillRect(0, E, w, h - 2 * E)
+        ctx.fillStyle = pal[0]; ctx.fillRect(0, E, w, h - 2 * E)
         const cols = Math.ceil(w / cell)
         for (let y = Math.ceil(E / cell); y < Math.floor((h - E) / cell); y++) for (let x = 0; x < cols; x++) // faint texture
             if (hash2(x, y, 93) < 0.035) { ctx.fillStyle = "rgba(244, 243, 238, 0.03)"; ctx.fillRect(x * cell, y * cell, cell, cell) }
@@ -1861,10 +1895,10 @@ function breakPanel(host: HTMLElement) {
         for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
             const t = (y + 1) / zr, q = hash2(x, y, 83) // t: 1 next to the solid middle
             if (hash2(x, y, 81) > Math.pow(t, 1.1) * 0.98) continue
-            if (1 - t + q * 0.35 < 0.22 + 0.9 * pt) { ctx.fillStyle = fillCube(x, y); ctx.fillRect(x * cell, E - (zr - y) * cell, cell, cell) } // start: grows into the page
+            if (1 - t + q * 0.35 < 0.22 + 0.9 * pt) { ctx.fillStyle = fillCube(x, y, pal); ctx.fillRect(x * cell, E - (zr - y) * cell, cell, cell) } // start: grows into the page
             const yb = zr - 1 - y, tb = t // mirrored at the end
             if (hash2(x, yb + 500, 81) > Math.pow(tb, 1.1) * 0.98) continue
-            if (1 - tb + hash2(x, yb + 500, 83) * 0.35 < 1.12 - 0.9 * pb) { ctx.fillStyle = fillCube(x, yb + 500); ctx.fillRect(x * cell, h - E + (zr - 1 - y) * cell, cell, cell) } // end: drops away
+            if (1 - tb + hash2(x, yb + 500, 83) * 0.35 < 1.12 - 0.9 * pb) { ctx.fillStyle = fillCube(x, yb + 500, pal); ctx.fillRect(x * cell, h - E + (zr - 1 - y) * cell, cell, cell) } // end: drops away
         }
     }
     size(); onScrollFrame(draw)
@@ -2231,7 +2265,7 @@ function setupInterlude() {
     sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove()); align()
     // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
-    breakPanel(sec) // 11 Dec: the page breaks into a dark green fill and builds itself back at the end
+    breakPanel(sec, DEEP) // 11 Dec: the page breaks into a fill and builds itself back at the end (13 Dec: a darker, distinct space)
 }
 // 10 Dec: the contact line is bigger and further from the email; the grid lines fade inside the studio and the interlude.
 function setupExtras() {
@@ -2248,6 +2282,52 @@ function setupExtras() {
         const about = html.hasAttribute("data-g-about") ? Array.from(document.querySelectorAll('[data-framer-name="04 About"]')).find((e) => (e as HTMLElement).offsetWidth) : null
         html.toggleAttribute("data-g-deep", inside(document.querySelector(".g-inter")) || inside(about))
     })
+}
+// 13 Dec: the logo opens a small menu: Work, Shots, Studio, Contact, All projects (keys W S A C P while it is open).
+const MENU: [string, string, string][] = [["Work", "W", "work"], ["Shots", "S", "shots"], ["Studio", "A", "studio"], ["Contact", "C", "contact"], ["All projects", "P", "all"]]
+function menuGo(k: string) {
+    const sel = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s)).find((e) => e.offsetWidth)
+    const home = !!sel('[data-framer-name="01 Hero"]')
+    if (k === "work") { const w = home && sel('[data-framer-name="03 Work (index)"]'); if (w) w.scrollIntoView({ behavior: "smooth" }); else location.href = "/#work" }
+    else if (k === "shots") { if (location.pathname.replace(/\/$/, "") === "/work") location.hash = "shots"; else location.href = "/work#shots" }
+    else if (k === "studio") {
+        if (!home) { location.href = "/#studio"; return }
+        if (document.documentElement.hasAttribute("data-g-about")) sel('[data-framer-name="04 About"]')?.scrollIntoView({ behavior: "smooth" })
+        else sel('[data-framer-name^="CTA / More about me"], [data-framer-name="More about me"]')?.click()
+    }
+    else if (k === "contact") { const c = sel('[data-framer-name="05 Contact"]') || sel(".g-contact"); c && c.scrollIntoView({ behavior: "smooth" }) }
+    else if (k === "all") location.href = "/work"
+}
+function setupMenu() {
+    const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
+    const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
+    if (!logo || (logo as any).__gMenu) return
+    ;(logo as any).__gMenu = true
+    logo.classList.add("g-logo-menu"); logo.setAttribute("aria-haspopup", "menu"); logo.setAttribute("aria-expanded", "false")
+    const mark = document.createElement("i"); mark.className = "g-menu-mark"; mark.setAttribute("aria-hidden", "true"); logo.appendChild(mark)
+    let panel = document.getElementById("g-menu")
+    if (!panel) {
+        panel = document.createElement("div"); panel.id = "g-menu"; panel.setAttribute("role", "menu"); panel.setAttribute("aria-label", "Menu")
+        panel.innerHTML = `<p class="g-menu-head">Menu</p>` + MENU.map(([l, key, k]) => `<button class="g-mi" role="menuitem" data-go="${k}"><span>${l}</span><kbd>${key}</kbd></button>`).join("")
+        document.body.appendChild(panel)
+    }
+    const pn = panel
+    const isOn = () => pn.classList.contains("g-on")
+    const place = () => { const l = Array.from(document.querySelectorAll<HTMLElement>(".g-logo-menu")).find((e) => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(); pn.style.left = Math.round(r.left) + "px"; pn.style.top = Math.round(r.bottom + 10) + "px" }
+    const set = (on: boolean) => { place(); pn.classList.toggle("g-on", on); document.documentElement.toggleAttribute("data-g-menu", on); document.querySelectorAll(".g-logo-menu").forEach((e) => e.setAttribute("aria-expanded", String(on))) }
+    logo.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); set(!isOn()) }, true)
+    if ((window as any).__gMenuWired) return
+    ;(window as any).__gMenuWired = true
+    pn.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>(".g-mi"); if (!b) return; set(false); menuGo(b.dataset.go || "") })
+    document.addEventListener("pointerdown", (e) => { const t = e.target as Element; if (isOn() && !pn.contains(t) && !t.closest(".g-logo-menu")) set(false) })
+    document.addEventListener("keydown", (e) => {
+        if (!isOn()) return
+        if (e.key === "Escape") { set(false); return }
+        const m = MENU.find((x) => x[1].toLowerCase() === e.key.toLowerCase())
+        if (m && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); set(false); menuGo(m[2]) }
+    })
+    window.addEventListener("scroll", () => isOn() && place(), { passive: true })
+    if (location.hash === "#studio" || location.hash === "#work") { const k = location.hash.slice(1); setTimeout(() => menuGo(k), 1400) }
 }
 let gPath = ""
 function onRouteChange() {
@@ -2733,6 +2813,7 @@ function setupFX() {
     setupFeedOff()
     setupInterlude()
     setupExtras()
+    setupMenu()
     onRouteChange()
 
     // CMS lists and page changes add layers after first paint: re-run (debounced).
@@ -2753,6 +2834,7 @@ function setupFX() {
                 setupFeedOff()
                 setupInterlude()
                 setupExtras()
+                setupMenu()
                 onRouteChange()
                 gridUpdate && gridUpdate()
             }, 120)
