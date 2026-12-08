@@ -8,6 +8,9 @@ import { addPropertyControls, ControlType } from "framer"
 
 type Shot = { kind?: "phone" | "browser"; title?: string; image?: { src: string; alt?: string } | string; video?: string; link?: string }
 
+// 11 Dec: with no shots set, the tab shows the same five shots as the home page's Shots section
+const HOME_SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"]
+    .map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const PLACEHOLDERS: Shot[] = [
     { kind: "phone", title: "Shot 01" },
     { kind: "phone", title: "Shot 02" },
@@ -27,6 +30,9 @@ const CSS = `
 .g-shot.g-in { opacity: 1; transform: none; }
 .g-shot:hover { background: rgba(244,243,238,.06); }
 .g-shot[data-kind="phone"] { aspect-ratio: 4 / 5; }
+.g-shot.g-full { aspect-ratio: 16 / 10; border-radius: 0; }
+.g-shot.g-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+html[data-ginci-theme="light"] .g-shot.g-full img { filter: invert(1) hue-rotate(180deg); }
 .g-shot[data-kind="browser"] { aspect-ratio: 4 / 3; }
 .g-shot .g-dev { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .g-shot[data-kind="phone"] .g-dev { width: 38%; }
@@ -82,7 +88,7 @@ function Screen({ shot, kind }: { shot: Shot; kind: "phone" | "browser" }) {
 }
 
 export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) {
-    const list = props.shots && props.shots.length ? props.shots : PLACEHOLDERS
+    const list: Shot[] = props.shots && props.shots.length ? props.shots : HOME_SHOTS.map((image) => ({ kind: "full" as any, image }))
     const root = useRef<HTMLDivElement | null>(null)
     useEffect(() => {
         const el = root.current
@@ -97,10 +103,12 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         <div ref={root} className="g-shots" style={{ ...props.style, height: "auto" }}>
             <style>{CSS}</style>
             {list.map((s, i) => {
+                const full = (s.kind as any) === "full" // already a finished mockup: shown as it is, no device frame
                 const kind = s.kind === "browser" ? "browser" : "phone"
                 const placeholder = !s.video && !s.image
                 const Tag: any = s.link ? "a" : "div"
                 return (
+                    full ? <Tag key={i} className="g-shot g-full" href={s.link || undefined} aria-label={s.title || undefined}><Screen shot={s} kind="browser" /></Tag> :
                     <Tag key={i} className="g-shot" data-kind={kind} href={s.link || undefined} aria-label={s.title || undefined}>
                         {placeholder && <span className="g-label">{s.title || `Shot ${String(i + 1).padStart(2, "0")}`} · placeholder</span>}
                         <div className="g-dev"><div className="g-float" style={{ animationDelay: `${-i * 1.3}s` }}>

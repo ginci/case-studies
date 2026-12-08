@@ -806,7 +806,7 @@ ${N("03 Shelf")} { padding-top: 120px !important; }
 /* ---------- 7 Dec ---------- */
 /* 8 Dec: the background shaders were a fixed 3400px tall and ended partway down the longer page (a hard line above the
    footer). Pinned to the screen instead, so the drifting colours sit behind every section. */
-${N("Background shader")}, ${N("Background shader (light)")} { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100vh !important; }
+${N("Background shader")}, ${N("Background shader (light)")} { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; } /* 11 Dec: scrolls with the page, full page height */
 /* Top band: full width on every page (case studies were cut at the page margins) */
 #g-band { left: 50% !important; transform: translateX(-50%); }
 /* A soft blur behind the nav at all times, so the cubes behind the logo and buttons never fight them */
@@ -921,6 +921,14 @@ ${N("03 Shelf")} { padding-top: 200px !important; }
 .g-cl-last { padding-bottom: 32px !important; }
 .g-contact-line { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.35; margin-bottom: 48px !important; }
 @media (max-width: 809px) { .g-cl, .g-cl *, .g-contact-line { font-size: 21px !important; } .g-cl-last { padding-bottom: 20px !important; } .g-contact-line { margin-bottom: 28px !important; } }
+/* ---------- 11 Dec ---------- */
+#g-grid { position: absolute !important; inset: 0 !important; } /* scrolls with the page */
+canvas.g-break { position: absolute !important; top: 0 !important; left: 50% !important; width: 100vw !important; height: 100% !important; transform: translateX(-50%); z-index: 0 !important; pointer-events: none; }
+${N("04 About")} > canvas.g-break { opacity: 0; transition: opacity .6s ease; }
+html[data-g-about] ${N("04 About")} > canvas.g-break { opacity: 1; }
+html[data-g-closing] ${N("04 About")} > canvas.g-break { opacity: 0 !important; transition: opacity .38s ease !important; }
+.g-inter { padding: 320px 0 !important; }
+@media (max-width: 809px) { .g-inter { padding: 168px 0 !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1118,9 +1126,8 @@ function renderStudio(): HTMLElement | null {
     // in the page's own background colour (not a darker block)
     // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
     sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
-    addDepth(sec)
-    edgeCubes(sec, "g-top", true, true, (r, vh) => (vh * 0.92 - r.top) / (vh * 0.62))
-    edgeCubes(sec, "g-bot", false, false, (r, vh) => (vh - r.top) / (vh * 0.55))
+    sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove())
+    breakPanel(sec) // 11 Dec: back to a fill (dark green now), and the page breaks up into it
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1820,6 +1827,49 @@ const IPAL = (x: number, y: number) => {
     const h = hash2(x, y, 87)
     return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? "rgba(31, 60, 56, 0.75)" : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : "rgba(168, 230, 217, 0.22)"
 }
+// 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
+// fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
+// cubes drop away so the page builds itself back. Full width, the same in both themes (the light theme inverts it).
+const FILL = "rgb(17, 33, 29)"
+const fillCube = (x: number, y: number) => { const h = hash2(x, y, 91); return h < 0.1 ? "rgb(31, 58, 51)" : h < 0.16 ? "rgb(10, 18, 16)" : FILL }
+function breakPanel(host: HTMLElement) {
+    if (host.querySelector(":scope > canvas.g-break")) return
+    const c = document.createElement("canvas"); c.className = "g-break"; c.setAttribute("aria-hidden", "true"); host.prepend(c)
+    const ctx = c.getContext("2d")!, still = reduceMotion()
+    let w = 0, h = 0, dpr = 1, cell = 24, rows = 12, E = 288, last = ""
+    const size = () => {
+        w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
+        const phone = window.innerWidth < 810; cell = CUBE(); rows = phone ? 8 : 12; E = Math.min(rows * cell, Math.floor(h / 2 / cell) * cell)
+        dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); last = ""
+    }
+    const draw = () => {
+        if (!c.isConnected) { SCROLLERS.delete(draw); return }
+        if (!w || !h) return
+        const vh = window.innerHeight, r = host.getBoundingClientRect()
+        const pt = still ? 1 : Math.round(clamp01((vh - r.top) / (vh * 0.75)) * 120) / 120
+        const pb = still ? 0 : Math.round(clamp01((vh * 0.95 - (r.bottom - E)) / (vh * 0.75)) * 120) / 120
+        const key = pt + "," + pb + "," + w + "," + h
+        if (key === last) return
+        last = key
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+        ctx.fillStyle = FILL; ctx.fillRect(0, E, w, h - 2 * E)
+        const cols = Math.ceil(w / cell)
+        for (let y = Math.ceil(E / cell); y < Math.floor((h - E) / cell); y++) for (let x = 0; x < cols; x++) // faint texture
+            if (hash2(x, y, 93) < 0.035) { ctx.fillStyle = "rgba(244, 243, 238, 0.03)"; ctx.fillRect(x * cell, y * cell, cell, cell) }
+        const zr = Math.round(E / cell)
+        for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 1) / zr, q = hash2(x, y, 83) // t: 1 next to the solid middle
+            if (hash2(x, y, 81) > Math.pow(t, 1.1) * 0.98) continue
+            if (1 - t + q * 0.35 < 0.22 + 0.9 * pt) { ctx.fillStyle = fillCube(x, y); ctx.fillRect(x * cell, E - (zr - y) * cell, cell, cell) } // start: grows into the page
+            const yb = zr - 1 - y, tb = t // mirrored at the end
+            if (hash2(x, yb + 500, 81) > Math.pow(tb, 1.1) * 0.98) continue
+            if (1 - tb + hash2(x, yb + 500, 83) * 0.35 < 1.12 - 0.9 * pb) { ctx.fillStyle = fillCube(x, yb + 500); ctx.fillRect(x * cell, h - E + (zr - 1 - y) * cell, cell, cell) } // end: drops away
+        }
+    }
+    size(); onScrollFrame(draw)
+    new ResizeObserver(() => { size(); draw() }).observe(host)
+}
 function addDepth(host: HTMLElement) {
     if (host.querySelector(":scope > i.g-depth")) return
     const d = document.createElement("i"); d.className = "g-depth"; d.setAttribute("aria-hidden", "true"); host.prepend(d)
@@ -1880,13 +1930,18 @@ function setupBand() {
         const el = (now - t0) / 1000
         let busy = false
         const p = still ? 0 : clamp01(window.scrollY / (window.innerHeight * 0.6))
-        flickerCubes(ctx, w, H, cell, 0, true, 1.15, (x, y, rows) => {
-            if (!gateOn(x, y, 1 - y / rows, p, true)) return 0 // 9 Dec: scrolled away, block by block
-            if (still) return 1
-            const k = clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
+        // 11 Dec: the same dark green cubes as the studio and the interlude: the page starts broken at the top and
+        // builds itself back as you scroll
+        const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell)
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const t = 1 - y / rows
+            if (hash2(x, y, 81) > Math.pow(t, 1.25) * 0.97 || !gateOn(x, y, t, p, true)) continue
+            const k = still ? 1 : clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
             if (k < 1) busy = true
-            return k
-        })
+            if (k <= 0) continue
+            ctx.globalAlpha = k; ctx.fillStyle = fillCube(x, y); ctx.fillRect(x * cell, y * cell, cell, cell)
+        }
+        ctx.globalAlpha = 1
         return busy
     }
     const loop = (now: number) => { raf = 0; if (cv.isConnected && draw(now)) raf = requestAnimationFrame(loop) }
@@ -2174,10 +2229,9 @@ function setupInterlude() {
     }
     shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-inter-link")) // 9 Dec: the heading sits right above the rows
     sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
-    addDepth(sec); align()
+    sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove()); align()
     // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
-    edgeCubes(sec, "g-top", true, true, (r, vh) => (vh * 0.92 - r.top) / (vh * 0.62))
-    edgeCubes(sec, "g-bot", false, false, (r, vh) => (vh - r.top) / (vh * 0.55))
+    breakPanel(sec) // 11 Dec: the page breaks into a dark green fill and builds itself back at the end
 }
 // 10 Dec: the contact line is bigger and further from the email; the grid lines fade inside the studio and the interlude.
 function setupExtras() {
@@ -2520,7 +2574,7 @@ function setupFX() {
         const anims: Animation[] = []
         const timers: any[] = []
         const run = (i: number, delay: number) => {
-            const w = window.innerWidth, h = window.innerHeight
+            const w = window.innerWidth, h = Math.max(window.innerHeight, grid!.clientHeight) // 11 Dec: the whole page, so it scrolls with it
             const d = routeFor(i, w, h)
             const base = bases[i], draw = draws[i], dot = dots[i]
             base.setAttribute("d", d); draw.setAttribute("d", d)
@@ -2546,11 +2600,11 @@ function setupFX() {
             }).catch(() => {})
         }
         const start = () => {
-            size = `${window.innerWidth}x${window.innerHeight}`
+            size = `${window.innerWidth}x${grid!.clientHeight}`
             g.__gSize = size
             anims.splice(0).forEach((a) => a.cancel())
             timers.splice(0).forEach((t) => clearTimeout(t))
-            svgEl.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`)
+            svgEl.setAttribute("viewBox", `0 0 ${window.innerWidth} ${Math.max(window.innerHeight, grid!.clientHeight)}`)
             svgEl.setAttribute("preserveAspectRatio", "none")
             for (let i = 0; i < 4; i++) run(i, 300 + i * 1800)
         }
@@ -2558,8 +2612,10 @@ function setupFX() {
         let rt: any = null
         window.addEventListener("resize", () => {
             clearTimeout(rt)
-            rt = setTimeout(() => { if (`${window.innerWidth}x${window.innerHeight}` !== size && Math.abs(window.innerWidth - parseInt(size)) > 40) start() }, 300)
+            rt = setTimeout(() => { if (Math.abs(window.innerWidth - parseInt(size)) > 40) start() }, 300)
         })
+        let hh = grid!.clientHeight // the page grows when the studio opens: redraw the routes for the new length
+        new ResizeObserver(() => { const n = grid!.clientHeight; if (Math.abs(n - hh) > 300) { hh = n; clearTimeout(rt); rt = setTimeout(start, 300) } }).observe(grid!)
     }
     gridUpdate = () => {
         placeGrid()
@@ -2570,8 +2626,9 @@ function setupFX() {
         // Lines begin 16px under the nav and run to the end of the page.
         const navBox = document.querySelector<HTMLElement>('[data-framer-name="Nav (fixed)"]')
         if (top && navBox) {
-            const start = Math.max(0, navBox.getBoundingClientRect().bottom + 16)
-            grid!.style.clipPath = `inset(${start.toFixed(0)}px 0 0 0)`
+            const gg = grid as any // 11 Dec: the grid scrolls with the page now, so the gap under the nav is measured once, at the top
+            if (y < 30 || !gg.__gClip) gg.__gClip = Math.max(0, navBox.getBoundingClientRect().bottom + y + 16)
+            grid!.style.clipPath = `inset(${gg.__gClip.toFixed(0)}px 0 0 0)`
         } else grid!.style.clipPath = ""
         const foot = document.querySelector<HTMLElement>('[data-framer-name="06 Footer"]')
         if (foot) { const cs = getComputedStyle(foot); foot.style.setProperty("--g-fl", cs.paddingLeft); foot.style.setProperty("--g-fr", cs.paddingRight) }
