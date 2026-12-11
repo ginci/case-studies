@@ -788,8 +788,8 @@ html[data-g-status] ${N("01 Hero")} { z-index: 5 !important; }
 ${NEXT} { position: relative; z-index: 2 !important; } /* the footer is z-index 1 too, and comes later */
 /* Section titles: a real heading, not a small label */
 ${N("Selected work")} p:first-child, ${N("Selected work")} p:first-child *, ${N("Shelf label")} p, ${N("Shelf label")} p *, .g-sec-title {
-  font: 400 32px/1.15 Outfit, sans-serif !important; letter-spacing: -0.01em !important; color: #F4F3EE !important; text-transform: none !important; }
-@media (max-width: 809px) { ${N("Selected work")} p:first-child, ${N("Selected work")} p:first-child *, ${N("Shelf label")} p, ${N("Shelf label")} p *, .g-sec-title { font-size: 24px !important; } }
+  font: 400 24px/1.2 Outfit, sans-serif !important; letter-spacing: -0.01em !important; color: #F4F3EE !important; text-transform: none !important; }
+@media (max-width: 809px) { ${N("Selected work")} p:first-child, ${N("Selected work")} p:first-child *, ${N("Shelf label")} p, ${N("Shelf label")} p *, .g-sec-title { font-size: 20px !important; } }
 ${N("03 Shelf")} { padding-top: 120px !important; }
 /* Interlude: introduced by a short title, more room around and between the rows, lighter shots */
 .g-inter-intro { position: relative; z-index: 1; width: 100%; box-sizing: border-box; align-self: center; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
@@ -926,6 +926,52 @@ ${N("03 Shelf")} { padding-top: 200px !important; }
 /* Status tags (Creating, music): filled light on the dark page; the light theme's inversion makes them dark on white */
 html[data-g-status] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-status][data-g-scrolled] ${N("Status row")} > *,
 html[data-g-status] ${N("Status row")} .g-np { background-color: #F4F3EE !important; border-color: #F4F3EE !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } /* opaque now: no glass blur */
+/* ---------- 14 Dec ---------- */
+html[data-g-lock], html[data-g-lock] body { overflow: hidden !important; overscroll-behavior: none !important; }
+@media (prefers-reduced-motion: no-preference) { html:has(${N("01 Hero")}):not([data-g-boot-done]) { overflow: hidden !important; } }
+#g-band { z-index: 0 !important; } /* case studies too: under the shader, as on the home page */
+html ${N("03 Shelf")} { padding-top: 24px !important; gap: 72px !important; }
+@media (max-width: 809px) { html ${N("03 Shelf")} { padding-top: 16px !important; gap: 40px !important; } }
+.g-top-all { display: none !important; }
+.g-all-cta { align-self: center; display: inline-flex; align-items: center; gap: 14px; margin: 56px auto 0; padding: 18px 28px; background: #F4F3EE; color: #121211 !important;
+  font: 400 14px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.g-all-cta i { font-style: normal; transition: transform .3s ${EASE}; }
+.g-all-cta:hover, .g-all-cta:focus-visible { background: transparent; color: #F4F3EE !important; outline: 1px solid #F4F3EE; outline-offset: -1px; }
+.g-all-cta:hover i { transform: translateX(4px); }
+/* Back to top: filled, so it reads on the cubes */
+${S("Back to top")} { background-color: #F4F3EE !important; border-color: #F4F3EE !important; }
+${S("Back to top")}::after { background-color: #121211 !important; }
+${S("Back to top")}:hover, ${S("Back to top")}:focus-visible { background-color: transparent !important; }
+${S("Back to top")}:hover::after, ${S("Back to top")}:focus-visible::after { background-color: #F4F3EE !important; }
+/* Case studies end at "Next project": no contact block or footer */
+${N("Case study page")} > .g-contact, ${N("Case study page")} > ${N("contact")}, ${N("Case study page")} > ${N("06 Footer")}, ${N("Case study page")} > canvas.g-feed { display: none !important; }
+/* Back / live-site links: bigger, real buttons */
+${N("Crumb title")} a, ${N("Live link")} a, a${N("Crumb title")}, a${N("Live link")} { display: inline-flex !important; align-items: center; padding: 12px 18px !important; border: 1px solid rgba(244, 243, 238, .3) !important; transition: background-color .2s ease; }
+${N("Crumb title")} a:hover, ${N("Live link")} a:hover, a${N("Crumb title")}:hover, a${N("Live link")}:hover { background-color: rgba(244, 243, 238, .08); }
+${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live link")} p * { font-size: 14px !important; }
+/* Menu button: takes the tags' place once the page scrolls */
+html[data-g-scrolled] ${N("Status row")} { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+#g-fab { all: unset; position: fixed; z-index: 71; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 12px; height: 40px;
+  background: #F4F3EE; color: #121211; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s ease, transform .35s ${EASE}, background-color .2s ease; }
+html[data-g-scrolled] #g-fab { opacity: 1; transform: none; pointer-events: auto; }
+#g-fab:focus-visible { outline: 2px solid #6FD08C; outline-offset: 2px; }
+#g-fab i { display: flex; font-style: normal; }
+#g-fab svg, #g-fmenu svg { width: 12px; height: 12px; flex: none; shape-rendering: crispEdges; display: block; }
+.g-fab-chev { padding-left: 10px; border-left: 1px solid rgba(18, 18, 17, .3); align-self: stretch; align-items: center; }
+.g-fab-chev svg { transition: transform .3s ${EASE}; }
+html[data-g-menu] .g-fab-chev svg { transform: rotate(180deg); }
+#g-fmenu { position: fixed; z-index: 71; min-width: 248px; box-sizing: border-box; background: #F4F3EE; color: #121211; box-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .3s ${EASE}; }
+#g-fmenu.g-on { opacity: 1; transform: none; pointer-events: auto; }
+#g-fmenu .g-fi { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 16px; cursor: pointer; font: 400 16px/1 Outfit, sans-serif; color: #121211; }
+#g-fmenu .g-fi + .g-fi { border-top: 1px solid rgba(18, 18, 17, .3); }
+#g-fmenu .g-fi span { flex: 1; }
+#g-fmenu .g-fi kbd { font: 400 11px/1 'Geist Mono', monospace; color: #6B6A65; }
+#g-fmenu .g-fi:hover, #g-fmenu .g-fi:focus-visible { background: rgba(18, 18, 17, .07); }
+#g-fmenu .g-fi[aria-current] { background: #121211; color: #F4F3EE; } #g-fmenu .g-fi[aria-current] kbd { color: #A3A29C; }
+@media (hover: none) { #g-fmenu .g-fi kbd { display: none; } }
+@media (max-width: 809px) { #g-fab { font-size: 11px; gap: 8px; padding: 0 10px; } }
 /* 13 Dec: Chromium ignores the cut-out mask under backdrop-filter, so the blur strip simply starts right of the logo + tags */
 html[data-g-status] #g-topblur { left: var(--g-hole-w, 0px) !important; right: 0 !important; width: auto !important;
   -webkit-mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; -webkit-mask-composite: source-over !important; mask-composite: add !important; }
@@ -1861,10 +1907,10 @@ const IPAL = (x: number, y: number) => {
 // 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
 // fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
 // cubes drop away so the page builds itself back. Full width, the same in both themes (the light theme inverts it).
-const FILL = "rgba(21, 29, 27, 0.9)" // 13 Dec: close to the page background, a hint of green, a little of the shader through it
+const FILL = "rgba(21, 31, 28, 0.6)" // 13 Dec: close to the page background, a hint of green, a little of the shader through it
 type Pal = [string, string, string] // fill, lighter cube, darker cube
-const SOFT: Pal = [FILL, "rgba(31, 43, 40, 0.92)", "rgba(16, 20, 19, 0.92)"]
-const DEEP: Pal = ["rgb(9, 10, 12)", "rgb(24, 28, 31)", "rgb(4, 5, 6)"] // 13 Dec: the interlude: clearly a different, darker space
+const SOFT: Pal = [FILL, "rgba(31, 45, 41, 0.66)", "rgba(16, 22, 20, 0.66)"] // 14 Dec: thinner, so the shader gradient mixes into the studio
+const DEEP: Pal = ["rgb(13, 25, 21)", "rgb(22, 39, 33)", "rgb(8, 16, 13)"] // 14 Dec: deep green, not black // 13 Dec: the interlude: clearly a different, darker space
 const fillCube = (x: number, y: number, pal: Pal = SOFT) => { const h = hash2(x, y, 91); return h < 0.1 ? pal[1] : h < 0.16 ? pal[2] : pal[0] }
 function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     if (host.querySelector(":scope > canvas.g-break")) return
@@ -1873,7 +1919,7 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     let w = 0, h = 0, dpr = 1, cell = 24, rows = 12, E = 288, last = ""
     const size = () => {
         w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
-        const phone = window.innerWidth < 810; cell = CUBE(); rows = phone ? 8 : 12; E = Math.min(rows * cell, Math.floor(h / 2 / cell) * cell)
+        const phone = window.innerWidth < 810; cell = phone ? 8 : 12; rows = phone ? 16 : 24; E = Math.min(rows * cell, Math.floor(h / 2 / cell) * cell)
         dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); last = ""
     }
@@ -2071,10 +2117,17 @@ function bootLogo(): Promise<void> {
         requestAnimationFrame(frame)
     }))
 }
+// 14 Dec: no scrolling while the landing logo plays
+function scrollLock(on: boolean) {
+    const html = document.documentElement
+    html.toggleAttribute("data-g-lock", on)
+    if (on) setTimeout(() => html.removeAttribute("data-g-lock"), 6000) // never stuck
+}
 function bootDissolve() {
     const c = document.getElementById("g-boot") as HTMLCanvasElement | null
     if (!c || (c as any).__gRun) return
     ;(c as any).__gRun = true
+    scrollLock(false)
     const ctx = c.getContext("2d")!, cell = CUBE()
     const w = c.width / Math.min(2, window.devicePixelRatio || 1), h = c.height / Math.min(2, window.devicePixelRatio || 1)
     const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), t0 = performance.now()
@@ -2136,7 +2189,7 @@ function setupBoot() {
     }, true)
     window.addEventListener("pageshow", (e) => { if ((e as PageTransitionEvent).persisted) document.getElementById("g-boot")?.remove() })
     // Landing on the home page: the head CSS already covers the screen; take over with the logo, then break up.
-    if (location.pathname === "/" && !reduceMotion()) { bootCover(true); bootLogo().then(bootDissolve) }
+    if (location.pathname === "/" && !reduceMotion()) { scrollLock(true); scrollTo(0, 0); bootCover(true); bootLogo().then(bootDissolve) }
     document.documentElement.setAttribute("data-g-boot-done", "")
 }
 // The very end of the page: cubes thin out and flicker like a signal cutting out ("transmission ended").
@@ -2223,7 +2276,20 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
 const SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
     "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const SHOTS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14"/><path d="M3 8h18"/><rect x="6" y="11" width="5" height="4" fill="currentColor" stroke="none"/></svg>`
+// 14 Dec: "All projects" moves from the list header to a button right after the last project
+function setupAllCta() {
+    const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
+    const list = work?.querySelector<HTMLElement>('[data-framer-name="Work list"]')
+    if (!work || !list) return
+    work.querySelectorAll<HTMLElement>('[data-framer-name="Frame"] a').forEach((a) => { if (/all projects/i.test(a.textContent || "")) a.classList.add("g-top-all") })
+    if (list.nextElementSibling?.classList.contains("g-all-cta")) return
+    work.querySelectorAll(".g-all-cta").forEach((e) => e.remove())
+    const a = document.createElement("a"); a.className = "g-all-cta"; a.href = "/work"
+    a.innerHTML = `<span>All projects</span><i aria-hidden="true">→</i>`
+    list.after(a)
+}
 function setupInterlude() {
+    setupAllCta()
     const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
@@ -2283,51 +2349,100 @@ function setupExtras() {
         html.toggleAttribute("data-g-deep", inside(document.querySelector(".g-inter")) || inside(about))
     })
 }
-// 13 Dec: the logo opens a small menu: Work, Shots, Studio, Contact, All projects (keys W S A C P while it is open).
-const MENU: [string, string, string][] = [["Work", "W", "work"], ["Shots", "S", "shots"], ["Studio", "A", "studio"], ["Contact", "C", "contact"], ["All projects", "P", "all"]]
+// 14 Dec: the menu lives in a button that takes the place of the status tags once the page scrolls. It shows the
+// page you are on (icon + name); hover (mouse) or click opens the list. Keys H W S A C P while it is open.
+const MENU: [string, string, string][] = [["Home", "H", "home"], ["Work", "W", "work"], ["Shots", "S", "shots"], ["Studio", "A", "studio"], ["Contact", "C", "contact"], ["All projects", "P", "all"]]
+const PIX: Record<string, number[][]> = {
+    home: [[5, 1, 2, 2], [3, 3, 6, 2], [1, 5, 10, 2], [2, 7, 3, 4], [7, 7, 3, 4]],
+    work: [[1, 1, 4, 4], [7, 1, 4, 4], [1, 7, 4, 4], [7, 7, 4, 4]],
+    shots: [[1, 2, 10, 1], [1, 9, 10, 1], [1, 2, 1, 8], [10, 2, 1, 8], [3, 5, 4, 2]],
+    studio: [[5, 1, 2, 2], [3, 3, 6, 2], [1, 5, 10, 2], [3, 7, 6, 2], [5, 9, 2, 2]],
+    contact: [[1, 2, 10, 1], [1, 9, 10, 1], [1, 2, 1, 8], [10, 2, 1, 8], [3, 4, 2, 1], [5, 5, 2, 1], [7, 4, 2, 1]],
+    all: [[1, 2, 2, 2], [4, 2, 7, 2], [1, 5, 2, 2], [4, 5, 7, 2], [1, 8, 2, 2], [4, 8, 7, 2]],
+}
+const pix = (k: string) => `<svg viewBox="0 0 12 12" aria-hidden="true">${(PIX[k] || []).map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor"/>`).join("")}</svg>`
 function menuGo(k: string) {
     const sel = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s)).find((e) => e.offsetWidth)
     const home = !!sel('[data-framer-name="01 Hero"]')
-    if (k === "work") { const w = home && sel('[data-framer-name="03 Work (index)"]'); if (w) w.scrollIntoView({ behavior: "smooth" }); else location.href = "/#work" }
+    if (k === "home") { if (home) window.scrollTo({ top: 0, behavior: "smooth" }); else location.href = "/" }
+    else if (k === "work") { const w = home && sel('[data-framer-name="03 Work (index)"]'); if (w) w.scrollIntoView({ behavior: "smooth" }); else location.href = "/#work" }
     else if (k === "shots") { if (location.pathname.replace(/\/$/, "") === "/work") location.hash = "shots"; else location.href = "/work#shots" }
     else if (k === "studio") {
         if (!home) { location.href = "/#studio"; return }
         if (document.documentElement.hasAttribute("data-g-about")) sel('[data-framer-name="04 About"]')?.scrollIntoView({ behavior: "smooth" })
         else sel('[data-framer-name^="CTA / More about me"], [data-framer-name="More about me"]')?.click()
     }
-    else if (k === "contact") { const c = sel('[data-framer-name="05 Contact"]') || sel(".g-contact"); c && c.scrollIntoView({ behavior: "smooth" }) }
+    else if (k === "contact") { const c = sel('[data-framer-name="05 Contact"]') || sel(".g-contact"); if (c) c.scrollIntoView({ behavior: "smooth" }); else location.href = "/#contact" }
     else if (k === "all") location.href = "/work"
 }
+function menuActive(): string {
+    const path = location.pathname.replace(/\/$/, "") || "/"
+    if (path === "/work") return location.hash === "#shots" ? "shots" : "all"
+    if (path.startsWith("/work/")) return "work"
+    if (path !== "/") return "home"
+    const vh = window.innerHeight, on = (e: Element | null | undefined) => { if (!e || !(e as HTMLElement).offsetWidth) return false; const r = e.getBoundingClientRect(); return r.top < vh * 0.5 && r.bottom > vh * 0.5 }
+    const q = (s: string) => Array.from(document.querySelectorAll(s)).find((e) => (e as HTMLElement).offsetWidth)
+    if (on(q('[data-framer-name="05 Contact"]'))) return "contact"
+    if (document.documentElement.hasAttribute("data-g-about") && on(q('[data-framer-name="04 About"]'))) return "studio"
+    if (on(q(".g-inter"))) return "shots"
+    if (on(q('[data-framer-name="03 Work (index)"]')) || on(q('[data-framer-name="03 Shelf"]'))) return "work"
+    return "home"
+}
 function setupMenu() {
-    const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
-    const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
-    if (!logo || (logo as any).__gMenu) return
-    ;(logo as any).__gMenu = true
-    logo.classList.add("g-logo-menu"); logo.setAttribute("aria-haspopup", "menu"); logo.setAttribute("aria-expanded", "false")
-    const mark = document.createElement("i"); mark.className = "g-menu-mark"; mark.setAttribute("aria-hidden", "true"); logo.appendChild(mark)
-    let panel = document.getElementById("g-menu")
-    if (!panel) {
-        panel = document.createElement("div"); panel.id = "g-menu"; panel.setAttribute("role", "menu"); panel.setAttribute("aria-label", "Menu")
-        panel.innerHTML = `<p class="g-menu-head">Menu</p>` + MENU.map(([l, key, k]) => `<button class="g-mi" role="menuitem" data-go="${k}"><span>${l}</span><kbd>${key}</kbd></button>`).join("")
-        document.body.appendChild(panel)
+    if (document.getElementById("g-fab")) return
+    const fab = document.createElement("button"); fab.id = "g-fab"; fab.type = "button"
+    fab.setAttribute("aria-haspopup", "menu"); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "g-fmenu")
+    fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-chev" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="2" y="4" width="2" height="2" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="6" width="2" height="2" fill="currentColor"/><rect x="8" y="4" width="2" height="2" fill="currentColor"/></svg></i>`
+    const pn = document.createElement("div"); pn.id = "g-fmenu"; pn.setAttribute("role", "menu"); pn.setAttribute("aria-label", "Menu")
+    pn.innerHTML = MENU.map(([l, key, k]) => `<button class="g-fi" role="menuitem" data-go="${k}">${pix(k)}<span>${l}</span><kbd>${key}</kbd></button>`).join("")
+    document.body.append(fab, pn)
+    let cur = ""
+    const show = () => {
+        const k = menuActive()
+        if (k === cur) return
+        cur = k
+        const m = MENU.find((x) => x[2] === k)!
+        ;(fab.querySelector(".g-fab-ic") as HTMLElement).innerHTML = pix(k)
+        ;(fab.querySelector(".g-fab-l") as HTMLElement).textContent = m[0]
+        fab.setAttribute("aria-label", "Menu, now on " + m[0])
+        pn.querySelectorAll<HTMLElement>(".g-fi").forEach((b) => b.toggleAttribute("aria-current", b.dataset.go === k))
     }
-    const pn = panel
+    const place = () => {
+        const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
+        const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
+        if (!logo) return
+        const r = logo.getBoundingClientRect(), h = Math.max(32, Math.min(48, Math.round(r.height)))
+        const L = Math.round(r.right + 10) + "px", T = Math.round(r.bottom - h) + "px"
+        const moved = fab.style.left !== L || fab.style.top !== T
+        fab.style.left = L; fab.style.top = T; fab.style.height = h + "px"
+        if (moved && pn.classList.contains("g-on")) { const f = fab.getBoundingClientRect(); pn.style.left = Math.round(f.left) + "px"; pn.style.top = Math.round(f.bottom + 6) + "px" }
+        const f = fab.getBoundingClientRect(); pn.style.left = Math.round(f.left) + "px"; pn.style.top = Math.round(f.bottom + 6) + "px"
+    }
     const isOn = () => pn.classList.contains("g-on")
-    const place = () => { const l = Array.from(document.querySelectorAll<HTMLElement>(".g-logo-menu")).find((e) => e.offsetWidth); if (!l) return; const r = l.getBoundingClientRect(); pn.style.left = Math.round(r.left) + "px"; pn.style.top = Math.round(r.bottom + 10) + "px" }
-    const set = (on: boolean) => { place(); pn.classList.toggle("g-on", on); document.documentElement.toggleAttribute("data-g-menu", on); document.querySelectorAll(".g-logo-menu").forEach((e) => e.setAttribute("aria-expanded", String(on))) }
-    logo.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); set(!isOn()) }, true)
-    if ((window as any).__gMenuWired) return
-    ;(window as any).__gMenuWired = true
-    pn.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>(".g-mi"); if (!b) return; set(false); menuGo(b.dataset.go || "") })
-    document.addEventListener("pointerdown", (e) => { const t = e.target as Element; if (isOn() && !pn.contains(t) && !t.closest(".g-logo-menu")) set(false) })
+    const set = (on: boolean) => { if (on) place(); pn.classList.toggle("g-on", on); fab.setAttribute("aria-expanded", String(on)); document.documentElement.toggleAttribute("data-g-menu", on) }
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    let leave: any = 0
+    if (fine) {
+        const enter = () => { clearTimeout(leave); if (document.documentElement.hasAttribute("data-g-scrolled")) set(true) }
+        const out = () => { clearTimeout(leave); leave = setTimeout(() => set(false), 260) }
+        fab.addEventListener("pointerenter", enter); pn.addEventListener("pointerenter", enter)
+        fab.addEventListener("pointerleave", out); pn.addEventListener("pointerleave", out)
+    }
+    fab.addEventListener("click", (e) => { e.preventDefault(); clearTimeout(leave); set(fine ? true : !isOn()) })
+    pn.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>(".g-fi"); if (!b) return; set(false); menuGo(b.dataset.go || "") })
+    document.addEventListener("pointerdown", (e) => { const t = e.target as Element; if (isOn() && !pn.contains(t) && !fab.contains(t)) set(false) })
     document.addEventListener("keydown", (e) => {
         if (!isOn()) return
-        if (e.key === "Escape") { set(false); return }
+        if (e.key === "Escape") { set(false); fab.focus(); return }
         const m = MENU.find((x) => x[1].toLowerCase() === e.key.toLowerCase())
         if (m && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); set(false); menuGo(m[2]) }
     })
-    window.addEventListener("scroll", () => isOn() && place(), { passive: true })
-    if (location.hash === "#studio" || location.hash === "#work") { const k = location.hash.slice(1); setTimeout(() => menuGo(k), 1400) }
+    onScrollFrame(() => { place(); show(); if (isOn() && !document.documentElement.hasAttribute("data-g-scrolled")) set(false) })
+    window.addEventListener("resize", place); window.addEventListener("hashchange", () => { cur = ""; show() })
+    setInterval(place, 120) // the nav slides and resizes on its own timing: the button keeps to the logo
+    setInterval(() => { if (location.pathname !== (fab as any).__p) { (fab as any).__p = location.pathname; cur = ""; show(); place() } }, 500)
+    place(); show()
+    if (location.hash === "#studio" || location.hash === "#work" || location.hash === "#contact") { const k = location.hash.slice(1); setTimeout(() => menuGo(k), 1400) }
 }
 let gPath = ""
 function onRouteChange() {

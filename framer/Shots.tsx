@@ -12,13 +12,32 @@ type Shot = { kind?: "phone" | "browser"; pos?: string; title?: string; image?: 
 const HOME_SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"]
     .map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const U = (f: string) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024"
+// 14 Dec: real screens from the case studies, shown whole (no device frame, no cropping), each linking to its study
 const REAL: Shot[] = [
-    { kind: "phone", title: "Dado: cart and categories", image: U("90RdKRi8w1YxqxkIOyopt2fHVnY.png"), pos: "0% 0%", link: "/work/dado" },
-    { kind: "browser", title: "Tranzakt: merchant dashboard", image: U("sUb0IXkxt96xuvzMDnzeltlvg.jpg"), link: "/work/tranzakt" },
-    { kind: "browser", title: "Dado: vendor dashboard", image: U("ccuXK5INu4NS2xl7BQrORf37M.jpg"), link: "/work/dado" },
-    { kind: "phone", title: "Dado: rider shifts", image: U("Jgj6vLsxi3F816ePPrWEi1478.png"), pos: "0% 0%", link: "/work/dado" },
-    { kind: "browser", title: "9mobile: eShop", image: U("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), link: "/work/9mobile" },
-    { kind: "browser", title: "Contentscribe: script writer", image: U("KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"), link: "/work/contentscribe" },
+    { kind: "full" as any, title: "Tranzakt: Merchant dashboard", image: U("sUb0IXkxt96xuvzMDnzeltlvg.jpg"), link: "/work/tranzakt" },
+    { kind: "full" as any, title: "Dado: Customer app", image: U("90RdKRi8w1YxqxkIOyopt2fHVnY.png"), link: "/work/dado" },
+    { kind: "full" as any, title: "9mobile: 9tv streaming", image: U("2AW5XUceZ4cW03jczLHSyjz8O8.jpg"), link: "/work/9mobile" },
+    { kind: "full" as any, title: "Contentscribe: Dashboard", image: U("nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"), link: "/work/contentscribe" },
+    { kind: "full" as any, title: "Tranzakt: Account setup", image: U("LiTD79BsziN2922axPbvJlrm9hg.png"), link: "/work/tranzakt" },
+    { kind: "full" as any, title: "Dado: Rider app", image: U("Jgj6vLsxi3F816ePPrWEi1478.png"), link: "/work/dado" },
+    { kind: "full" as any, title: "NSIA: Agri supply portal", image: U("WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"), link: "/work/nsia" },
+    { kind: "full" as any, title: "Dado: Vendor dashboard", image: U("ccuXK5INu4NS2xl7BQrORf37M.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "9mobile: eShop", image: U("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), link: "/work/9mobile" },
+    { kind: "full" as any, title: "Tranzakt: Payments, web and mobile", image: U("4iNP9xHEGRC4z7H1kygjKd9w4.png"), link: "/work/tranzakt" },
+    { kind: "full" as any, title: "Dado: Customer web", image: U("FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "Contentscribe: Script writer", image: U("KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"), link: "/work/contentscribe" },
+    { kind: "full" as any, title: "NSIA: Production reports", image: U("Sue7CYR1NyII8KwgHFlPdDU2hg.jpg"), link: "/work/nsia" },
+    { kind: "full" as any, title: "9mobile: Landing", image: U("8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg"), link: "/work/9mobile" },
+    { kind: "full" as any, title: "Dado: Courier landing", image: U("1JUBHkRCIiTl1ExMlcCE2tKo.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "Tranzakt: Onboarding", image: U("5CJ84FaxOwqV29K1y0idR1tYrc.png"), link: "/work/tranzakt" },
+    { kind: "full" as any, title: "Dado: Vendor landing", image: U("3tEEh8dUGkAAW6llu2F2ljJa4I.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "Contentscribe: Script editor", image: U("H989IXkjxr2tnNZ57M39UGBEx4.jpg"), link: "/work/contentscribe" },
+    { kind: "full" as any, title: "Dado: App store screens", image: U("7KFhEjG6zs9asL53SlTvhhbPM0s.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "NSIA: Supply dashboard", image: U("Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg"), link: "/work/nsia" },
+    { kind: "full" as any, title: "Contentscribe: Video uploads", image: U("xCpxKZxRYzRvPRjDhnNaho2vo4g.jpg"), link: "/work/contentscribe" },
+    { kind: "full" as any, title: "Dado: Menu templates", image: U("JMHkgydHmU8iT23WNjNFNRRTM.jpg"), link: "/work/dado" },
+    { kind: "full" as any, title: "Dado: Order flow", image: U("brGtWJzApZXVCSrwMr65LMHAmE.png"), link: "/work/dado" },
+    { kind: "full" as any, title: "Contentscribe: Landing", image: U("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), link: "/work/contentscribe" },
 ]
 const PLACEHOLDERS: Shot[] = [
     { kind: "phone", title: "Shot 01" },
@@ -39,8 +58,11 @@ const CSS = `
 .g-shot.g-in { opacity: 1; transform: none; }
 .g-shot:hover { background: rgba(244,243,238,.06); }
 .g-shot[data-kind="phone"] { aspect-ratio: 4 / 5; }
-.g-shot.g-full { aspect-ratio: 16 / 10; border-radius: 0; }
-.g-shot.g-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-shot.g-full { aspect-ratio: auto; border-radius: 0; padding: 12px 12px 0; }
+.g-shot.g-full img { display: block; width: 100%; height: auto; }
+.g-cap { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px 14px; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #85847E; transition: color .2s ease; }
+.g-cap b { font-weight: 400; color: #F4F3EE; }
+.g-shot.g-full:hover .g-cap { color: #C9C8C2; }
 html[data-ginci-theme="light"] .g-shot.g-full img { filter: invert(1) hue-rotate(180deg); }
 .g-shot[data-kind="browser"] { aspect-ratio: 4 / 3; }
 .g-shot .g-dev { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
@@ -92,7 +114,7 @@ const Skeleton = ({ kind }: { kind: "phone" | "browser" }) =>
 function Screen({ shot, kind }: { shot: Shot; kind: "phone" | "browser" }) {
     const img = typeof shot.image === "string" ? shot.image : shot.image?.src
     if (shot.video) return <video src={shot.video} autoPlay muted loop playsInline poster={img} />
-    if (img) return <img src={img} alt={(typeof shot.image === "object" && shot.image?.alt) || shot.title || ""} loading="lazy" style={shot.pos ? { objectPosition: shot.pos } : undefined} />
+    if (img) return <img src={img} alt={(typeof shot.image === "object" && shot.image?.alt) || shot.title || ""} loading="lazy" decoding="async" style={shot.pos ? { objectPosition: shot.pos } : undefined} />
     return <Skeleton kind={kind} />
 }
 
@@ -117,7 +139,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
                 const placeholder = !s.video && !s.image
                 const Tag: any = s.link ? "a" : "div"
                 return (
-                    full ? <Tag key={i} className="g-shot g-full" href={s.link || undefined} aria-label={s.title || undefined}><Screen shot={s} kind="browser" /></Tag> :
+                    full ? <Tag key={i} className="g-shot g-full" href={s.link || undefined} aria-label={s.title || undefined}><Screen shot={s} kind="browser" />{s.title && <span className="g-cap"><b>{s.title.split(": ")[0]}</b><span>{s.title.split(": ")[1] || ""}</span></span>}</Tag> :
                     <Tag key={i} className="g-shot" data-kind={kind} href={s.link || undefined} aria-label={s.title || undefined}>
                         {placeholder && <span className="g-label">{s.title || `Shot ${String(i + 1).padStart(2, "0")}`} · placeholder</span>}
                         <div className="g-dev"><div className="g-float" style={{ animationDelay: `${-i * 1.3}s` }}>
