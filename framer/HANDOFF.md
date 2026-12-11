@@ -1013,7 +1013,7 @@ Batch A went live with this publish too.
 - Status tags (Creating, music) filled: light on dark, dark on light via the theme inversion; no glass blur.
 - Top blur strip now starts right of the logo + tags (`left: var(--g-hole-w)`): Chromium ignored the cut-out mask under backdrop-filter, which blurred the tags when scrolled.
 
-## 14 Dec — menu button, green interlude, real shots, case studies end at Next project (uploaded, not yet published)
+## 14 Dec — menu button, green interlude, real shots, case studies end at Next project (published a9b436602)
 - Menu: the "+" on the logo is gone. Once the page scrolls, the status tags give way to a filled menu button (`#g-fab`) beside the logo showing the current page (pixel icon + name). Hover (mouse) or click opens `#g-fmenu`: Home, Work, Shots, Studio, Contact, All projects, with 0.3 divider lines; keys H W S A C P; Esc / outside click closes. It follows the logo on a 120ms interval because the nav slides on its own timing.
 - Interlude: deep green palette (DEEP); break cubes in the studio and interlude now match the top band (12px, 8px phone). Studio fill thinner (alpha .6) so the shader mixes through.
 - Section titles 24px (phone 20). Shelf: 24px top padding, 72px between "More from me" and the folders.
