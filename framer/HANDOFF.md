@@ -1034,6 +1034,6 @@ Batch A went live with this publish too.
 - Shots: 31 shots (24 whole screens + 7 zoomed details); tall images framed 4:3; light-theme card fill; click opens a preview modal (arrows, Esc, "View case study").
 - Hero concept (not built): framer/concepts/hero-concept.html, hero-desktop.png, hero-phone.png.
 
-## 16 Dec — tags back in the nav, menu becomes a bottom button (uploaded, not yet published)
+## 16 Dec — tags back in the nav, menu becomes a bottom button (published f96293eff)
 - Creating / music tags sit beside the logo again (placeStatus sets both data-g-status and data-g-tags).
 - Menu button `#g-fab` is fixed at the bottom centre (bottom-left on phones, clear of the Framer badge). `data-g-fab` shows it when you scroll back up, hides it while you scroll down and within 120px of the top. The tile panel opens upwards above it.
