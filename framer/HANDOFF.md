@@ -1022,7 +1022,7 @@ Batch A went live with this publish too.
 - Case studies: band under the shader as on home; "← Work" / "Visit live site" are 14px bordered buttons; contact block and footer hidden, the page ends at Next project.
 - Shots tab: 24 real screens from the Projects/Playground CMS, shown whole (no device frame or crop) with captions, linking to their studies.
 
-## 15 Dec — neutral break panels, logo mark, tile menu, shot previews (uploaded, not yet published)
+## 15 Dec — neutral break panels, logo mark, tile menu, shot previews (published b40772cd1)
 - Break panels (studio, interlude) and the top band: neutral page colour, see-through (alpha ~.5–.6) so the shader sets the colour; cubes only in a 14-row (10 on phones) zone at each end, no texture in the middle.
 - Status tags back above the hand-written headline (`data-g-tags` keeps their fill; `data-g-status` no longer set).
 - Menu: glass button (icon, page name, 8-pixel scroll progress, 3x3 pixel glyph that folds to an x) opening a 3x2 grid of glass tiles that build in with stepped clip-path; current page is the filled tile; full width on phones.
@@ -1033,3 +1033,7 @@ Batch A went live with this publish too.
 - /work: "View shots" after the list (home keeps "All projects").
 - Shots: 31 shots (24 whole screens + 7 zoomed details); tall images framed 4:3; light-theme card fill; click opens a preview modal (arrows, Esc, "View case study").
 - Hero concept (not built): framer/concepts/hero-concept.html, hero-desktop.png, hero-phone.png.
+
+## 16 Dec — tags back in the nav, menu becomes a bottom button (uploaded, not yet published)
+- Creating / music tags sit beside the logo again (placeStatus sets both data-g-status and data-g-tags).
+- Menu button `#g-fab` is fixed at the bottom centre (bottom-left on phones, clear of the Framer badge). `data-g-fab` shows it when you scroll back up, hides it while you scroll down and within 120px of the top. The tile panel opens upwards above it.

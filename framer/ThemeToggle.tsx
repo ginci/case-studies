@@ -950,15 +950,14 @@ ${N("Crumb title")} a, ${N("Live link")} a, a${N("Crumb title")}, a${N("Live lin
 ${N("Crumb title")} a:hover, ${N("Live link")} a:hover, a${N("Crumb title")}:hover, a${N("Live link")}:hover { background-color: rgba(244, 243, 238, .08); }
 ${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live link")} p * { font-size: 14px !important; }
 /* Menu button: takes the tags' place once the page scrolls */
-html[data-g-scrolled] ${N("Status row")} { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 /* 15 Dec: the menu. A glass button (the shader shows through) beside the logo: the page you are on, a row of pixels
    that fills as you read down the page, and a 2x2 pixel glyph that folds into an x. It opens a 3x2 grid of tiles that
    build in pixel by pixel; the current page is the filled tile. Same layout on phones, full width. */
-#g-fab { all: unset; position: fixed; z-index: 71; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 0 0 14px; height: 40px;
+#g-fab { all: unset; position: fixed; z-index: 71; left: 50%; bottom: 24px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 0 0 16px; height: 48px;
   background: rgba(18, 18, 17, .42); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .16);
   color: #F4F3EE; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
-  opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s ease, transform .4s ${EASE}, background-color .2s ease, border-color .2s ease; }
-html[data-g-scrolled] #g-fab { opacity: 1; transform: none; pointer-events: auto; }
+  opacity: 0; transform: translate(-50%, 140%); pointer-events: none; transition: opacity .25s ease, transform .5s ${EASE}, background-color .2s ease, border-color .2s ease; }
+html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } /* 16 Dec: pops up from the bottom when you scroll back up */
 #g-fab:hover, html[data-g-menu] #g-fab { background: rgba(18, 18, 17, .6); border-color: rgba(244, 243, 238, .32); }
 #g-fab:focus-visible { outline: 2px solid #6FD08C; outline-offset: 2px; }
 #g-fab i { display: flex; font-style: normal; }
@@ -966,13 +965,13 @@ html[data-g-scrolled] #g-fab { opacity: 1; transform: none; pointer-events: auto
 .g-fab-prog { display: flex; gap: 2px; }
 .g-fab-prog b { width: 3px; height: 3px; background: rgba(244, 243, 238, .22); transition: background-color .25s ease; }
 .g-fab-prog b.g-on { background: #6FD08C; }
-.g-fab-tg { align-self: stretch; align-items: center; justify-content: center; width: 40px; border-left: 1px solid rgba(244, 243, 238, .3); }
+.g-fab-tg { align-self: stretch; align-items: center; justify-content: center; width: 48px; border-left: 1px solid rgba(244, 243, 238, .3); }
 .g-fab-tg span { display: grid; grid-template-columns: repeat(3, 3px); gap: 2px; }
 #g-fab .g-fab-tg span i { display: block; width: 3px; height: 3px; background: currentColor; transition: opacity .2s ease, transform .35s ${EASE}; }
 html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(.2); } /* the 3x3 grid folds down to an x */
 #g-fmenu { position: fixed; z-index: 71; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 116px); overflow: hidden;
   background: rgba(18, 18, 17, .5); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .16);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .35s ${EASE}; }
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .35s ${EASE}; }
 #g-fmenu.g-on { opacity: 1; transform: none; pointer-events: auto; }
 #g-fmenu .g-fi { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 96px; padding: 14px; cursor: pointer;
   box-shadow: inset -1px 0 rgba(244, 243, 238, .3), inset 0 -1px rgba(244, 243, 238, .3); color: #F4F3EE; transition: background-color .2s ease, color .2s ease;
@@ -987,6 +986,8 @@ html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(
 @media (hover: none) { #g-fmenu .g-fi kbd { display: none; } }
 @media (max-width: 809px) {
   #g-fab { font-size: 11px; gap: 10px; padding-left: 12px; } .g-fab-prog { display: none; }
+  #g-fab { bottom: 16px; left: 16px; height: 44px; transform: translate(0, 160%); } #g-fab .g-fab-tg { width: 44px; } /* left on phones: the badge sits bottom right */
+  html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { transform: none; }
   #g-fmenu { left: 12px !important; right: 12px; grid-template-columns: repeat(3, 1fr); } #g-fmenu .g-fi { height: 84px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #g-fmenu .g-fi, #g-fmenu.g-on .g-fi { clip-path: none; transition: background-color .2s ease; } }
@@ -1837,8 +1838,7 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
 }
 // 4 Dec: the status tags move up next to the logo pill (stacked, bottom-aligned with it).
 function placeStatus() {
-    // 14 Dec: the tags go back above the hero headline (the menu button owns the nav); they keep their fill
-    document.documentElement.removeAttribute("data-g-status"); document.documentElement.setAttribute("data-g-tags", ""); return
+    document.documentElement.setAttribute("data-g-tags", "") // 16 Dec: the tags stay beside the logo again (the menu is a bottom button)
     const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
     const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
@@ -2444,23 +2444,17 @@ function setupMenu() {
         fab.setAttribute("aria-label", "Menu, now on " + m[0])
         pn.querySelectorAll<HTMLElement>(".g-fi").forEach((b) => b.toggleAttribute("aria-current", b.dataset.go === k))
     }
-    const place = () => {
-        const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
-        const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
-        if (!logo) return
-        const r = logo.getBoundingClientRect(), h = Math.max(32, Math.min(48, Math.round(r.height)))
-        const L = Math.round(r.right + 10) + "px", T = Math.round(r.bottom - h) + "px"
-        const moved = fab.style.left !== L || fab.style.top !== T
-        fab.style.left = L; fab.style.top = T; fab.style.height = h + "px"
-        if (moved && pn.classList.contains("g-on")) { const f = fab.getBoundingClientRect(); pn.style.left = Math.round(f.left) + "px"; pn.style.top = Math.round(f.bottom + 6) + "px" }
-        const f = fab.getBoundingClientRect(); pn.style.left = Math.round(f.left) + "px"; pn.style.top = Math.round(f.bottom + 6) + "px"
+    const place = () => { // 16 Dec: the panel opens upwards, centred on the button
+        const f = fab.getBoundingClientRect(), w = pn.offsetWidth || 350
+        pn.style.left = Math.round(Math.max(12, Math.min(window.innerWidth - w - 12, f.left + f.width / 2 - w / 2))) + "px"
+        pn.style.top = "auto"; pn.style.bottom = Math.round(window.innerHeight - f.top + 8) + "px"
     }
     const isOn = () => pn.classList.contains("g-on")
     const set = (on: boolean) => { if (on) place(); pn.classList.toggle("g-on", on); fab.setAttribute("aria-expanded", String(on)); document.documentElement.toggleAttribute("data-g-menu", on) }
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
     let leave: any = 0
     if (fine) {
-        const enter = () => { clearTimeout(leave); if (document.documentElement.hasAttribute("data-g-scrolled")) set(true) }
+        const enter = () => { clearTimeout(leave); if (document.documentElement.hasAttribute("data-g-fab")) set(true) }
         const out = () => { clearTimeout(leave); leave = setTimeout(() => set(false), 260) }
         fab.addEventListener("pointerenter", enter); pn.addEventListener("pointerenter", enter)
         fab.addEventListener("pointerleave", out); pn.addEventListener("pointerleave", out)
@@ -2474,9 +2468,16 @@ function setupMenu() {
         const m = MENU.find((x) => x[1].toLowerCase() === e.key.toLowerCase())
         if (m && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); set(false); menuGo(m[2]) }
     })
-    onScrollFrame(() => { place(); show(); if (isOn() && !document.documentElement.hasAttribute("data-g-scrolled")) set(false) })
+    let lastY = window.scrollY
+    onScrollFrame(() => { // 16 Dec: hidden while you read down, up as soon as you scroll back up, gone at the very top
+        const y = window.scrollY, html = document.documentElement
+        if (y < 120) html.removeAttribute("data-g-fab")
+        else if (y < lastY - 6) html.setAttribute("data-g-fab", "")
+        else if (y > lastY + 6 && !isOn()) html.removeAttribute("data-g-fab")
+        if (Math.abs(y - lastY) > 6) lastY = y
+        show(); if (isOn() && y < 120) set(false)
+    })
     window.addEventListener("resize", place); window.addEventListener("hashchange", () => { cur = ""; show() })
-    setInterval(place, 120) // the nav slides and resizes on its own timing: the button keeps to the logo
     setInterval(() => { if (location.pathname !== (fab as any).__p) { (fab as any).__p = location.pathname; cur = ""; show(); place() } }, 500)
     place(); show()
     if (location.hash === "#studio" || location.hash === "#work" || location.hash === "#contact") { const k = location.hash.slice(1); setTimeout(() => menuGo(k), 1400) }
