@@ -986,8 +986,9 @@ html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(
 @media (hover: none) { #g-fmenu .g-fi kbd { display: none; } }
 @media (max-width: 809px) {
   #g-fab { font-size: 11px; gap: 10px; padding-left: 12px; } .g-fab-prog { display: none; }
-  #g-fab { bottom: 16px; left: 16px; height: 44px; transform: translate(0, 160%); } #g-fab .g-fab-tg { width: 44px; } /* left on phones: the badge sits bottom right */
-  html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { transform: none; }
+  #g-fab { bottom: 68px; height: 44px; transform: translate(-50%, 260%); } #g-fab .g-fab-tg { width: 44px; } /* 17 Dec: centred, just above the Framer badge */
+  html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { transform: translate(-50%, 0); }
+  html[data-g-status] body #g-topblur { left: 0 !important; z-index: 4 !important; height: 104px !important; background: rgba(18, 18, 17, .55); backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; -webkit-mask: linear-gradient(#000 0 72%, transparent) !important; mask: linear-gradient(#000 0 72%, transparent) !important; } /* 17 Dec: full-width blur under the floating nav; z 4 keeps it below the hero layer (z 5) that holds the tags */
   #g-fmenu { left: 12px !important; right: 12px; grid-template-columns: repeat(3, 1fr); } #g-fmenu .g-fi { height: 84px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #g-fmenu .g-fi, #g-fmenu.g-on .g-fi { clip-path: none; transition: background-color .2s ease; } }
@@ -1878,7 +1879,7 @@ function setupContact() {
     if (!f || (f.previousElementSibling && f.previousElementSibling.classList.contains("g-contact"))) return
     const sec = document.createElement("section"); sec.className = "g-contact"; sec.id = "contact"
     sec.innerHTML = `<p class="g-contact-label">Contact</p><p class="g-contact-line">Got a big idea? Let’s turn it into real impact.</p>` +
-        `<a class="g-contact-email" href="mailto:ginciDesign@outlook.com">hi@ginciDesign.com</a>` +
+        `<a class="g-contact-email" href="mailto:ginciDesign@outlook.com">ginciDesign@outlook.com</a>` +
         `<div class="g-contact-soc"><span>LinkedIn ↗</span><span>Dribbble ↗</span><span>Behance ↗</span><span>Experience ↗</span></div>`
     f.before(sec)
 }
@@ -2555,6 +2556,9 @@ function setupEmailFill() {
     document.querySelectorAll<HTMLElement>('[data-framer-name^="Email ("], .g-contact-email').forEach((h) => { if (h.offsetWidth && !h.querySelector(".g-ch")) emailFill(h) })
 }
 function emailFill(host: HTMLElement) {
+    // 17 Dec: show the address the link opens (hi@ is not live yet)
+    const tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
+    while (tw.nextNode()) { const t = tw.currentNode as Text; if (t.data.includes("hi@ginciDesign.com")) t.data = t.data.replace("hi@ginciDesign.com", "ginciDesign@outlook.com") }
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
     const texts: Text[] = []
     while (walker.nextNode()) { const t = walker.currentNode as Text; if (t.data.trim()) texts.push(t) }

@@ -1037,3 +1037,9 @@ Batch A went live with this publish too.
 ## 16 Dec — tags back in the nav, menu becomes a bottom button (published f96293eff)
 - Creating / music tags sit beside the logo again (placeStatus sets both data-g-status and data-g-tags).
 - Menu button `#g-fab` is fixed at the bottom centre (bottom-left on phones, clear of the Framer badge). `data-g-fab` shows it when you scroll back up, hides it while you scroll down and within 120px of the top. The tile panel opens upwards above it.
+
+## 17 Dec — phone fixes (uploaded, not yet published)
+- Phone menu button centred at the bottom, 68px up so it clears the "Made in Framer" badge; hide-on-down / show-on-up unchanged.
+- Phone floating nav: the top blur strip goes full width at z-index 4 (below the hero layer, z 5, that holds the tags) with a light tint, 14px blur and a mask that stays solid to 72%, so content no longer reads through behind the logo.
+- Email: the displayed address now matches the link, ginciDesign@outlook.com (hi@ginciDesign.com is not live). Text nodes are swapped before the letter-lighting splits them; the injected contact block uses it too.
+- Shots: "Contentscribe" labels renamed "CreatorScribe" to match the case study's own title.
