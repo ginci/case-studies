@@ -1021,3 +1021,15 @@ Batch A went live with this publish too.
 - Back to top filled light. Landing logo: scroll locked (`data-g-lock`, 6s failsafe).
 - Case studies: band under the shader as on home; "← Work" / "Visit live site" are 14px bordered buttons; contact block and footer hidden, the page ends at Next project.
 - Shots tab: 24 real screens from the Projects/Playground CMS, shown whole (no device frame or crop) with captions, linking to their studies.
+
+## 15 Dec — neutral break panels, logo mark, tile menu, shot previews (uploaded, not yet published)
+- Break panels (studio, interlude) and the top band: neutral page colour, see-through (alpha ~.5–.6) so the shader sets the colour; cubes only in a 14-row (10 on phones) zone at each end, no texture in the middle.
+- Status tags back above the hand-written headline (`data-g-tags` keeps their fill; `data-g-status` no longer set).
+- Menu: glass button (icon, page name, 8-pixel scroll progress, 3x3 pixel glyph that folds to an x) opening a 3x2 grid of glass tiles that build in with stepped clip-path; current page is the filled tile; full width on phones.
+- Nav logo: the "gi" mark (Logo mark asset I88AT8eURjYMFIBofIok9X11a8s.png, cropped by background-position), 48px tall at rest, 36px floating.
+- Page side margin --g-m 120 → 40px (desktop). Row pop-ups 168 → 232px.
+- Contact email letter-lighting runs on every visible copy, and on the injected contact block.
+- Case studies: plain larger back / live-site labels; next-project cube hover spans the whole block.
+- /work: "View shots" after the list (home keeps "All projects").
+- Shots: 31 shots (24 whole screens + 7 zoomed details); tall images framed 4:3; light-theme card fill; click opens a preview modal (arrows, Esc, "View case study").
+- Hero concept (not built): framer/concepts/hero-concept.html, hero-desktop.png, hero-phone.png.

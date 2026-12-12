@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType } from "framer"
 
 // Shots: a masonry grid of rounded containers, each holding a phone or browser mockup of a screen.
@@ -6,7 +6,7 @@ import { addPropertyControls, ControlType } from "framer"
 // show an animated placeholder screen. Motion: tiles rise in on scroll, devices float gently, placeholders shimmer.
 // Respects prefers-reduced-motion.
 
-type Shot = { kind?: "phone" | "browser"; pos?: string; title?: string; image?: { src: string; alt?: string } | string; video?: string; link?: string }
+type Shot = { kind?: "phone" | "browser"; pos?: string; zoom?: number; title?: string; image?: { src: string; alt?: string } | string; video?: string; link?: string }
 
 // 11 Dec: with no shots set, the tab shows the same five shots as the home page's Shots section
 const HOME_SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"]
@@ -20,22 +20,29 @@ const REAL: Shot[] = [
     { kind: "full" as any, title: "Contentscribe: Dashboard", image: U("nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"), link: "/work/contentscribe" },
     { kind: "full" as any, title: "Tranzakt: Account setup", image: U("LiTD79BsziN2922axPbvJlrm9hg.png"), link: "/work/tranzakt" },
     { kind: "full" as any, title: "Dado: Rider app", image: U("Jgj6vLsxi3F816ePPrWEi1478.png"), link: "/work/dado" },
+    { kind: "detail" as any, title: "9mobile: Product cards detail", image: U("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), pos: "75% 75%", zoom: 2, link: "/work/9mobile" },
     { kind: "full" as any, title: "NSIA: Agri supply portal", image: U("WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"), link: "/work/nsia" },
     { kind: "full" as any, title: "Dado: Vendor dashboard", image: U("ccuXK5INu4NS2xl7BQrORf37M.jpg"), link: "/work/dado" },
+    { kind: "detail" as any, title: "Contentscribe: Analytics detail", image: U("nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"), pos: "85% 35%", zoom: 2, link: "/work/contentscribe" },
     { kind: "full" as any, title: "9mobile: eShop", image: U("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), link: "/work/9mobile" },
     { kind: "full" as any, title: "Tranzakt: Payments, web and mobile", image: U("4iNP9xHEGRC4z7H1kygjKd9w4.png"), link: "/work/tranzakt" },
     { kind: "full" as any, title: "Dado: Customer web", image: U("FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg"), link: "/work/dado" },
     { kind: "full" as any, title: "Contentscribe: Script writer", image: U("KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"), link: "/work/contentscribe" },
+    { kind: "detail" as any, title: "Tranzakt: Mobile payments detail", image: U("4iNP9xHEGRC4z7H1kygjKd9w4.png"), pos: "80% 50%", zoom: 1.8, link: "/work/tranzakt" },
     { kind: "full" as any, title: "NSIA: Production reports", image: U("Sue7CYR1NyII8KwgHFlPdDU2hg.jpg"), link: "/work/nsia" },
     { kind: "full" as any, title: "9mobile: Landing", image: U("8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg"), link: "/work/9mobile" },
+    { kind: "detail" as any, title: "Dado: Orders table detail", image: U("ccuXK5INu4NS2xl7BQrORf37M.jpg"), pos: "80% 70%", zoom: 2.2, link: "/work/dado" },
     { kind: "full" as any, title: "Dado: Courier landing", image: U("1JUBHkRCIiTl1ExMlcCE2tKo.jpg"), link: "/work/dado" },
     { kind: "full" as any, title: "Tranzakt: Onboarding", image: U("5CJ84FaxOwqV29K1y0idR1tYrc.png"), link: "/work/tranzakt" },
+    { kind: "detail" as any, title: "Dado: Customer web hero", image: U("FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg"), pos: "35% 40%", zoom: 1.7, link: "/work/dado" },
     { kind: "full" as any, title: "Dado: Vendor landing", image: U("3tEEh8dUGkAAW6llu2F2ljJa4I.jpg"), link: "/work/dado" },
     { kind: "full" as any, title: "Contentscribe: Script editor", image: U("H989IXkjxr2tnNZ57M39UGBEx4.jpg"), link: "/work/contentscribe" },
+    { kind: "detail" as any, title: "Dado: Menu template detail", image: U("JMHkgydHmU8iT23WNjNFNRRTM.jpg"), pos: "30% 45%", zoom: 2, link: "/work/dado" },
     { kind: "full" as any, title: "Dado: App store screens", image: U("7KFhEjG6zs9asL53SlTvhhbPM0s.jpg"), link: "/work/dado" },
     { kind: "full" as any, title: "NSIA: Supply dashboard", image: U("Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg"), link: "/work/nsia" },
     { kind: "full" as any, title: "Contentscribe: Video uploads", image: U("xCpxKZxRYzRvPRjDhnNaho2vo4g.jpg"), link: "/work/contentscribe" },
     { kind: "full" as any, title: "Dado: Menu templates", image: U("JMHkgydHmU8iT23WNjNFNRRTM.jpg"), link: "/work/dado" },
+    { kind: "detail" as any, title: "Contentscribe: Landing headline", image: U("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), pos: "50% 30%", zoom: 1.8, link: "/work/contentscribe" },
     { kind: "full" as any, title: "Dado: Order flow", image: U("brGtWJzApZXVCSrwMr65LMHAmE.png"), link: "/work/dado" },
     { kind: "full" as any, title: "Contentscribe: Landing", image: U("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), link: "/work/contentscribe" },
 ]
@@ -60,6 +67,26 @@ const CSS = `
 .g-shot[data-kind="phone"] { aspect-ratio: 4 / 5; }
 .g-shot.g-full { aspect-ratio: auto; border-radius: 0; padding: 12px 12px 0; }
 .g-shot.g-full img { display: block; width: 100%; height: auto; }
+.g-shot.g-full.g-tall .g-fr, .g-shot.g-detail .g-fr { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: rgba(244,243,238,.04); }
+.g-shot.g-full.g-tall .g-fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; box-sizing: border-box; }
+.g-shot.g-detail { padding: 12px 12px 0; border-radius: 0; }
+.g-shot.g-detail .g-fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 2)); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.g-shot.g-detail:hover .g-fr img { transform: scale(calc(var(--z, 2) * 1.06)); }
+html[data-ginci-theme="light"] .g-shot { background: rgba(244,243,238,.1); border-color: rgba(244,243,238,.14); }
+html[data-ginci-theme="light"] .g-shot:hover { background: rgba(244,243,238,.14); }
+.g-shot { cursor: zoom-in; }
+.g-modal { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 72px 24px 24px; box-sizing: border-box;
+  background: rgba(10,10,9,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: g-mfade .25s ease; }
+@keyframes g-mfade { from { opacity: 0; } }
+.g-modal figure { margin: 0; max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; animation: g-mrise .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes g-mrise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.g-modal img { display: block; max-width: 100%; max-height: calc(100vh - 180px); object-fit: contain; margin: 0 auto; background: #fff; }
+.g-modal figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 400 12px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #A3A29C; }
+.g-modal figcaption b { font-weight: 400; color: #F4F3EE; margin-right: 12px; }
+.g-modal figcaption a { color: #121211; background: #F4F3EE; padding: 12px 16px; text-decoration: none; white-space: nowrap; }
+.g-mbtn { all: unset; position: fixed; top: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #F4F3EE; border: 1px solid rgba(244,243,238,.25); font: 400 18px/1 "Geist Mono", monospace; }
+.g-mbtn:hover, .g-mbtn:focus-visible { background: #F4F3EE; color: #121211; }
+.g-mx { right: 20px; } .g-mp { right: 124px; } .g-mn { right: 72px; }
 .g-cap { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px 14px; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #85847E; transition: color .2s ease; }
 .g-cap b { font-weight: 400; color: #F4F3EE; }
 .g-shot.g-full:hover .g-cap { color: #C9C8C2; }
@@ -130,11 +157,43 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         tiles.forEach((t, i) => { t.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(t) })
         return () => io.disconnect()
     }, [list.length])
+    const [open, setOpen] = useState(-1)
+    useEffect(() => {
+        if (open < 0) return
+        const html = document.documentElement, prev = html.style.overflow
+        html.style.overflow = "hidden"
+        const key = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpen(-1)
+            else if (e.key === "ArrowRight") setOpen((i) => (i + 1) % list.length)
+            else if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + list.length) % list.length)
+        }
+        window.addEventListener("keydown", key)
+        return () => { html.style.overflow = prev; window.removeEventListener("keydown", key) }
+    }, [open, list.length])
+    const pick = (i: number) => (e: any) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setOpen(i) }
+    const cur = open >= 0 ? list[open] : null
+    const curImg = cur ? (typeof cur.image === "string" ? cur.image : cur.image?.src || "").replace("scale-down-to=1024", "scale-down-to=2048") : ""
     return (
         <div ref={root} className="g-shots" style={{ ...props.style, height: "auto" }}>
+            {cur && (
+                <div className="g-modal" role="dialog" aria-modal="true" aria-label={cur.title || "Shot"} onClick={(e) => { if (e.target === e.currentTarget) setOpen(-1) }}>
+                    <button className="g-mbtn g-mp" aria-label="Previous shot" onClick={() => setOpen((open - 1 + list.length) % list.length)}>←</button>
+                    <button className="g-mbtn g-mn" aria-label="Next shot" onClick={() => setOpen((open + 1) % list.length)}>→</button>
+                    <button className="g-mbtn g-mx" aria-label="Close" autoFocus onClick={() => setOpen(-1)}>×</button>
+                    <figure>
+                        {curImg && <img src={curImg} alt={cur.title || ""} />}
+                        <figcaption><span><b>{(cur.title || "").split(": ")[0]}</b>{(cur.title || "").split(": ")[1] || ""}</span>{cur.link && <a href={cur.link}>View case study →</a>}</figcaption>
+                    </figure>
+                </div>
+            )}
             <style>{CSS}</style>
             {list.map((s, i) => {
                 const full = (s.kind as any) === "full" // already a finished mockup: shown as it is, no device frame
+                const detail = (s.kind as any) === "detail" // a close-up of part of a screen
+                const cap = s.title && <span className="g-cap"><b>{s.title.split(": ")[0]}</b><span>{s.title.split(": ")[1] || ""}</span></span>
+                const src = typeof s.image === "string" ? s.image : s.image?.src
+                if (detail) return <a key={i} className="g-shot g-detail" href={s.link || "#"} onClick={pick(i)} aria-label={"Preview " + (s.title || "shot")}><div className="g-fr"><img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: s.pos, transformOrigin: s.pos, ["--z" as any]: s.zoom || 2 }} /></div>{cap}</a>
+                if (full) return <a key={i} className="g-shot g-full" href={s.link || "#"} onClick={pick(i)} aria-label={"Preview " + (s.title || "shot")}><div className="g-fr"><img src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight / im.naturalWidth > 0.85) im.closest(".g-shot")?.classList.add("g-tall") }} /></div>{cap}</a>
                 const kind = s.kind === "browser" ? "browser" : "phone"
                 const placeholder = !s.video && !s.image
                 const Tag: any = s.link ? "a" : "div"

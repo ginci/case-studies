@@ -513,7 +513,7 @@ html[data-g-status] #g-topblur { -webkit-mask: linear-gradient(#000, #000) var(-
    Full-width sections get it as padding, so backgrounds stay full-bleed. Below 1200px the canvas paddings apply.
    The resting nav keeps max-width 100% (not "none") so its width animates to the pill. */
 @media (min-width: 1200px) {
-  :root { --g-m: 120px; } /* 4 Dec: 120px from both edges (was centred, 184 at 1440) */
+  :root { --g-m: 40px; } /* 4 Dec: 120px from both edges (was centred, 184 at 1440) */
   ${N("Page content column")} { max-width: none !important; }
   ${N("Page content column")} > :not([data-framer-name^="Background"]):not(${N("Nav (fixed)")}),
   ${N("Case study page")} > :not([data-framer-name^="Background"]):not(${N("Nav (fixed)")}),
@@ -831,7 +831,7 @@ html[data-g-snap] ${N("04 About")}, html[data-g-snap] ${N("04 About")} *, html[d
 /* Contact email: larger, filling the column */
 ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { font-size: clamp(40px, 10.2vw, 160px) !important; line-height: 1 !important; letter-spacing: -0.04em !important; white-space: nowrap !important; }
 /* The same contact block on every other page */
-.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px 120px 152px; color: #F4F3EE;
+.g-contact { position: relative; z-index: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 160px var(--g-m, 120px) 152px; color: #F4F3EE;
   background-image: linear-gradient(to bottom, rgba(20, 32, 31, 0) 0%, rgba(20, 32, 31, 0.12) 26%, rgba(20, 32, 31, 0.42) 50%, rgba(20, 32, 31, 0.77) 74%, #14201F 100%); }
 .g-contact p { margin: 0; }
 .g-contact-label { font: 400 12px/1.3 'Geist Mono', monospace; letter-spacing: .02em; color: #85847E; margin-bottom: 104px !important; }
@@ -899,7 +899,7 @@ ${ROW} ${N("Name")} p { text-align: center !important; }
 @media (max-width: 809px) { ${ROW} { padding-top: 34px !important; padding-bottom: 34px !important; }  }
 /* Two small shots pop out beside the title on hover */
 ${ROW} > .g-pops { position: absolute !important; inset: 0; z-index: 2 !important; pointer-events: none; }
-.g-pop { position: absolute; left: 0; top: var(--g-py, 50%); width: 168px; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid rgba(244, 243, 238, .22);
+.g-pop { position: absolute; left: 0; top: var(--g-py, 50%); width: 232px; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid rgba(244, 243, 238, .22);
   box-shadow: 0 18px 36px -12px rgba(0, 0, 0, .65); opacity: 0; transition: opacity .25s ease, transform .5s cubic-bezier(.34, 1.4, .64, 1); }
 .g-pop-l { transform: translate(calc(var(--g-pl, 0px) + 48px), -50%) scale(.55) rotate(0deg); }
 .g-pop-r { transform: translate(calc(var(--g-pr, 0px) - 48px), -50%) scale(.55) rotate(0deg); }
@@ -924,8 +924,8 @@ ${N("03 Shelf")} { padding-top: 200px !important; }
 @media (max-width: 809px) { .g-cl, .g-cl *, .g-contact-line { font-size: 21px !important; } .g-cl-last { padding-bottom: 20px !important; } .g-contact-line { margin-bottom: 28px !important; } }
 /* ---------- 13 Dec ---------- */
 /* Status tags (Creating, music): filled light on the dark page; the light theme's inversion makes them dark on white */
-html[data-g-status] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-status][data-g-scrolled] ${N("Status row")} > *,
-html[data-g-status] ${N("Status row")} .g-np { background-color: #F4F3EE !important; border-color: #F4F3EE !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } /* opaque now: no glass blur */
+html[data-g-tags] ${N("Status row")} > *, html[data-g-tags][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-tags][data-g-scrolled] ${N("Status row")} > *,
+html[data-g-tags] ${N("Status row")} .g-np { background-color: #F4F3EE !important; border-color: #F4F3EE !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } /* opaque now: no glass blur */
 /* ---------- 14 Dec ---------- */
 html[data-g-lock], html[data-g-lock] body { overflow: hidden !important; overscroll-behavior: none !important; }
 @media (prefers-reduced-motion: no-preference) { html:has(${N("01 Hero")}):not([data-g-boot-done]) { overflow: hidden !important; } }
@@ -951,33 +951,63 @@ ${N("Crumb title")} a:hover, ${N("Live link")} a:hover, a${N("Crumb title")}:hov
 ${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live link")} p * { font-size: 14px !important; }
 /* Menu button: takes the tags' place once the page scrolls */
 html[data-g-scrolled] ${N("Status row")} { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-#g-fab { all: unset; position: fixed; z-index: 71; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 12px; height: 40px;
-  background: #F4F3EE; color: #121211; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
-  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .25s ease, transform .35s ${EASE}, background-color .2s ease; }
+/* 15 Dec: the menu. A glass button (the shader shows through) beside the logo: the page you are on, a row of pixels
+   that fills as you read down the page, and a 2x2 pixel glyph that folds into an x. It opens a 3x2 grid of tiles that
+   build in pixel by pixel; the current page is the filled tile. Same layout on phones, full width. */
+#g-fab { all: unset; position: fixed; z-index: 71; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 0 0 14px; height: 40px;
+  background: rgba(18, 18, 17, .42); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .16);
+  color: #F4F3EE; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s ease, transform .4s ${EASE}, background-color .2s ease, border-color .2s ease; }
 html[data-g-scrolled] #g-fab { opacity: 1; transform: none; pointer-events: auto; }
+#g-fab:hover, html[data-g-menu] #g-fab { background: rgba(18, 18, 17, .6); border-color: rgba(244, 243, 238, .32); }
 #g-fab:focus-visible { outline: 2px solid #6FD08C; outline-offset: 2px; }
 #g-fab i { display: flex; font-style: normal; }
 #g-fab svg, #g-fmenu svg { width: 12px; height: 12px; flex: none; shape-rendering: crispEdges; display: block; }
-.g-fab-chev { padding-left: 10px; border-left: 1px solid rgba(18, 18, 17, .3); align-self: stretch; align-items: center; }
-.g-fab-chev svg { transition: transform .3s ${EASE}; }
-html[data-g-menu] .g-fab-chev svg { transform: rotate(180deg); }
-#g-fmenu { position: fixed; z-index: 71; min-width: 248px; box-sizing: border-box; background: #F4F3EE; color: #121211; box-shadow: 0 18px 48px rgba(0, 0, 0, .35);
-  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .3s ${EASE}; }
+.g-fab-prog { display: flex; gap: 2px; }
+.g-fab-prog b { width: 3px; height: 3px; background: rgba(244, 243, 238, .22); transition: background-color .25s ease; }
+.g-fab-prog b.g-on { background: #6FD08C; }
+.g-fab-tg { align-self: stretch; align-items: center; justify-content: center; width: 40px; border-left: 1px solid rgba(244, 243, 238, .3); }
+.g-fab-tg span { display: grid; grid-template-columns: repeat(3, 3px); gap: 2px; }
+#g-fab .g-fab-tg span i { display: block; width: 3px; height: 3px; background: currentColor; transition: opacity .2s ease, transform .35s ${EASE}; }
+html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(.2); } /* the 3x3 grid folds down to an x */
+#g-fmenu { position: fixed; z-index: 71; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 116px); overflow: hidden;
+  background: rgba(18, 18, 17, .5); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .35s ${EASE}; }
 #g-fmenu.g-on { opacity: 1; transform: none; pointer-events: auto; }
-#g-fmenu .g-fi { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 16px; cursor: pointer; font: 400 16px/1 Outfit, sans-serif; color: #121211; }
-#g-fmenu .g-fi + .g-fi { border-top: 1px solid rgba(18, 18, 17, .3); }
-#g-fmenu .g-fi span { flex: 1; }
-#g-fmenu .g-fi kbd { font: 400 11px/1 'Geist Mono', monospace; color: #6B6A65; }
-#g-fmenu .g-fi:hover, #g-fmenu .g-fi:focus-visible { background: rgba(18, 18, 17, .07); }
-#g-fmenu .g-fi[aria-current] { background: #121211; color: #F4F3EE; } #g-fmenu .g-fi[aria-current] kbd { color: #A3A29C; }
+#g-fmenu .g-fi { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 96px; padding: 14px; cursor: pointer;
+  box-shadow: inset -1px 0 rgba(244, 243, 238, .3), inset 0 -1px rgba(244, 243, 238, .3); color: #F4F3EE; transition: background-color .2s ease, color .2s ease;
+  clip-path: inset(0 100% 100% 0); }
+#g-fmenu.g-on .g-fi { clip-path: inset(0 0 0 0); transition: clip-path .32s steps(6, end), background-color .2s ease, color .2s ease; transition-delay: calc(var(--i) * 40ms), 0s, 0s; }
+#g-fmenu .g-fi span { font: 400 15px/1.1 Outfit, sans-serif; }
+#g-fmenu .g-fi kbd { position: absolute; right: 14px; top: 14px; font: 400 10px/1 'Geist Mono', monospace; color: rgba(244, 243, 238, .45); }
+#g-fmenu .g-fi svg { width: 16px; height: 16px; transition: transform .3s ${EASE}; }
+#g-fmenu .g-fi:hover, #g-fmenu .g-fi:focus-visible { background: rgba(244, 243, 238, .08); }
+#g-fmenu .g-fi:hover svg { transform: translateY(-2px); }
+#g-fmenu .g-fi[aria-current] { background: #F4F3EE; color: #121211; } #g-fmenu .g-fi[aria-current] kbd { color: rgba(18, 18, 17, .5); }
 @media (hover: none) { #g-fmenu .g-fi kbd { display: none; } }
-@media (max-width: 809px) { #g-fab { font-size: 11px; gap: 8px; padding: 0 10px; } }
+@media (max-width: 809px) {
+  #g-fab { font-size: 11px; gap: 10px; padding-left: 12px; } .g-fab-prog { display: none; }
+  #g-fmenu { left: 12px !important; right: 12px; grid-template-columns: repeat(3, 1fr); } #g-fmenu .g-fi { height: 84px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #g-fmenu .g-fi, #g-fmenu.g-on .g-fi { clip-path: none; transition: background-color .2s ease; } }
+/* 15 Dec: the logo mark ("gi") in place of the wordmark, sized up to sit with the buttons on the right */
+${N("Nav (fixed)")} ${N("Logo art")} { width: 34px !important; height: 48px !important; background: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -66.4px -37.6px / 168.9px 120.6px; }
+${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 0 !important; }
+${N("Nav (fixed)")} ${N("Logo art")}, ${N("Nav (fixed)")} ${N("Logo art")} * { max-width: none !important; }
+html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 25px !important; height: 36px !important; background-position: -50px -28.2px; background-size: 127px 90.7px; }
+@media (max-width: 809px) { ${N("Nav (fixed)")} ${N("Logo art")} { width: 28px !important; height: 40px !important; background-position: -55.3px -31.3px; background-size: 140.8px 100.5px; } }
+/* 15 Dec: the next-project cube hover spans the whole block, under the arrow too */
+${NEXT} > canvas.g-inter-px { left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
+/* 15 Dec: case-study links: no box, just a bigger label */
+${N("Crumb title")} a, ${N("Live link")} a, a${N("Crumb title")}, a${N("Live link")} { padding: 6px 0 !important; border: 0 !important; background: none !important; gap: 0; }
+${N("Crumb title")} a:hover, ${N("Live link")} a:hover { background: none !important; }
+${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live link")} p * { font-size: 14px !important; text-decoration: none !important; letter-spacing: .02em !important; }
 /* 13 Dec: Chromium ignores the cut-out mask under backdrop-filter, so the blur strip simply starts right of the logo + tags */
 html[data-g-status] #g-topblur { left: var(--g-hole-w, 0px) !important; right: 0 !important; width: auto !important;
   -webkit-mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; mask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important; -webkit-mask-composite: source-over !important; mask-composite: add !important; }
-html[data-g-status] ${N("Status row")} > * p, html[data-g-status] ${N("Status row")} > * p *, html[data-g-status] ${N("Status row")} .g-np, html[data-g-status] ${N("Status row")} .g-np-text { color: #121211 !important; }
-html[data-g-status] ${N("Status row")} .g-np-label { color: #5C5B57 !important; }
-html[data-g-status] ${N("Status row")} .g-np-bars i { background: #1E8A4A !important; }
+html[data-g-tags] ${N("Status row")} > * p, html[data-g-tags] ${N("Status row")} > * p *, html[data-g-tags] ${N("Status row")} .g-np, html[data-g-tags] ${N("Status row")} .g-np-text { color: #121211 !important; }
+html[data-g-tags] ${N("Status row")} .g-np-label { color: #5C5B57 !important; }
+html[data-g-tags] ${N("Status row")} .g-np-bars i { background: #1E8A4A !important; }
 /* Menu: the logo opens it; a small "+" on the logo's corner says so */
 .g-logo-menu { position: relative; cursor: pointer; }
 .g-menu-mark { position: absolute; right: -5px; bottom: -5px; width: 11px; height: 11px; background: #F4F3EE; pointer-events: none; z-index: 2; }
@@ -1807,6 +1837,8 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
 }
 // 4 Dec: the status tags move up next to the logo pill (stacked, bottom-aligned with it).
 function placeStatus() {
+    // 14 Dec: the tags go back above the hero headline (the menu button owns the nav); they keep their fill
+    document.documentElement.removeAttribute("data-g-status"); document.documentElement.setAttribute("data-g-tags", ""); return
     const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
     const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
@@ -1907,10 +1939,10 @@ const IPAL = (x: number, y: number) => {
 // 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
 // fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
 // cubes drop away so the page builds itself back. Full width, the same in both themes (the light theme inverts it).
-const FILL = "rgba(21, 31, 28, 0.6)" // 13 Dec: close to the page background, a hint of green, a little of the shader through it
+const FILL = "rgba(18, 18, 17, 0.5)" // 13 Dec: close to the page background, a hint of green, a little of the shader through it
 type Pal = [string, string, string] // fill, lighter cube, darker cube
-const SOFT: Pal = [FILL, "rgba(31, 45, 41, 0.66)", "rgba(16, 22, 20, 0.66)"] // 14 Dec: thinner, so the shader gradient mixes into the studio
-const DEEP: Pal = ["rgb(13, 25, 21)", "rgb(22, 39, 33)", "rgb(8, 16, 13)"] // 14 Dec: deep green, not black // 13 Dec: the interlude: clearly a different, darker space
+const SOFT: Pal = [FILL, "rgba(34, 34, 32, 0.55)", "rgba(9, 9, 8, 0.6)"] // 14 Dec: thinner, so the shader gradient mixes into the studio
+const DEEP: Pal = ["rgba(14, 14, 13, 0.62)", "rgba(34, 34, 32, 0.6)", "rgba(6, 6, 6, 0.66)"] // 14 Dec: deep green, not black // 13 Dec: the interlude: clearly a different, darker space
 const fillCube = (x: number, y: number, pal: Pal = SOFT) => { const h = hash2(x, y, 91); return h < 0.1 ? pal[1] : h < 0.16 ? pal[2] : pal[0] }
 function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     if (host.querySelector(":scope > canvas.g-break")) return
@@ -1919,7 +1951,7 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     let w = 0, h = 0, dpr = 1, cell = 24, rows = 12, E = 288, last = ""
     const size = () => {
         w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
-        const phone = window.innerWidth < 810; cell = phone ? 8 : 12; rows = phone ? 16 : 24; E = Math.min(rows * cell, Math.floor(h / 2 / cell) * cell)
+        const phone = window.innerWidth < 810; cell = phone ? 8 : 12; rows = phone ? 10 : 14; E = Math.min(rows * cell, Math.floor(h / 2 / cell) * cell)
         dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); last = ""
     }
@@ -1935,8 +1967,6 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
         ctx.fillStyle = pal[0]; ctx.fillRect(0, E, w, h - 2 * E)
         const cols = Math.ceil(w / cell)
-        for (let y = Math.ceil(E / cell); y < Math.floor((h - E) / cell); y++) for (let x = 0; x < cols; x++) // faint texture
-            if (hash2(x, y, 93) < 0.035) { ctx.fillStyle = "rgba(244, 243, 238, 0.03)"; ctx.fillRect(x * cell, y * cell, cell, cell) }
         const zr = Math.round(E / cell)
         for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
             const t = (y + 1) / zr, q = hash2(x, y, 83) // t: 1 next to the solid middle
@@ -2285,7 +2315,9 @@ function setupAllCta() {
     if (list.nextElementSibling?.classList.contains("g-all-cta")) return
     work.querySelectorAll(".g-all-cta").forEach((e) => e.remove())
     const a = document.createElement("a"); a.className = "g-all-cta"; a.href = "/work"
-    a.innerHTML = `<span>All projects</span><i aria-hidden="true">→</i>`
+    const home = !!document.querySelector('[data-framer-name="01 Hero"]')
+    if (home) a.innerHTML = `<span>All projects</span><i aria-hidden="true">→</i>`
+    else { a.href = "/work#shots"; a.innerHTML = `<span>View shots</span><i aria-hidden="true">→</i>`; a.addEventListener("click", (e) => { e.preventDefault(); location.hash = "shots"; window.scrollTo({ top: 0, behavior: "smooth" }) }) }
     list.after(a)
 }
 function setupInterlude() {
@@ -2392,12 +2424,17 @@ function setupMenu() {
     if (document.getElementById("g-fab")) return
     const fab = document.createElement("button"); fab.id = "g-fab"; fab.type = "button"
     fab.setAttribute("aria-haspopup", "menu"); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "g-fmenu")
-    fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-chev" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="2" y="4" width="2" height="2" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="6" width="2" height="2" fill="currentColor"/><rect x="8" y="4" width="2" height="2" fill="currentColor"/></svg></i>`
+    fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-prog" aria-hidden="true">${"<b></b>".repeat(8)}</i><i class="g-fab-tg" aria-hidden="true"><span>${"<i></i>".repeat(9)}</span></i>`
     const pn = document.createElement("div"); pn.id = "g-fmenu"; pn.setAttribute("role", "menu"); pn.setAttribute("aria-label", "Menu")
-    pn.innerHTML = MENU.map(([l, key, k]) => `<button class="g-fi" role="menuitem" data-go="${k}">${pix(k)}<span>${l}</span><kbd>${key}</kbd></button>`).join("")
+    pn.innerHTML = MENU.map(([l, key, k], i) => `<button class="g-fi" role="menuitem" data-go="${k}" style="--i:${i}">${pix(k)}<span>${l}</span><kbd>${key}</kbd></button>`).join("")
     document.body.append(fab, pn)
     let cur = ""
+    const dots = Array.from(fab.querySelectorAll<HTMLElement>(".g-fab-prog b"))
+    let lit = -1
     const show = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const n = max > 0 ? Math.round((window.scrollY / max) * dots.length) : 0
+        if (n !== lit) { lit = n; dots.forEach((d, i) => d.classList.toggle("g-on", i < n)) }
         const k = menuActive()
         if (k === cur) return
         cur = k
@@ -2513,8 +2550,10 @@ function setupPhotoHover() {
 // leaving turns them back down one after another from the last lit letter. Touch screens: lights up when in view.
 function setupEmailFill() {
     if (typeof document === "undefined") return
-    const host = document.querySelector<HTMLElement>('[data-framer-name^="Email ("]')
-    if (!host || host.querySelector(".g-ch")) return
+    // 14 Dec: every visible address (each breakpoint's copy, and the contact block on other pages), not just the first in the DOM
+    document.querySelectorAll<HTMLElement>('[data-framer-name^="Email ("], .g-contact-email').forEach((h) => { if (h.offsetWidth && !h.querySelector(".g-ch")) emailFill(h) })
+}
+function emailFill(host: HTMLElement) {
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
     const texts: Text[] = []
     while (walker.nextNode()) { const t = walker.currentNode as Text; if (t.data.trim()) texts.push(t) }
@@ -2528,7 +2567,7 @@ function setupEmailFill() {
     // Brisk pace: the whole address in about 1s. One clock drives both the letters and the underline: the line's
     // edge glides along under the letters as they light up (and back as they dim), so the two always move together.
     const step = Math.min(75, 1050 / chars.length)
-    const line = document.querySelector<HTMLElement>('[data-framer-name="Email underline"]')
+    const line = host.classList.contains("g-contact-email") ? null : (host.parentElement?.querySelector<HTMLElement>('[data-framer-name="Email underline"]') || document.querySelector<HTMLElement>('[data-framer-name="Email underline"]'))
     let pos = 0, target = 0, raf = 0, last = 0, lit = 0
     let edges: number[] = [], lineW = 0
     const measure = () => {
