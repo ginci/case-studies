@@ -953,19 +953,18 @@ ${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live l
    that fills as you read down the page, and a 2x2 pixel glyph that folds into an x. It opens a 3x2 grid of tiles that
    build in pixel by pixel; the current page is the filled tile. Same layout on phones, full width. */
 #g-fab { all: unset; position: fixed; z-index: 71; left: 50%; bottom: 24px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 0 0 16px; height: 48px;
-  background: rgba(18, 18, 17, .66); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .3);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .35); /* 19 Dec: a touch more present at rest */
-  color: #F4F3EE; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  background: #F4F3EE; border: 1px solid #F4F3EE; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); /* 19 Dec: solid like the nav's CTA buttons (the light theme inverts it) */
+  color: #121211; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
   opacity: 0; transform: translate(-50%, 140%); pointer-events: none; transition: opacity .25s ease, transform .5s ${EASE}, background-color .2s ease, border-color .2s ease; }
 html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } /* 16 Dec: pops up from the bottom when you scroll back up */
-#g-fab:hover, html[data-g-menu] #g-fab { background: rgba(18, 18, 17, .8); border-color: rgba(244, 243, 238, .44); }
+#g-fab:hover, html[data-g-menu] #g-fab { background: #FFFFFF; border-color: #FFFFFF; }
 #g-fab:focus-visible { outline: 2px solid #6FD08C; outline-offset: 2px; }
 #g-fab i { display: flex; font-style: normal; }
 #g-fab svg, #g-fmenu svg { width: 12px; height: 12px; flex: none; shape-rendering: crispEdges; display: block; }
 .g-fab-prog { display: flex; gap: 2px; }
-.g-fab-prog b { width: 3px; height: 3px; background: rgba(244, 243, 238, .22); transition: background-color .25s ease; }
-.g-fab-prog b.g-on { background: #6FD08C; }
-.g-fab-tg { align-self: stretch; align-items: center; justify-content: center; width: 48px; border-left: 1px solid rgba(244, 243, 238, .3); }
+.g-fab-prog b { width: 3px; height: 3px; background: rgba(18, 18, 17, .2); transition: background-color .25s ease; }
+.g-fab-prog b.g-on { background: #1E8A4A; }
+.g-fab-tg { align-self: stretch; align-items: center; justify-content: center; width: 48px; border-left: 1px solid rgba(18, 18, 17, .22); }
 .g-fab-tg span { display: grid; grid-template-columns: repeat(3, 3px); gap: 2px; }
 #g-fab .g-fab-tg span i { display: block; width: 3px; height: 3px; background: currentColor; transition: opacity .2s ease, transform .35s ${EASE}; }
 html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(.2); } /* the 3x3 grid folds down to an x */

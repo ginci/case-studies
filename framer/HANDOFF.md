@@ -1050,7 +1050,7 @@ Batch A went live with this publish too.
 - Touch screens (hover: none): folder cards rise and settle into place as they scroll in; cards, rows, the CTA and menu tiles press in on tap; the project row crossing a thin band above the middle of the screen lights up and opens to show its cover under the title while the others dim (`data-g-rowfocus`, `.g-focus`, `.g-pm`).
 
 ## 19 Dec — nav and pixel tweaks (uploaded, not yet published; same batch as 17–18 Dec)
-- Menu button: stays on screen once you're past the top (no hide on scroll down); a little more solid at rest (bg .66, border .3, soft shadow).
+- Menu button: stays on screen once you're past the top (no hide on scroll down); solid like the nav CTAs (#F4F3EE, dark text, green progress dots), so the light theme shows it dark.
 - Logo: sits on a light box like the CTA buttons (#F4F3EE, square, CTA height); desktop mark drawn with a CSS mask in #121211, phone wordmark inverted. The light theme's page inversion flips it to a dark box with a light mark, like the CTAs.
 - Creating/music tags: stacked at rest too (placeStatus always uses the stacked position).
 - Studio + interlude pixels: edge cubes use EDGE_D (lighter greys, dark theme) / EDGE_L (drawn dark, shows light in the light theme); middle fills unchanged. Panels redraw on a theme switch.
