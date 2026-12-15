@@ -1000,6 +1000,35 @@ html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 25px !import
 @media (max-width: 809px) { ${N("Nav (fixed)")} ${N("Logo art")} { width: 28px !important; height: 40px !important; background-position: -55.3px -31.3px; background-size: 140.8px 100.5px; } }
 /* 15 Dec: the next-project cube hover spans the whole block, under the arrow too */
 ${NEXT} > canvas.g-inter-px { left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
+/* ---------- 18 Dec: phones ---------- */
+@media (max-width: 809px) {
+  /* the wordmark again on phones, a touch larger than the canvas size */
+  html ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 64px !important; height: 32px !important; background: none !important; }
+  html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 56px !important; height: 28px !important; }
+  html ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 1 !important; width: 100% !important; height: 100% !important; }
+  /* pixel icons: the same 12x12 grid as the menu */
+  ${N("Theme toggle")} svg:not(.g-pxi), ${N("Call icon")}, ${N("Book icon")} { display: none !important; }
+  .g-pxi { display: block !important; width: 14px; height: 14px; shape-rendering: crispEdges; flex: none; }
+}
+.g-pxi { display: none; }
+@media (hover: none) {
+  /* cards: rise into place as they come on screen, press in on tap */
+  .g-fcard { opacity: 0; transform: translateY(36px) rotate(-1.5deg) scale(.97); transition: opacity .6s ease, transform .9s ${EASE}; }
+  .g-fcard:nth-child(even) { transform: translateY(36px) rotate(1.5deg) scale(.97); }
+  .g-fcard.g-tin { opacity: 1; transform: none; }
+  .g-fcard:active, .g-shot:active, ${ROW}:active, .g-all-cta:active, #g-fmenu .g-fi:active { transform: scale(.96) !important; transition: transform .12s ease !important; }
+  /* project rows: the one in the middle of the screen lights up and shows its cover; the others step back */
+  ${ROW} { transition: opacity .4s ease; }
+  html[data-g-rowfocus] ${ROW}:not(.g-focus) { opacity: .38; }
+  ${ROW} { flex-wrap: wrap !important; }
+  ${ROW} .g-pm { flex: 0 0 100%; order: 99; display: flex; justify-content: center; height: 0; overflow: hidden; pointer-events: none; transition: height .55s ${EASE}; }
+  ${ROW} .g-pm img { width: 208px; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 18px; border: 1px solid rgba(244, 243, 238, .22);
+    opacity: 0; transform: translateY(-14px) rotate(-3deg) scale(.92); transition: opacity .35s ease, transform .6s ${EASE}; }
+  ${ROW}.g-focus .g-pm { height: 158px; }
+  ${ROW}.g-focus .g-pm img { opacity: 1; transform: rotate(-2deg); }
+  ${LIGHT} ${ROW} .g-pm img { filter: invert(1) hue-rotate(180deg); }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) { .g-fcard, .g-fcard:nth-child(even) { opacity: 1; transform: none; transition: none; } ${ROW} .g-pm, ${ROW} .g-pm img { transition: none; } }
 /* 15 Dec: case-study links: no box, just a bigger label */
 ${N("Crumb title")} a, ${N("Live link")} a, a${N("Crumb title")}, a${N("Live link")} { padding: 6px 0 !important; border: 0 !important; background: none !important; gap: 0; }
 ${N("Crumb title")} a:hover, ${N("Live link")} a:hover { background: none !important; }
@@ -2421,7 +2450,39 @@ function menuActive(): string {
     if (on(q('[data-framer-name="03 Work (index)"]')) || on(q('[data-framer-name="03 Shelf"]'))) return "work"
     return "home"
 }
+// 18 Dec: phones get pixel icons in the nav and motion that does not need hover.
+const PXI: Record<string, number[][]> = {
+    sun: [[4, 4, 4, 4], [5, 0, 2, 2], [5, 10, 2, 2], [0, 5, 2, 2], [10, 5, 2, 2], [1, 1, 2, 2], [9, 1, 2, 2], [1, 9, 2, 2], [9, 9, 2, 2]],
+    moon: [[3, 1, 2, 1], [2, 2, 2, 1], [1, 3, 3, 1], [1, 4, 3, 1], [1, 5, 4, 1], [1, 6, 4, 1], [1, 7, 6, 1], [10, 7, 1, 1], [1, 8, 10, 1], [2, 9, 8, 1], [3, 10, 6, 1]],
+    cal: [[1, 2, 10, 1], [1, 2, 1, 10], [10, 2, 1, 10], [1, 11, 10, 1], [1, 4, 10, 2], [3, 0, 2, 3], [7, 0, 2, 3], [3, 7, 2, 2], [7, 7, 2, 2]],
+}
+const pxi = (k: string) => `<svg class="g-pxi" viewBox="0 0 12 12" aria-hidden="true">${PXI[k].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor"/>`).join("")}</svg>`
+function setupPhone() {
+    document.querySelectorAll<HTMLElement>('[data-framer-name="Theme toggle"] svg:not(.g-pxi)').forEach((sv) => {
+        if (sv.previousElementSibling?.classList.contains("g-pxi")) return
+        sv.insertAdjacentHTML("beforebegin", pxi(sv.querySelector("circle") ? "sun" : "moon"))
+    })
+    document.querySelectorAll<HTMLElement>('[data-framer-name="Call icon"]').forEach((ic) => {
+        const host = ic.parentElement
+        if (host && !host.querySelector(":scope > .g-pxi")) ic.insertAdjacentHTML("beforebegin", pxi("cal"))
+    })
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+    const w = window as any
+    if (!w.__gTin) w.__gTin = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("g-tin"); w.__gTin.unobserve(e.target) } }), { rootMargin: "0px 0px -10% 0px" })
+    document.querySelectorAll<HTMLElement>(".g-fcard:not([data-g-tin])").forEach((c) => { c.setAttribute("data-g-tin", ""); w.__gTin.observe(c) })
+    if (!w.__gFocus) w.__gFocus = new IntersectionObserver((es) => {
+        es.forEach((e) => e.target.classList.toggle("g-focus", e.isIntersecting))
+        document.documentElement.toggleAttribute("data-g-rowfocus", !!document.querySelector('[data-framer-name^="Row / "].g-focus'))
+    }, { rootMargin: "-46% 0px -50% 0px" }) // a thin band just above the middle: one row at a time
+    document.querySelectorAll<HTMLElement>('[data-framer-name^="Row / "]:not([data-g-focus])').forEach((row) => {
+        row.setAttribute("data-g-focus", "")
+        const slug = ((row.getAttribute("href") || "").split(/[?#]/)[0].split("/").filter(Boolean).pop() || "").toLowerCase()
+        if (ROW_POPS[slug] && !row.querySelector(".g-pm")) row.insertAdjacentHTML("beforeend", `<span class="g-pm" aria-hidden="true"><img alt="" decoding="async" src="https://framerusercontent.com/images/${ROW_POPS[slug][0]}?scale-down-to=512"></span>`)
+        w.__gFocus.observe(row)
+    })
+}
 function setupMenu() {
+    setupPhone()
     if (document.getElementById("g-fab")) return
     const fab = document.createElement("button"); fab.id = "g-fab"; fab.type = "button"
     fab.setAttribute("aria-haspopup", "menu"); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "g-fmenu")

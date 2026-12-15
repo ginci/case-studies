@@ -1043,3 +1043,8 @@ Batch A went live with this publish too.
 - Phone floating nav: the top blur strip goes full width at z-index 4 (below the hero layer, z 5, that holds the tags) with a light tint, 14px blur and a mask that stays solid to 72%, so content no longer reads through behind the logo.
 - Email: the displayed address now matches the link, ginciDesign@outlook.com (hi@ginciDesign.com is not live). Text nodes are swapped before the letter-lighting splits them; the injected contact block uses it too.
 - Shots: "Contentscribe" labels renamed "CreatorScribe" to match the case study's own title.
+
+## 18 Dec — more phone changes (uploaded, not yet published; same batch as 17 Dec)
+- Phones (≤809px): the nav shows the wordmark again (64×32 at rest, 56×28 floating); the mark stays on desktop.
+- Phones: pixel icons (12×12 grid, like the menu) replace the line sun/moon in the theme toggle and the call/calendar icons on the CTA (`.g-pxi`, `setupPhone`).
+- Touch screens (hover: none): folder cards rise and settle into place as they scroll in; cards, rows, the CTA and menu tiles press in on tap; the project row crossing a thin band above the middle of the screen lights up and opens to show its cover under the title while the others dim (`data-g-rowfocus`, `.g-focus`, `.g-pm`).
