@@ -713,11 +713,11 @@ html[data-g-status] ${N("Status row")} { position: fixed !important; z-index: 21
   flex-direction: row !important; align-items: center !important; gap: 6px !important; width: auto !important; margin: 0 !important;
   transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}; }
 html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 23px !important; min-height: 0 !important; max-height: 23px !important; box-sizing: border-box !important; }
-html[data-g-status][data-g-scrolled] ${N("Status row")} { flex-direction: column-reverse !important; align-items: flex-start !important; gap: 4px !important; }
-html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} .g-np {
+html[data-g-status] ${N("Status row")} { flex-direction: column-reverse !important; align-items: flex-start !important; gap: 4px !important; }
+html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np {
   height: calc((var(--g-st-h, 52px) - 4px) / 2) !important; max-height: calc((var(--g-st-h, 52px) - 4px) / 2) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
-html[data-g-status][data-g-scrolled] ${N("Status row")} > * { background-color: rgba(24, 24, 22, .62) !important; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
-html[data-ginci-theme="light"][data-g-status][data-g-scrolled] ${N("Status row")} > * { background-color: rgba(0, 0, 0, .5) !important; }
+html[data-g-status] ${N("Status row")} > * { background-color: rgba(24, 24, 22, .62) !important; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
+html[data-ginci-theme="light"][data-g-status] ${N("Status row")} > * { background-color: rgba(0, 0, 0, .5) !important; }
 html[data-g-status] ${N("Status row")} * { font-size: 10px !important; line-height: 1 !important; }
 @media (max-width: 809px) {
   html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 19px !important; max-height: 19px !important; }
@@ -816,10 +816,9 @@ html:has(${N("Case study page")}) #g-grid { filter: blur(2px); opacity: 0.4 !imp
 /* Status tags: shorter and bolder; stacked, they sit centred on the logo pill */
 html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 20px !important; max-height: 20px !important; }
 html[data-g-status] ${N("Status row")} * { font-weight: 600 !important; }
-html[data-g-status][data-g-scrolled] ${N("Status row")} { transform: translateY(calc(-100% - 4px)) !important; }
-html[data-g-status][data-g-scrolled] ${N("Status row")} > *, html[data-g-status][data-g-scrolled] ${N("Status row")} .g-np {
+html[data-g-status] ${N("Status row")} { transform: translateY(calc(-100% - 4px)) !important; }
+html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np {
   height: calc((var(--g-st-h, 52px) - 12px) / 2) !important; max-height: calc((var(--g-st-h, 52px) - 12px) / 2) !important; }
-@media (max-width: 809px) { html[data-g-status] ${N("Status row")} > *, html[data-g-status] ${N("Status row")} .g-np { height: 17px !important; max-height: 17px !important; } }
 /* Project rows: the arrow sits in a square, like the next-project arrow at the end of each case study */
 ${ROW} ${N("Arrow")} { width: 56px !important; height: 56px !important; flex: 0 0 56px !important; display: flex !important; align-items: center !important; justify-content: center !important;
   border: 1.5px solid rgba(244, 243, 238, 0.55); box-sizing: border-box !important; }
@@ -924,7 +923,7 @@ ${N("03 Shelf")} { padding-top: 200px !important; }
 @media (max-width: 809px) { .g-cl, .g-cl *, .g-contact-line { font-size: 21px !important; } .g-cl-last { padding-bottom: 20px !important; } .g-contact-line { margin-bottom: 28px !important; } }
 /* ---------- 13 Dec ---------- */
 /* Status tags (Creating, music): filled light on the dark page; the light theme's inversion makes them dark on white */
-html[data-g-tags] ${N("Status row")} > *, html[data-g-tags][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-tags][data-g-scrolled] ${N("Status row")} > *,
+html[data-g-tags] ${N("Status row")} > *, html[data-g-tags][data-g-scrolled] ${N("Status row")} > *, html[data-ginci-theme="light"][data-g-tags] ${N("Status row")} > *,
 html[data-g-tags] ${N("Status row")} .g-np { background-color: #F4F3EE !important; border-color: #F4F3EE !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } /* opaque now: no glass blur */
 /* ---------- 14 Dec ---------- */
 html[data-g-lock], html[data-g-lock] body { overflow: hidden !important; overscroll-behavior: none !important; }
@@ -954,11 +953,12 @@ ${N("Crumb title")} p, ${N("Crumb title")} p *, ${N("Live link")} p, ${N("Live l
    that fills as you read down the page, and a 2x2 pixel glyph that folds into an x. It opens a 3x2 grid of tiles that
    build in pixel by pixel; the current page is the filled tile. Same layout on phones, full width. */
 #g-fab { all: unset; position: fixed; z-index: 71; left: 50%; bottom: 24px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 0 0 16px; height: 48px;
-  background: rgba(18, 18, 17, .42); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .16);
+  background: rgba(18, 18, 17, .66); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(244, 243, 238, .3);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35); /* 19 Dec: a touch more present at rest */
   color: #F4F3EE; font: 400 12px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
   opacity: 0; transform: translate(-50%, 140%); pointer-events: none; transition: opacity .25s ease, transform .5s ${EASE}, background-color .2s ease, border-color .2s ease; }
 html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } /* 16 Dec: pops up from the bottom when you scroll back up */
-#g-fab:hover, html[data-g-menu] #g-fab { background: rgba(18, 18, 17, .6); border-color: rgba(244, 243, 238, .32); }
+#g-fab:hover, html[data-g-menu] #g-fab { background: rgba(18, 18, 17, .8); border-color: rgba(244, 243, 238, .44); }
 #g-fab:focus-visible { outline: 2px solid #6FD08C; outline-offset: 2px; }
 #g-fab i { display: flex; font-style: normal; }
 #g-fab svg, #g-fmenu svg { width: 12px; height: 12px; flex: none; shape-rendering: crispEdges; display: block; }
@@ -993,18 +993,23 @@ html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(
 }
 @media (prefers-reduced-motion: reduce) { #g-fmenu .g-fi, #g-fmenu.g-on .g-fi { clip-path: none; transition: background-color .2s ease; } }
 /* 15 Dec: the logo mark ("gi") in place of the wordmark, sized up to sit with the buttons on the right */
-${N("Nav (fixed)")} ${N("Logo art")} { width: 34px !important; height: 48px !important; background: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -66.4px -37.6px / 168.9px 120.6px; }
+${N("Nav (fixed)")} ${N("Logo art")} { width: 15.6px !important; height: 22px !important; background: #121211; -webkit-mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.5px -17.2px / 77.6px 55.5px; mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.5px -17.2px / 77.6px 55.5px; } /* 19 Dec: dark mark on the light box */
 ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 0 !important; }
 ${N("Nav (fixed)")} ${N("Logo art")}, ${N("Nav (fixed)")} ${N("Logo art")} * { max-width: none !important; }
-html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 25px !important; height: 36px !important; background-position: -50px -28.2px; background-size: 127px 90.7px; }
-@media (max-width: 809px) { ${N("Nav (fixed)")} ${N("Logo art")} { width: 28px !important; height: 40px !important; background-position: -55.3px -31.3px; background-size: 140.8px 100.5px; } }
+html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.2px !important; height: 20px !important; -webkit-mask-position: -27.8px -15.7px; -webkit-mask-size: 70.6px 50.4px; mask-position: -27.8px -15.7px; mask-size: 70.6px 50.4px; }
+/* 19 Dec: the logo sits on a light box like the CTA buttons on the right (dark box, light mark in the light theme) */
+html body ${N("Nav (fixed)")} > :first-child > *, html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { background-color: #F4F3EE !important; border: 1px solid #F4F3EE !important; border-radius: 0 !important;
+  padding: 8px 12px !important; box-sizing: content-box !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 7px 11px !important; }
+@media (max-width: 809px) { html body ${N("Nav (fixed)")} > :first-child > * { padding: 7px 10px !important; } html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 6px 9px !important; } }
 /* 15 Dec: the next-project cube hover spans the whole block, under the arrow too */
 ${NEXT} > canvas.g-inter-px { left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
 /* ---------- 18 Dec: phones ---------- */
 @media (max-width: 809px) {
   /* the wordmark again on phones, a touch larger than the canvas size */
-  html ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 64px !important; height: 32px !important; background: none !important; }
-  html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 56px !important; height: 28px !important; }
+  html ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 40px !important; height: 20px !important; background: none !important; -webkit-mask: none !important; mask: none !important; }
+  html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 36px !important; height: 18px !important; }
+  html body ${N("Nav (fixed)")} ${N("Logo art")} img { filter: invert(1) !important; } /* dark wordmark on the light box */
   html ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 1 !important; width: 100% !important; height: 100% !important; }
   /* pixel icons: the same 12x12 grid as the menu */
   ${N("Theme toggle")} svg:not(.g-pxi), ${N("Call icon")}, ${N("Book icon")} { display: none !important; }
@@ -1877,7 +1882,7 @@ function placeStatus() {
     // exactly as tall as the logo pill and sharing its bottom edge.
     const r = logo.getBoundingClientRect(), html = document.documentElement, cs = getComputedStyle(logo)
     const pb = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth)
-    const floating = html.hasAttribute("data-g-scrolled")
+    const floating = true // 19 Dec: stacked at rest too, so the tags always share the logo box's bottom edge
     html.style.setProperty("--g-st-x", Math.round(r.right + 10) + "px"); html.style.setProperty("--g-st-y", Math.round(floating ? r.bottom : r.bottom - pb) + "px")
     html.style.setProperty("--g-st-h", Math.max(30, Math.round(r.height)) + "px")
     const top = Math.round((floating ? r.bottom : r.bottom - pb) - Math.max(30, r.height)) - 4
@@ -1973,6 +1978,11 @@ const FILL = "rgba(18, 18, 17, 0.5)" // 13 Dec: close to the page background, a 
 type Pal = [string, string, string] // fill, lighter cube, darker cube
 const SOFT: Pal = [FILL, "rgba(34, 34, 32, 0.55)", "rgba(9, 9, 8, 0.6)"] // 14 Dec: thinner, so the shader gradient mixes into the studio
 const DEEP: Pal = ["rgba(14, 14, 13, 0.62)", "rgba(34, 34, 32, 0.6)", "rgba(6, 6, 6, 0.66)"] // 14 Dec: deep green, not black // 13 Dec: the interlude: clearly a different, darker space
+// 19 Dec: the cubes at the start and end of the studio and the interlude read light in both themes. The light theme inverts
+// the whole page, so its cubes are drawn dark here and come out light on screen.
+const EDGE_D: Pal = ["rgba(64, 64, 60, 0.62)", "rgba(244, 243, 238, 0.2)", "rgba(244, 243, 238, 0.11)"]
+const EDGE_L: Pal = ["rgba(0, 0, 0, 0.55)", "rgba(0, 0, 0, 0.8)", "rgba(0, 0, 0, 0.38)"]
+const isLight = () => document.documentElement.getAttribute("data-ginci-theme") === "light"
 const fillCube = (x: number, y: number, pal: Pal = SOFT) => { const h = hash2(x, y, 91); return h < 0.1 ? pal[1] : h < 0.16 ? pal[2] : pal[0] }
 function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     if (host.querySelector(":scope > canvas.g-break")) return
@@ -1991,7 +2001,8 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
         const vh = window.innerHeight, r = host.getBoundingClientRect()
         const pt = still ? 1 : Math.round(clamp01((vh - r.top) / (vh * 0.75)) * 120) / 120
         const pb = still ? 0 : Math.round(clamp01((vh * 0.95 - (r.bottom - E)) / (vh * 0.75)) * 120) / 120
-        const key = pt + "," + pb + "," + w + "," + h
+        const lt = isLight(), ep = lt ? EDGE_L : EDGE_D
+        const key = pt + "," + pb + "," + w + "," + h + "," + lt
         if (key === last) return
         last = key
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
@@ -2001,12 +2012,13 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
         for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
             const t = (y + 1) / zr, q = hash2(x, y, 83) // t: 1 next to the solid middle
             if (hash2(x, y, 81) > Math.pow(t, 1.1) * 0.98) continue
-            if (1 - t + q * 0.35 < 0.22 + 0.9 * pt) { ctx.fillStyle = fillCube(x, y, pal); ctx.fillRect(x * cell, E - (zr - y) * cell, cell, cell) } // start: grows into the page
+            if (1 - t + q * 0.35 < 0.22 + 0.9 * pt) { ctx.fillStyle = fillCube(x, y, ep); ctx.fillRect(x * cell, E - (zr - y) * cell, cell, cell) } // start: grows into the page
             const yb = zr - 1 - y, tb = t // mirrored at the end
             if (hash2(x, yb + 500, 81) > Math.pow(tb, 1.1) * 0.98) continue
-            if (1 - tb + hash2(x, yb + 500, 83) * 0.35 < 1.12 - 0.9 * pb) { ctx.fillStyle = fillCube(x, yb + 500, pal); ctx.fillRect(x * cell, h - E + (zr - 1 - y) * cell, cell, cell) } // end: drops away
+            if (1 - tb + hash2(x, yb + 500, 83) * 0.35 < 1.12 - 0.9 * pb) { ctx.fillStyle = fillCube(x, yb + 500, ep); ctx.fillRect(x * cell, h - E + (zr - 1 - y) * cell, cell, cell) } // end: drops away
         }
     }
+    new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] }) // redraw on a theme switch
     size(); onScrollFrame(draw)
     new ResizeObserver(() => { size(); draw() }).observe(host)
 }
@@ -2534,8 +2546,7 @@ function setupMenu() {
     onScrollFrame(() => { // 16 Dec: hidden while you read down, up as soon as you scroll back up, gone at the very top
         const y = window.scrollY, html = document.documentElement
         if (y < 120) html.removeAttribute("data-g-fab")
-        else if (y < lastY - 6) html.setAttribute("data-g-fab", "")
-        else if (y > lastY + 6 && !isOn()) html.removeAttribute("data-g-fab")
+        else html.setAttribute("data-g-fab", "") // 19 Dec: stays on screen while you scroll, both ways
         if (Math.abs(y - lastY) > 6) lastY = y
         show(); if (isOn() && y < 120) set(false)
     })
