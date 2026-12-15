@@ -1950,7 +1950,7 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 // 6 Dec: one flicker for every cube edge (top band, footer edge, feed-off): light cubes on the dark page, thinning out
 // away from the dense side, each switching on and off at its own slow pace. Drawn at ~12fps.
-function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell: number, frame: number, denseTop: boolean, gain = 1, appear?: (x: number, y: number, rows: number) => number) {
+function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell: number, frame: number, denseTop: boolean, gain = 1, appear?: (x: number, y: number, rows: number) => number, inv = false) {
     const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell), off = denseTop ? 0 : H - rows * cell
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const t = denseTop ? 1 - y / rows : (y + 1) / rows // 1 on the dense side
@@ -1960,7 +1960,9 @@ function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell:
         if (k <= 0) continue
         const glint = hash2(x + slot * 17, y, 57) < 0.05 || k < 1 // a mint flash as each cube lands
         const a = (glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))) * gain * k
-        ctx.fillStyle = glint ? `rgba(168, 230, 217, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+        // inv: drawn dark so the light theme's page inversion shows them light (19 Dec: the top band)
+        ctx.fillStyle = inv ? (glint ? `rgba(24, 70, 60, ${Math.min(1, a * 2.6).toFixed(3)})` : `rgba(0, 0, 0, ${Math.min(1, a * 5).toFixed(3)})`)
+            : glint ? `rgba(168, 230, 217, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
         ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
     }
 }
@@ -2104,7 +2106,7 @@ function setupBand() {
             const k = still ? 1 : clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
             if (k < 1) busy = true
             return k
-        })
+        }, isLight()) // light cubes in both themes, like the studio and Shots edges
         return busy
     }
     const visible = () => cv.isConnected && window.scrollY < H + 40

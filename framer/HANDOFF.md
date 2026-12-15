@@ -1068,3 +1068,4 @@ Batch A went live with this publish too.
 - Top band on every page now draws the footer's cubes (flickerCubes, dense at the top, ~12fps flicker with mint glints), landing row by row and breaking up on scroll. The light theme shows them as grey cubes, as at the footer.
 - Loader: bootCells builds the "gi" mark (from the mark PNG) first, then the wordmark slides in from the left beside it (~1.7s); falls back to the old cube logo. scrollLock now also blocks wheel/touch/keys, and page switches lock scrolling until the cover breaks up.
 - Shots section: the veil is re-inverted in the light theme so it stays dark (was a white wash); the hover light is wider (--g-r 820px, clear core 38%).
+- 19 Dec (4): light theme top cubes are light (white, mint glints) like the studio/Shots edges: flickerCubes takes an `inv` flag and draws dark cubes that the page inversion turns light.
