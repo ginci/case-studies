@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { createPortal } from "react-dom"
 import { addPropertyControls, ControlType } from "framer"
 
 // Shots: a masonry grid of rounded containers, each holding a phone or browser mockup of a screen.
@@ -45,6 +46,14 @@ const REAL: Shot[] = [
     { kind: "detail" as any, title: "CreatorScribe: Landing headline", image: U("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), pos: "50% 30%", zoom: 1.8, link: "/work/contentscribe" },
     { kind: "full" as any, title: "Dado: Order flow", image: U("brGtWJzApZXVCSrwMr65LMHAmE.png"), link: "/work/dado" },
     { kind: "full" as any, title: "CreatorScribe: Landing", image: U("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), link: "/work/contentscribe" },
+    // 19 Dec: more from the case studies
+    { kind: "full" as any, title: "Dado: Cart screens", image: U("zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg"), link: "/work/dado" },
+    { kind: "detail" as any, title: "NSIA: Portal detail", image: U("WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"), pos: "30% 40%", zoom: 1.8, link: "/work/nsia" },
+    { kind: "full" as any, title: "NSIA: Flows overview", image: U("p6sJng9fO9n6Lc6llZ2jIAy3as.jpg"), link: "/work/nsia" },
+    { kind: "detail" as any, title: "9mobile: Landing detail", image: U("8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg"), pos: "50% 30%", zoom: 1.8, link: "/work/9mobile" },
+    { kind: "detail" as any, title: "Dado: Cart detail", image: U("zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg"), pos: "50% 55%", zoom: 2, link: "/work/dado" },
+    { kind: "detail" as any, title: "Tranzakt: Onboarding detail", image: U("5CJ84FaxOwqV29K1y0idR1tYrc.png"), pos: "40% 50%", zoom: 1.8, link: "/work/tranzakt" },
+    { kind: "detail" as any, title: "CreatorScribe: Editor detail", image: U("H989IXkjxr2tnNZ57M39UGBEx4.jpg"), pos: "60% 40%", zoom: 2, link: "/work/contentscribe" },
 ]
 const PLACEHOLDERS: Shot[] = [
     { kind: "phone", title: "Shot 01" },
@@ -75,18 +84,29 @@ const CSS = `
 html[data-ginci-theme="light"] .g-shot { background: rgba(244,243,238,.1); border-color: rgba(244,243,238,.14); }
 html[data-ginci-theme="light"] .g-shot:hover { background: rgba(244,243,238,.14); }
 .g-shot { cursor: zoom-in; }
-.g-modal { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 72px 24px 24px; box-sizing: border-box;
+.g-modal { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 80px 20px 96px; box-sizing: border-box;
   background: rgba(10,10,9,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: g-mfade .25s ease; }
 @keyframes g-mfade { from { opacity: 0; } }
 .g-modal figure { margin: 0; max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; animation: g-mrise .45s cubic-bezier(.2,.7,.2,1); }
 @keyframes g-mrise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
-.g-modal img { display: block; max-width: 100%; max-height: calc(100vh - 180px); object-fit: contain; margin: 0 auto; background: #fff; }
+.g-modal img { display: block; max-width: 100%; max-height: calc(100svh - 240px); object-fit: contain; margin: 0 auto; background: #fff; }
 .g-modal figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 400 12px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #A3A29C; }
 .g-modal figcaption b { font-weight: 400; color: #F4F3EE; margin-right: 12px; }
 .g-modal figcaption a { color: #121211; background: #F4F3EE; padding: 12px 16px; text-decoration: none; white-space: nowrap; }
 .g-mbtn { all: unset; position: fixed; top: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #F4F3EE; border: 1px solid rgba(244,243,238,.25); font: 400 18px/1 "Geist Mono", monospace; }
 .g-mbtn:hover, .g-mbtn:focus-visible { background: #F4F3EE; color: #121211; }
-.g-mx { right: 20px; } .g-mp { right: 124px; } .g-mn { right: 72px; }
+.g-mx { right: 20px; } /* 19 Dec: close at the top, previous and next at the bottom */
+.g-mp, .g-mn { top: auto; bottom: 28px; background: rgba(18,18,17,.6); }
+.g-mp { left: calc(50% - 52px); } .g-mn { left: calc(50% + 8px); }
+/* 19 Dec: phones: every shot shown whole inside its card (the zoomed close-ups are desktop only) */
+@media (max-width: 809px) {
+  .g-shot.g-detail { display: none; }
+  .g-shot.g-full, .g-shot.g-detail { padding: 10px 10px 0; }
+  .g-shot .g-fr, .g-shot.g-full img { max-width: 100%; }
+  .g-shot.g-full .g-fr { aspect-ratio: 4 / 3; position: relative; overflow: hidden; }
+  .g-shot.g-full .g-fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .g-cap { font-size: 10px; padding: 12px 2px; }
+}
 .g-cap { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px 14px; font: 400 11px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #85847E; transition: color .2s ease; }
 .g-cap b { font-weight: 400; color: #F4F3EE; }
 .g-shot.g-full:hover .g-cap { color: #C9C8C2; }
@@ -175,7 +195,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
     const curImg = cur ? (typeof cur.image === "string" ? cur.image : cur.image?.src || "").replace("scale-down-to=1024", "scale-down-to=2048") : ""
     return (
         <div ref={root} className="g-shots" style={{ ...props.style, height: "auto" }}>
-            {cur && (
+            {cur && typeof document !== "undefined" && createPortal( // 19 Dec: on the body, so no transformed parent traps it
                 <div className="g-modal" role="dialog" aria-modal="true" aria-label={cur.title || "Shot"} onClick={(e) => { if (e.target === e.currentTarget) setOpen(-1) }}>
                     <button className="g-mbtn g-mp" aria-label="Previous shot" onClick={() => setOpen((open - 1 + list.length) % list.length)}>←</button>
                     <button className="g-mbtn g-mn" aria-label="Next shot" onClick={() => setOpen((open + 1) % list.length)}>→</button>
@@ -184,7 +204,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
                         {curImg && <img src={curImg} alt={cur.title || ""} />}
                         <figcaption><span><b>{(cur.title || "").split(": ")[0]}</b>{(cur.title || "").split(": ")[1] || ""}</span>{cur.link && <a href={cur.link}>View case study →</a>}</figcaption>
                     </figure>
-                </div>
+                </div>, document.body
             )}
             <style>{CSS}</style>
             {list.map((s, i) => {

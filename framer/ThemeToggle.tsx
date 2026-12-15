@@ -100,6 +100,16 @@ ${N("Home V2 / Index (dark)")}, ${N("Work / Index")}, ${N("Playground / Index")}
     radial-gradient(70% 420px at 60% 1500px, rgba(0, 209, 224, 0.08), rgba(0, 209, 224, 0) 70%) !important;
   background-repeat: no-repeat !important;
 }
+/* 19 Dec: three more colourways for the background glow and shader (0 is the teal and navy above); one is picked per load */
+html[data-g-pal="1"] ${N("Home V2 / Index (dark)")}, html[data-g-pal="1"] ${N("Work / Index")}, html[data-g-pal="1"] ${N("Playground / Index")}, html[data-g-pal="1"] ${N("Case study page")} { background-image: radial-gradient(90% 520px at 78% 300px, rgba(124, 92, 255, 0.16), rgba(124, 92, 255, 0) 70%), radial-gradient(80% 460px at 8% 760px, rgba(84, 20, 140, 0.24), rgba(84, 20, 140, 0) 70%), radial-gradient(70% 420px at 60% 1500px, rgba(170, 120, 255, 0.09), rgba(170, 120, 255, 0) 70%) !important; }
+html[data-g-pal="1"] ${N("Background shader")} { filter: brightness(2) hue-rotate(80deg) blur(100px) !important; }
+html[data-g-pal="1"][data-ginci-theme="light"] ${N("Background shader (light)")} { filter: invert(1) hue-rotate(260deg) blur(100px) !important; }
+html[data-g-pal="2"] ${N("Home V2 / Index (dark)")}, html[data-g-pal="2"] ${N("Work / Index")}, html[data-g-pal="2"] ${N("Playground / Index")}, html[data-g-pal="2"] ${N("Case study page")} { background-image: radial-gradient(90% 520px at 78% 300px, rgba(34, 197, 120, 0.16), rgba(34, 197, 120, 0) 70%), radial-gradient(80% 460px at 8% 760px, rgba(0, 96, 84, 0.24), rgba(0, 96, 84, 0) 70%), radial-gradient(70% 420px at 60% 1500px, rgba(90, 220, 170, 0.09), rgba(90, 220, 170, 0) 70%) !important; }
+html[data-g-pal="2"] ${N("Background shader")} { filter: brightness(2) hue-rotate(-40deg) blur(100px) !important; }
+html[data-g-pal="2"][data-ginci-theme="light"] ${N("Background shader (light)")} { filter: invert(1) hue-rotate(140deg) blur(100px) !important; }
+html[data-g-pal="3"] ${N("Home V2 / Index (dark)")}, html[data-g-pal="3"] ${N("Work / Index")}, html[data-g-pal="3"] ${N("Playground / Index")}, html[data-g-pal="3"] ${N("Case study page")} { background-image: radial-gradient(90% 520px at 78% 300px, rgba(255, 122, 64, 0.16), rgba(255, 122, 64, 0) 70%), radial-gradient(80% 460px at 8% 760px, rgba(150, 32, 64, 0.24), rgba(150, 32, 64, 0) 70%), radial-gradient(70% 420px at 60% 1500px, rgba(255, 172, 96, 0.09), rgba(255, 172, 96, 0) 70%) !important; }
+html[data-g-pal="3"] ${N("Background shader")} { filter: brightness(2) hue-rotate(200deg) blur(100px) !important; }
+html[data-g-pal="3"][data-ginci-theme="light"] ${N("Background shader (light)")} { filter: invert(1) hue-rotate(380deg) blur(100px) !important; }
 /* Hero paragraph: a short CSS fade that starts with the page (no waiting for scripts) */
 ${N("01 Hero")} ${N("Lede")} { animation: g-lede-in 0.7s ease 0.15s both; }
 @keyframes g-lede-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -150,6 +160,9 @@ ${N("Outcomes stats")} ul, ${N("Outcomes stats")} li, ${N("Outcomes stats")} li 
 /* Images keep their proportions at every width and stop growing past the layout */
 ${N("Cover wrap")} { max-width: 1280px !important; margin-left: auto !important; margin-right: auto !important; }
 ${S("Cover (")} { height: auto !important; aspect-ratio: 1120 / 760; }
+/* 19 Dec: rounded, and never taller than the screen under the nav */
+${S("Cover (")} { width: min(100%, calc((100svh - 180px) * 1120 / 760)) !important; margin-left: auto !important; margin-right: auto !important; border-radius: 16px !important; overflow: hidden !important; }
+@media (max-width: 809px) { ${S("Cover (")} { border-radius: 10px !important; } }
 ${N("Section image")} { height: auto !important; aspect-ratio: 880 / 460; }
 
 /* ---------- About: collapsed until "More about me" ---------- */
@@ -932,6 +945,7 @@ html[data-g-lock], html[data-g-lock] body { overflow: hidden !important; overscr
 html ${N("03 Shelf")} { padding-top: 24px !important; gap: 72px !important; }
 @media (max-width: 809px) { html ${N("03 Shelf")} { padding-top: 16px !important; gap: 40px !important; } }
 .g-top-all { display: none !important; }
+html[data-g-tab] .g-all-cta { display: none !important; } /* 19 Dec: not on the Shots tab itself */
 .g-all-cta { align-self: center; display: inline-flex; align-items: center; gap: 14px; margin: 56px auto 0; padding: 18px 28px; background: #F4F3EE; color: #121211 !important;
   font: 400 14px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color .25s ease, color .25s ease; }
 .g-all-cta i { font-style: normal; transition: transform .3s ${EASE}; }
@@ -987,7 +1001,7 @@ html[data-g-menu] .g-fab-tg span i:nth-child(2n) { opacity: 0; transform: scale(
   #g-fab { font-size: 11px; gap: 10px; padding-left: 12px; } .g-fab-prog { display: none; }
   #g-fab { bottom: 68px; height: 44px; transform: translate(-50%, 260%); } #g-fab .g-fab-tg { width: 44px; } /* 17 Dec: centred, just above the Framer badge */
   html[data-g-fab] #g-fab, html[data-g-menu] #g-fab { transform: translate(-50%, 0); }
-  html[data-g-status] body #g-topblur { left: 0 !important; z-index: 4 !important; height: 104px !important; background: rgba(18, 18, 17, .55); backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; -webkit-mask: linear-gradient(#000 0 72%, transparent) !important; mask: linear-gradient(#000 0 72%, transparent) !important; } /* 17 Dec: full-width blur under the floating nav; z 4 keeps it below the hero layer (z 5) that holds the tags */
+  html body #g-topblur, html[data-g-status] body #g-topblur { left: 0 !important; z-index: 4 !important; height: 104px !important; background: rgba(18, 18, 17, .55); backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; -webkit-mask: linear-gradient(#000 0 72%, transparent) !important; mask: linear-gradient(#000 0 72%, transparent) !important; } /* 17 Dec: full-width blur under the floating nav; z 4 keeps it below the hero layer (z 5) that holds the tags */
   #g-fmenu { left: 12px !important; right: 12px; grid-template-columns: repeat(3, 1fr); } #g-fmenu .g-fi { height: 84px; padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #g-fmenu .g-fi, #g-fmenu.g-on .g-fi { clip-path: none; transition: background-color .2s ease; } }
@@ -2090,7 +2104,7 @@ function setupBand() {
             const k = still ? 1 : clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
             if (k < 1) busy = true
             if (k <= 0) continue
-            ctx.globalAlpha = k; ctx.fillStyle = fillCube(x, y); ctx.fillRect(x * cell, y * cell, cell, cell)
+            ctx.globalAlpha = k; ctx.fillStyle = fillCube(x, y, EDGE_D); ctx.fillRect(x * cell, y * cell, cell, cell) // 19 Dec: light cubes
         }
         ctx.globalAlpha = 1
         return busy
@@ -2781,6 +2795,8 @@ function setupReveal() {
 function setupFX() {
     if (typeof document === "undefined") return
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // 19 Dec: one of four background colourways, picked on each page load
+    if (!document.documentElement.hasAttribute("data-g-pal")) document.documentElement.setAttribute("data-g-pal", String(Math.floor(Math.random() * 4)))
 
     if (!document.getElementById("g-grain")) {
         const g = document.createElement("div")

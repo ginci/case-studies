@@ -1055,3 +1055,11 @@ Batch A went live with this publish too.
 - Creating/music tags: stacked at rest too (placeStatus always uses the stacked position).
 - Studio + interlude pixels: edge cubes use EDGE_D (lighter greys, dark theme) / EDGE_L (drawn dark, shows light in the light theme); middle fills unchanged. Panels redraw on a theme switch.
 - Checked at 390px in both themes, plus a desktop glance.
+
+## 19 Dec (2) — colourways, case studies, shots (uploaded, not yet published; same batch)
+- Background: four colourways (teal/navy, violet, emerald, ember), one picked per page load (`html[data-g-pal]`, set in setupFX). Each overrides the CSS glow colours and hue-rotates both WebGL shaders.
+- Case studies: the cover mockup is rounded (16px desktop, 10px phones) and capped to fit one screen under the nav (width min(100%, (100svh − 180px) × 1120/760)).
+- Top band (every page): light cubes (EDGE_D); the light theme's inversion shows them as grey cubes. The phone nav blur now also applies on case studies (the rule no longer needs data-g-status).
+- Shots: the preview is portalled to the body (the Shots list's tab animation left a transform that trapped the fixed modal, so a tap seemed to do nothing). Close at the top right, previous/next at the bottom centre. Phones: whole images in 4:3 cards, close-up crops hidden. 7 more shots (Dado cart, NSIA flows + 5 close-ups).
+- "View shots" is hidden on the Shots tab (`html[data-g-tab] .g-all-cta`).
+- Preview note: inject the CSS under a new style id (the live script rewrites #ginci-site-css).
