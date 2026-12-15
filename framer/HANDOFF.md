@@ -1063,3 +1063,8 @@ Batch A went live with this publish too.
 - Shots: the preview is portalled to the body (the Shots list's tab animation left a transform that trapped the fixed modal, so a tap seemed to do nothing). Close at the top right, previous/next at the bottom centre. Phones: whole images in 4:3 cards, close-up crops hidden. 7 more shots (Dado cart, NSIA flows + 5 close-ups).
 - "View shots" is hidden on the Shots tab (`html[data-g-tab] .g-all-cta`).
 - Preview note: inject the CSS under a new style id (the live script rewrites #ginci-site-css).
+
+## 19 Dec (3) — page top, loader, Shots section (uploaded, not yet published; same batch)
+- Top band on every page now draws the footer's cubes (flickerCubes, dense at the top, ~12fps flicker with mint glints), landing row by row and breaking up on scroll. The light theme shows them as grey cubes, as at the footer.
+- Loader: bootCells builds the "gi" mark (from the mark PNG) first, then the wordmark slides in from the left beside it (~1.7s); falls back to the old cube logo. scrollLock now also blocks wheel/touch/keys, and page switches lock scrolling until the cover breaks up.
+- Shots section: the veil is re-inverted in the light theme so it stays dark (was a white wash); the hover light is wider (--g-r 820px, clear core 38%).

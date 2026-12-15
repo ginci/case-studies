@@ -859,11 +859,13 @@ ${N("05 Contact")} ${S("Email (")} p, ${N("05 Contact")} ${S("Email (")} p * { f
 ${LIGHT} .g-inter-row img, ${LIGHT} .g-inter-link:hover .g-inter-row img, ${LIGHT} .g-inter-link:focus-visible .g-inter-row img { filter: invert(1) hue-rotate(180deg) !important; }
 @property --g-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 .g-inter-link { --g-r: 0px; transition: --g-r .6s ${EASE}; }
-.g-inter-link:hover, .g-inter-link:focus-visible { --g-r: 420px; }
+.g-inter-link:hover, .g-inter-link:focus-visible { --g-r: 820px; } /* 19 Dec: a wider light on hover (was 420px) */
 .g-inter-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: rgba(14, 20, 38, .55);
-  -webkit-mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 25%, #000 100%);
-  mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 25%, #000 100%); }
+  -webkit-mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 38%, #000 100%);
+  mask-image: radial-gradient(circle var(--g-r) at var(--g-mx, 50%) var(--g-my, 50%), transparent 0%, transparent 38%, #000 100%); }
 @media not all and (hover: hover) and (pointer: fine) { .g-inter-veil { background: rgba(14, 20, 38, .3); } }
+/* 19 Dec: the veil stays dark in the light theme (the page inversion was turning it into a white wash) */
+${LIGHT} .g-inter-veil { filter: invert(1) hue-rotate(180deg); }
 /* ---------- 10 Dec ---------- */
 /* Top blur: a soft drip 56px deep (48px on phones) that fades out, no hard bottom edge */
 #g-topblur { height: 56px !important; -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 35%, rgba(0,0,0,.35) 70%, transparent 100%) !important;
@@ -2088,35 +2090,37 @@ function setupBand() {
         H = Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell)
         cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + "px"; cv.style.width = w + "px" // full width on every page
     }
-    // 7 Dec: the cubes fall into place once (top rows first, a little loose), then hold still. Replayed on page
-    // switches and after "Back to top".
+    // 19 Dec: the same cubes as the very end of the home page (light, flickering like a signal, a mint glint now and
+    // then), dense at the top edge. They land row by row on load and on page switches, and break up as you scroll.
+    let frame = 0, last = 0
     const draw = (now: number) => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, H)
         const el = (now - t0) / 1000
         let busy = false
         const p = still ? 0 : clamp01(window.scrollY / (window.innerHeight * 0.6))
-        // 11 Dec: the same dark green cubes as the studio and the interlude: the page starts broken at the top and
-        // builds itself back as you scroll
-        const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell)
-        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        flickerCubes(ctx, w, H, cell, frame, true, 1.15, (x, y, rows) => {
             const t = 1 - y / rows
-            if (hash2(x, y, 81) > Math.pow(t, 1.25) * 0.97 || !gateOn(x, y, t, p, true)) continue
+            if (!gateOn(x, y, t, p, true)) return 0
             const k = still ? 1 : clamp01((el - (0.05 + (y / rows) * 0.45 + hash2(x, y, 35) * 0.55)) / 0.3)
             if (k < 1) busy = true
-            if (k <= 0) continue
-            ctx.globalAlpha = k; ctx.fillStyle = fillCube(x, y, EDGE_D); ctx.fillRect(x * cell, y * cell, cell, cell) // 19 Dec: light cubes
-        }
-        ctx.globalAlpha = 1
+            return k
+        })
         return busy
     }
-    const loop = (now: number) => { raf = 0; if (cv.isConnected && draw(now)) raf = requestAnimationFrame(loop) }
+    const visible = () => cv.isConnected && window.scrollY < H + 40
+    const loop = (now: number) => {
+        raf = 0
+        if (!visible()) return
+        if (now - last > 80) { last = now; frame++; draw(now) } // ~12fps, as at the bottom of the page
+        if (!still) raf = requestAnimationFrame(loop)
+    }
     const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
     size(); draw(performance.now()); start()
     b.__gReplay = () => { t0 = performance.now(); start() }
     let lastP = -1
-    onScrollFrame(() => { // redraw while the band is in reach, only when the step changes
+    onScrollFrame(() => {
         const p = Math.round(clamp01(window.scrollY / (window.innerHeight * 0.6)) * 200)
-        if (p !== lastP && !raf && cv.isConnected) { lastP = p; draw(performance.now()) }
+        if (p !== lastP && cv.isConnected) { lastP = p; draw(performance.now()); start() }
     })
     document.addEventListener("click", (e) => {
         if ((e.target as Element)?.closest?.('[data-framer-name^="Back to top"]')) setTimeout(() => b.__gReplay(), 650)
@@ -2176,7 +2180,67 @@ function logoCells(w: number, h: number): Promise<{ cells: LogoCell[]; cell: num
         setTimeout(text, 1200)
     })
 }
+// 19 Dec: the loading logo: the "gi" mark builds first, then the wordmark slides in from the left beside it
+type BootCell = { x: number; y: number; t: number; m: boolean }
+const MARK_PNG = "https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"
+function loadImg(src: string): Promise<HTMLImageElement | null> {
+    return new Promise((res) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; setTimeout(() => res(null), 1500) })
+}
+function bootCells(w: number, h: number): Promise<{ cells: BootCell[]; cell: number; dx: number } | null> {
+    const wm = document.querySelector('[data-framer-name="Logo art"] img') as HTMLImageElement | null
+    return Promise.all([loadImg(MARK_PNG), wm && (wm.currentSrc || wm.src) ? loadImg(wm.currentSrc || wm.src) : Promise.resolve(null)]).then(([mk, wd]) => {
+        if (!mk) return null
+        const phone = w < 810, cell = phone ? 3 : 4, MH = phone ? 64 : 92, MW = MH * 423 / 595, WW = wd ? (phone ? 150 : 210) : 0, WH = WW / 2, gap = wd ? (phone ? 14 : 22) : 0
+        const GW = MW + gap + WW, gx = Math.round((w - GW) / 2 / cell) * cell, gy = Math.round((h - MH) / 2 / cell) * cell
+        const cells: BootCell[] = []
+        const sample = (paint: (x: CanvasRenderingContext2D) => void, W: number, H: number, ox: number, oy: number, m: boolean) => {
+            const o = document.createElement("canvas"); o.width = Math.ceil(W); o.height = Math.ceil(H)
+            const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
+            paint(x)
+            let d: Uint8ClampedArray
+            try { d = x.getImageData(0, 0, o.width, o.height).data } catch { return false }
+            for (let yy = 0; yy + cell <= o.height; yy += cell) for (let xx = 0; xx + cell <= o.width; xx += cell) {
+                let a = 0
+                for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) a += d[((yy + j) * o.width + xx + i) * 4 + 3]
+                if (a / (cell * cell) < 90) continue
+                cells.push({ x: ox + xx, y: oy + yy, m, t: m ? (1 - yy / H) * 0.7 + hash2(xx, yy, 71) * 0.3 : (xx / W) * 0.7 + hash2(xx, yy, 71) * 0.3 })
+            }
+            return true
+        }
+        if (!sample((x) => x.drawImage(mk, 826, 466, 423, 595, 0, 0, MW, MH), MW, MH, gx, gy, true)) return null
+        if (wd) sample((x) => x.drawImage(wd, 0, 0, WW, WH), WW, WH, Math.round((gx + MW + gap) / cell) * cell, Math.round((gy + (MH - WH) / 2) / cell) * cell, false)
+        return { cells, cell, dx: phone ? 36 : 56 }
+    })
+}
 function bootLogo(): Promise<void> {
+    const c = document.getElementById("g-boot") as HTMLCanvasElement | null
+    if (!c) return Promise.resolve()
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.width / dpr, h = c.height / dpr
+    return bootCells(w, h).then((L) => new Promise<void>((res) => {
+        if (!L) return bootLogoOld().then(res)
+        if (!c.isConnected) return res()
+        ;(c as any).__gLogo = L
+        const ctx = c.getContext("2d")!, t0 = performance.now(), g = L.cell - 1
+        const frame = (now: number) => {
+            if (!c.isConnected || (c as any).__gRun) return res()
+            const el = (now - t0) / 1000
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(0, 0, w, h)
+            const s = clamp01((el - 0.6) / 0.55), e = 1 - Math.pow(1 - s, 3) // the wordmark's slide (ease out)
+            for (const q of L.cells) {
+                const k = q.m ? (el - q.t * 0.45) / 0.14 : (el - 0.6 - q.t * 0.25) / 0.2
+                if (k <= 0) continue
+                ctx.globalAlpha = Math.min(1, k)
+                ctx.fillStyle = (q.m ? k < 1 : s < 1 && k < 1) || hash2(q.x, q.y, 73) < 0.04 ? "rgb(168, 230, 217)" : "rgb(244, 243, 238)"
+                ctx.fillRect(q.m ? q.x : q.x - (1 - e) * L.dx, q.y, g, g)
+            }
+            ctx.globalAlpha = 1
+            if (el < 1.7) requestAnimationFrame(frame) // mark by ~0.6s, wordmark in by ~1.2s, a short hold
+            else res()
+        }
+        requestAnimationFrame(frame)
+    }))
+}
+function bootLogoOld(): Promise<void> {
     const c = document.getElementById("g-boot") as HTMLCanvasElement | null
     if (!c) return Promise.resolve()
     const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.width / dpr, h = c.height / dpr
@@ -2203,10 +2267,18 @@ function bootLogo(): Promise<void> {
     }))
 }
 // 14 Dec: no scrolling while the landing logo plays
+const lockStop = (e: Event) => {
+    if (!document.documentElement.hasAttribute("data-g-lock")) return
+    if (e.type === "keydown" && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes((e as KeyboardEvent).key)) return
+    e.preventDefault()
+}
 function scrollLock(on: boolean) {
     const html = document.documentElement
     html.toggleAttribute("data-g-lock", on)
-    if (on) setTimeout(() => html.removeAttribute("data-g-lock"), 6000) // never stuck
+    const d = document as any
+    if (!d.__gLockHooked) { d.__gLockHooked = true; ["wheel", "touchmove", "keydown"].forEach((t) => window.addEventListener(t, lockStop, { passive: false })) }
+    clearTimeout(d.__gLockT)
+    if (on) d.__gLockT = setTimeout(() => html.removeAttribute("data-g-lock"), 6000) // never stuck
 }
 function bootDissolve() {
     const c = document.getElementById("g-boot") as HTMLCanvasElement | null
@@ -2262,7 +2334,7 @@ function setupBoot() {
         let u: URL
         try { u = new URL(a.getAttribute("href") || "", location.origin + downPath) } catch { return }
         if (u.origin !== location.origin || u.pathname === downPath) return
-        bootCover()
+        bootCover(); scrollLock(true) // 19 Dec: no scrolling while the next page loads (bootDissolve unlocks)
         const logo = u.pathname === "/" ? bootLogo() : Promise.resolve()
         // Break up the cubes once the new page has painted: when the DOM has been quiet for 150ms (at most 1.8s).
         let quiet: any = 0, done = false
