@@ -1230,6 +1230,26 @@ ${ROW} ${N("Name")} p { transition: transform .5s ${EASE}, opacity .4s ease; tra
   html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -22%) rotate(6deg) scale(1); transition-delay: .08s; }
 }
 @media (hover: none) and (prefers-reduced-motion: reduce) { ${ROW} ${N("Name")} p { transform: none !important; } }
+/* 22 Dec: the home Shots view pins; cubes over a blur cover its top and bottom, the shots run on beneath (no fill) */
+.g-inter.g-sx { padding: 0 !important; display: block !important; gap: 0 !important; height: 250vh; height: 250svh; }
+.g-sx-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --g-r: 0px; transition: --g-r .6s ${EASE}; }
+@media (hover: hover) and (pointer: fine) { .g-sx-pin:hover { --g-r: 820px; } }
+.g-sx .g-sv { position: absolute !important; inset: 0; height: auto !important; width: 100% !important; margin: 0 !important; touch-action: pan-y; }
+.g-sx .g-inter-veil { z-index: 2; }
+.g-sx-cover { position: absolute; left: 0; right: 0; z-index: 3; height: calc(var(--g-e, 216px) * 1.4); pointer-events: none; }
+.g-sx-cover::before { content: ""; position: absolute; inset: 0; background: rgba(18, 18, 17, .32); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+.g-sx-cover.g-t { top: 0; } .g-sx-cover.g-b { bottom: 0; }
+.g-sx-cover.g-b::before { -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+.g-sx-band { position: absolute; left: 0; width: 100%; } .g-sx-cover.g-t .g-sx-band { top: 0; } .g-sx-cover.g-b .g-sx-band { bottom: 0; }
+html body .g-sx .g-inter-intro { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--g-e, 216px) * 0.5); padding: 0 24px !important; max-width: none !important; pointer-events: none; }
+.g-sx .g-cv-hint { position: absolute; z-index: 4; top: auto; bottom: calc(var(--g-e, 216px) * 0.4); }
+.g-sx .g-ct-b { border-radius: 16px; padding: 8px; background: rgba(244, 243, 238, .06); border: 1px solid rgba(244, 243, 238, .1); }
+.g-sx .g-ct img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); border-radius: 10px; object-fit: cover; }
+.g-sx .g-ct-cap { left: 8px; right: 8px; bottom: 8px; border-radius: 0 0 10px 10px; }
+@media (max-width: 809px) { .g-sx .g-ct-b { border-radius: 12px; padding: 6px; } .g-sx .g-ct img { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 8px; } .g-sx .g-ct-cap { left: 6px; right: 6px; bottom: 6px; } }
+/* More from me: room to breathe after the shots */
+html body ${N("03 Shelf")} { padding-top: 144px !important; } @media (max-width: 809px) { html body ${N("03 Shelf")} { padding-top: 96px !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -2205,79 +2225,101 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     size(); onScrollFrame(draw)
     new ResizeObserver(() => { size(); draw() }).observe(host)
 }
-// 21 Dec: the studio opens like the page breaking up into space: a darker fill with a few faint stars, and at its start
-// and end the same flickering cubes as the top of the page. They land row by row as it opens (fill side first) and drop
-// out in reverse as it closes, so the page pixels back together. host.__gSpace(open) runs it; returns the duration (ms).
+// 22 Dec: one pixel edge for every section break, the top band's own cubes (light, a colourway glint, flickering): densest on
+// the page side, thinning into the section. They land row by row from the page side on open (the page breaking up) and
+// leave in reverse on close. ctx is set to the zone; dense = which side is the page (true = top).
+const bandDepth = (cell: number) => Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell)
+const bandCell = () => (window.innerWidth < 810 ? 8 : 12)
+function breakCubes(ctx: CanvasRenderingContext2D, w: number, E: number, cell: number, frame: number, pageTop: boolean, el: number, k: number) {
+    flickerCubes(ctx, w, E, cell, frame, pageTop, 1.15, (x, y, rows) => {
+        const yd = pageTop ? y : y // both ends land top to bottom, the way the page is read
+        return clamp01((el - (0.05 + (yd / rows) * 0.45 + hash2(x, y + k, 35) * 0.55)) / 0.3)
+    }, isLight())
+}
+// The studio: a darker space. Its fill fades in across each edge (no hard line) under the breaking cubes.
 const SPACE_FILL = "rgba(5, 5, 6, 0.9)"
-function spacePanel(host: HTMLElement, auto = false) {
+function spacePanel(host: HTMLElement) {
     if (host.querySelector(":scope > canvas.g-break")) return
     const c = document.createElement("canvas"); c.className = "g-break g-space"; c.setAttribute("aria-hidden", "true"); host.prepend(c)
     const ctx = c.getContext("2d")!, still = reduceMotion()
     let w = 0, h = 0, dpr = 1, cell = 12, E = 192, frame = 0, raf = 0, last = 0
-    // each end plays on its own (time based, like the top band's cubes landing): t = [from, to, start, duration]
-    const T = [[0, 0, 0, 1], [0, 0, 0, 1]]
+    let T = [0, 0, 0, 1] // from, to, start, duration
     const size = () => {
         w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
-        cell = window.innerWidth < 810 ? 8 : 12 // the top band's cube size
-        const band = Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell) // and its depth
+        cell = bandCell(); const band = bandDepth(cell)
         E = Math.max(0, Math.min(band, Math.floor(h / 2 / cell) * cell)); host.style.setProperty("--g-e", band + "px")
         dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
     }
-    const prog = (e: number, now: number) => { const t = T[e]; return still ? t[1] : t[0] + (t[1] - t[0]) * clamp01((now - t[2]) / t[3]) }
-    const play = (e: number, open: boolean, now: number) => { const p = prog(e, now), t = T[e]; if (t[1] === (open ? 1 : 0)) return 0; T[e] = [p, open ? 1 : 0, now, open ? 1350 : 750]; return T[e][3] }
+    const prog = (now: number) => (still ? T[1] : T[0] + (T[1] - T[0]) * clamp01((now - T[2]) / T[3]))
     const draw = (now: number) => {
         if (!w || !h) return
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
-        const pt = prog(0, now), pb = prog(1, now), lt = isLight()
-        if (pt <= 0 && pb <= 0) return
-        const cols = Math.ceil(w / cell), zr = Math.round(E / cell)
-        // the top band's landing: el runs 0..1.35s; a cube lands when el passes its own delay (nearer the fill = sooner)
-        const delay = (x: number, y: number, k: number, rows: number, yd: number) => 0.05 + (yd / rows) * 0.45 + hash2(x, y + k, 35) * 0.55
-        ctx.globalAlpha = clamp01(Math.max(pt, pb) * 2.2); ctx.fillStyle = SPACE_FILL; ctx.fillRect(0, E, w, Math.max(0, h - 2 * E)); ctx.globalAlpha = 1
-        const fp = Math.max(pt, pb), sr = Math.floor((h - 2 * E) / cell)
+        const p = prog(now)
+        if (p <= 0) return
+        const el = p * 1.35, a = clamp01(p * 2)
+        // the fill: solid in the middle, fading out across both edges
+        ctx.globalAlpha = a; ctx.fillStyle = SPACE_FILL; ctx.fillRect(0, E, w, Math.max(0, h - 2 * E))
+        for (const end of [0, 1]) {
+            const g = ctx.createLinearGradient(0, end ? h : 0, 0, end ? h - E : E)
+            g.addColorStop(0, "rgba(5, 5, 6, 0)"); g.addColorStop(1, SPACE_FILL)
+            ctx.fillStyle = g; ctx.fillRect(0, end ? h - E : 0, w, E)
+        }
+        ctx.globalAlpha = 1
+        const cols = Math.ceil(w / cell), sr = Math.floor((h - 2 * E) / cell)
         for (let y = 0; y < sr; y++) for (let x = 0; x < cols; x++) { // stars: sparse, faint, twinkling
             if (hash2(x, y, 141) > 0.006) continue
             const tw = 0.5 + 0.5 * Math.sin(frame * 0.35 + hash2(x, y, 143) * 6.28), big = hash2(x, y, 145) < 0.2 ? 3 : 2
-            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(fp * 1.6 - 0.4)).toFixed(3)})`
+            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(p * 1.6 - 0.4)).toFixed(3)})`
             ctx.fillRect(x * cell + cell / 2 - 1, E + y * cell + cell / 2 - 1, big, big)
         }
-        for (const end of [0, 1]) {
-            const el = (end ? pb : pt) * 1.35, k = end ? 500 : 0
-            if (el <= 0) continue
-            for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) { // the ragged fill edge, dark cubes eating into the page
-                const t = (y + 1) / zr // 1 next to the fill
-                if (hash2(x, y + k, 81) > Math.pow(t, 1.4) * 0.97) continue
-                if (el - 0.2 < delay(x, y, k, zr, zr - 1 - y)) continue
-                ctx.fillStyle = SPACE_FILL
-                ctx.fillRect(x * cell, end ? h - E + (zr - 1 - y) * cell : E - (zr - y) * cell, cell, cell)
-            }
-            ctx.setTransform(dpr, 0, 0, dpr, 0, end ? h - E : 0)
-            flickerCubes(ctx, w, E, cell, frame, !!end, 1.15, (x, y, rows) => clamp01((el - delay(x, y, end ? 700 : 0, rows, end ? y : rows - 1 - y)) / 0.3), lt)
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-        }
+        breakCubes(ctx, w, E, cell, frame, true, el, 0)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, h - E); breakCubes(ctx, w, E, cell, frame, false, el, 700)
     }
     const onScreen = () => { const r = c.getBoundingClientRect(); return c.isConnected && r.bottom > 0 && r.top < window.innerHeight }
-    const moving = (now: number) => T.some((t) => now - t[2] < t[3])
     const loop = (now: number) => {
         raf = 0
         if (!c.isConnected) return
-        if (now - last > 80 || moving(now)) { if (now - last > 80) { last = now; frame++ } if (onScreen()) draw(now) }
-        if (!still && (moving(now) || ((T[0][1] > 0 || T[1][1] > 0) && onScreen()))) raf = requestAnimationFrame(loop)
+        const moving = now - T[2] < T[3]
+        if (now - last > 80 || moving) { if (now - last > 80) { last = now; frame++ } if (onScreen()) draw(now) }
+        if (!still && (moving || (T[1] > 0 && onScreen()))) raf = requestAnimationFrame(loop)
     }
     const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
-    ;(host as any).__gSpace = (open: boolean) => { const now = performance.now(); size(); const d = Math.max(play(0, open, now), play(1, open, now)); start(); return still ? 0 : d }
-    onScrollFrame(() => {
-        if (auto) { // the opener plays as the section's top comes into view, the closer as its end does; off again once it is out of view below
-            const r = host.getBoundingClientRect(), vh = window.innerHeight, now = performance.now()
-            if (r.top > vh) { T[0] = [0, 0, 0, 1]; T[1] = [0, 0, 0, 1] }
-            else { if (r.top < vh * 0.85) play(0, true, now); if (r.bottom - E < vh * 0.95) play(1, true, now) }
-        }
-        if ((T[0][1] > 0 || T[1][1] > 0) && onScreen()) start()
-    })
+    ;(host as any).__gSpace = (open: boolean) => {
+        const now = performance.now(); size()
+        if (T[1] === (open ? 1 : 0)) return 0
+        T = [prog(now), open ? 1 : 0, now, open ? 1350 : 750]; start(); return still ? 0 : T[3]
+    }
+    onScrollFrame(() => { if (T[1] > 0 && onScreen()) start() })
     new MutationObserver(() => draw(performance.now())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] })
     new ResizeObserver(() => { size(); draw(performance.now()) }).observe(host)
     size()
+}
+// The cubes for an edge that covers something (the Shots view): a canvas of one band, dense on the page side.
+function edgeBand(pageTop: boolean) {
+    const c = document.createElement("canvas"); c.className = "g-sx-band"; c.setAttribute("aria-hidden", "true")
+    const ctx = c.getContext("2d")!, still = reduceMotion()
+    let w = 0, E = 0, cell = 12, dpr = 1, frame = 0, raf = 0, last = 0, t0 = -1
+    const size = () => { cell = bandCell(); E = bandDepth(cell); dpr = Math.min(2, window.devicePixelRatio || 1); w = c.parentElement?.clientWidth || window.innerWidth
+        c.width = Math.round(w * dpr); c.height = Math.round(E * dpr); c.style.height = E + "px" }
+    const draw = (now: number) => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, E)
+        if (t0 < 0) return
+        breakCubes(ctx, w, E, cell, frame, pageTop, still ? 2 : (now - t0) / 1000, pageTop ? 0 : 700)
+    }
+    const onScreen = () => { const r = c.getBoundingClientRect(); return c.isConnected && r.bottom > 0 && r.top < window.innerHeight }
+    const loop = (now: number) => {
+        raf = 0
+        if (!c.isConnected) return
+        if (now - last > 80) { last = now; frame++; draw(now) }
+        if (!still && onScreen()) raf = requestAnimationFrame(loop)
+    }
+    return {
+        el: c,
+        size: () => { size(); draw(performance.now()) },
+        play: () => { if (t0 < 0) t0 = performance.now(); if (!raf) raf = requestAnimationFrame(loop) },
+        reset: () => { t0 = -1; draw(performance.now()) },
+    }
 }
 function addDepth(host: HTMLElement) {
     if (host.querySelector(":scope > i.g-depth")) return
@@ -2763,120 +2805,132 @@ function shotModal(list: any[], start: number, from: DOMRect | null) {
             { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" })
     }
 }
-function shotStage(): HTMLElement {
-    const list = SV_LIST, N = list.length
-    const cv = document.createElement("div"); cv.className = "g-cv g-sv"; cv.tabIndex = 0; cv.setAttribute("role", "region")
-    cv.setAttribute("aria-label", "Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it.")
-    cv.innerHTML = `<div class="g-cv-in"></div><i class="g-sv-blur" aria-hidden="true"></i><i class="g-sv-blur g-b" aria-hidden="true"></i>` +
+// 22 Dec: the home page's Shots view. The section pins for a while; scrolling the page moves the shots up, dragging (and
+// sideways scrolling) moves them any way, and it never runs out: rows and columns repeat in every direction, odd rows
+// drifting one way and even rows the other when left alone. Each shot sits in a card sized to its screen (wide for web,
+// tall for phones). The top and bottom are covered by the page breaking into cubes over a soft blur, so the shots run
+// on underneath. Hovering lifts a dim veil around the pointer. A tap opens the preview.
+const SV_AR: Record<string, number> = {"2AW5XUceZ4cW03jczLHSyjz8O8.jpg": 1.91, "LiTD79BsziN2922axPbvJlrm9hg.png": 1.91, "sUb0IXkxt96xuvzMDnzeltlvg.jpg": 1.33, "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg": 1.48, "Jgj6vLsxi3F816ePPrWEi1478.png": 1.76, "WmWqEoyaSYOXAFNLYtLRqjSWk.jpg": 1.91, "ccuXK5INu4NS2xl7BQrORf37M.jpg": 1.92, "4iNP9xHEGRC4z7H1kygjKd9w4.png": 1.91, "qaqYSA0v6rWrFm3whDM00ETYG60.jpg": 1.91, "FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg": 1.52, "KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg": 1.92, "Sue7CYR1NyII8KwgHFlPdDU2hg.jpg": 1.92, "8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg": 1.91, "90RdKRi8w1YxqxkIOyopt2fHVnY.png": 0.9, "1JUBHkRCIiTl1ExMlcCE2tKo.jpg": 1.52, "5CJ84FaxOwqV29K1y0idR1tYrc.png": 1.91, "3tEEh8dUGkAAW6llu2F2ljJa4I.jpg": 1.52, "H989IXkjxr2tnNZ57M39UGBEx4.jpg": 1.92, "7KFhEjG6zs9asL53SlTvhhbPM0s.jpg": 1.51, "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg": 1.48, "xCpxKZxRYzRvPRjDhnNaho2vo4g.jpg": 1.92, "JMHkgydHmU8iT23WNjNFNRRTM.jpg": 1.52, "8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg": 1.52, "brGtWJzApZXVCSrwMr65LMHAmE.png": 1.33, "zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg": 1.92, "p6sJng9fO9n6Lc6llZ2jIAy3as.jpg": 1.91}
+const svAr = (s: any) => { if (s.kind === "detail") return 0.8; const f = String(s.image || "").split("/").pop()!.split("?")[0]; const a = SV_AR[f] || 1.6; return a < 1.1 ? 0.8 : Math.min(a, 1.78) }
+function shotStage(sec: HTMLElement) {
+    const list = SV_LIST, N = list.length, still = reduceMotion()
+    const pin = document.createElement("div"); pin.className = "g-sx-pin"
+    pin.innerHTML = `<div class="g-cv g-sv" tabindex="0" role="region" aria-label="Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it."><div class="g-cv-in"></div></div>` +
+        `<i class="g-inter-veil" aria-hidden="true"></i><div class="g-sx-cover g-t" aria-hidden="true"></div><div class="g-sx-cover g-b" aria-hidden="true"></div>` +
         `<span class="g-cv-hint" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="0" y="5" width="12" height="2" fill="currentColor"/><rect x="5" y="0" width="2" height="12" fill="currentColor"/></svg>Drag to explore</span>`
-    const layer = cv.querySelector<HTMLElement>(".g-cv-in")!
-    const tiles = new Map<string, HTMLElement>(), pool: HTMLElement[] = [], still = reduceMotion()
-    let ox = 0, oy = 0, vx = 0, vy = 0, W = 0, H = 0, TW = 0, TH = 0, G = 0, ROWS = 5, raf = 0, inert = 0, first = true, started = false
-    const PX = () => TW + G, PY = () => TH + G
-    const maxY = () => Math.max(0, G + ROWS * PY() + PY() * 0.5 - H)
-    const dock = () => Math.max(window.innerWidth < 810 ? 72 : 80, (window.innerHeight - H) / 2)
-    const size = () => {
-        const phone = window.innerWidth < 810, vh = window.innerHeight
-        TW = phone ? 148 : window.innerWidth < 1200 ? 208 : 232; TH = Math.round(TW * 1.25); G = phone ? 10 : 18; ROWS = phone ? 8 : 6
-        H = Math.round(Math.max(360, Math.min(phone ? 600 : 760, vh * (phone ? 0.72 : 0.8)))); W = cv.clientWidth || window.innerWidth
-        cv.style.height = H + "px"; cv.style.setProperty("--tw", TW + "px"); cv.style.setProperty("--th", TH + "px")
-        if (first) ox = -Math.round((W - TW) / 2)
-        oy = Math.min(oy, maxY())
+    const cv = pin.querySelector<HTMLElement>(".g-sv")!, layer = cv.querySelector<HTMLElement>(".g-cv-in")!
+    const bt = edgeBand(true), bb = edgeBand(false)
+    pin.querySelector(".g-sx-cover.g-t")!.appendChild(bt.el); pin.querySelector(".g-sx-cover.g-b")!.appendChild(bb.el)
+    const tiles = new Map<string, HTMLElement>(), pool: HTMLElement[] = []
+    const V = 7 // row variants
+    let RH = 280, G = 18, W = 0, H = 0, ox = 0, dragY = 0, drift = 0, raf = 0, inert = 0, vx = 0, vy = 0, idle = 0, started = false
+    let rows: { w: number[]; x: number[]; P: number; shift: number; order: number[] }[] = []
+    const layout = () => {
+        const phone = window.innerWidth < 810
+        RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 288; G = phone ? 12 : 20
+        rows = []
+        for (let v = 0; v < V; v++) {
+            const order = Array.from({ length: N }, (_, k) => (k * 5 + v * 11) % N)
+            const w = order.map((i) => Math.round((RH - 16) * svAr(list[i]) + 16)), x: number[] = []
+            let acc = 0; for (const ww of w) { x.push(acc); acc += ww + G }
+            rows.push({ w, x, P: acc, shift: (v * 337) % acc, order })
+        }
     }
+    const size = () => {
+        W = pin.clientWidth || window.innerWidth; H = pin.clientHeight || window.innerHeight
+        sec.style.setProperty("--g-e", bandDepth(bandCell()) + "px")
+        layout(); bt.size(); bb.size()
+    }
+    const scrollY0 = () => { const r = sec.getBoundingClientRect(); return Math.max(0, -r.top) }
     const make = () => {
         const t = pool.pop(); if (t) return t
         const d = document.createElement("div"); d.className = "g-ct"
         d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i aria-hidden="true">↗</i></span></div>`
         const im = d.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", ""); return d
     }
-    const fill = (t: HTMLElement, i: number) => {
+    const fill = (t: HTMLElement, i: number, w: number) => {
+        t.style.width = w + "px"; t.style.height = RH + "px"
         if (t.dataset.i === String(i)) return
         t.dataset.i = String(i)
         const s = list[i], im = t.querySelector("img")!, title = String(s.title || "")
-        im.removeAttribute("data-ok"); im.src = svSrc(s, 512)
-        im.style.setProperty("--p", s.pos || (s.kind === "detail" ? "50% 50%" : "50% 18%"))
+        im.removeAttribute("data-ok"); im.src = svSrc(s, window.innerWidth < 810 ? 512 : 1024)
+        im.style.setProperty("--p", s.pos || (s.kind === "detail" ? "50% 50%" : "50% 0%"))
         im.style.setProperty("--z", String(s.kind === "detail" ? Math.max(1.2, (s.zoom || 2) * 0.75) : 1))
         t.querySelector("b")!.textContent = title.split(": ")[0]; (t.querySelector(".g-ct-cap > span > span") as HTMLElement).textContent = title.split(": ")[1] || ""
     }
     const render = () => {
         raf = 0
-        if (!cv.isConnected || !started) return
-        const px = PX(), py = PY(), seen = new Set<string>()
-        const c0 = Math.floor(ox / px) - 1, c1 = Math.ceil((ox + W) / px) + 1
-        for (let c = c0; c <= c1; c++) {
-            const off = (((c % 2) + 2) % 2) * py * 0.5 // staggered columns
-            for (let r = 0; r < ROWS; r++) {
-                const y = G + off + r * py - oy
-                if (y > H + py || y + py < -py) continue
-                const k = c + "," + r
-                seen.add(k)
-                let t = tiles.get(k)
+        if (!pin.isConnected || !started) return
+        const oy = scrollY0() * 0.85 + dragY, py = RH + G, seen = new Set<string>()
+        const r0 = Math.floor((oy - py) / py), r1 = Math.ceil((oy + H) / py)
+        for (let r = r0; r <= r1; r++) {
+            const v = ((r % V) + V) % V, row = rows[v], dir = r % 2 ? 1 : -1
+            const off = ox + dir * drift + row.shift, y = r * py - oy + Math.round(H * 0.12)
+            const p0 = Math.floor((off - row.P) / row.P), p1 = Math.ceil((off + W) / row.P)
+            for (let p = p0; p <= p1; p++) for (let k = 0; k < N; k++) {
+                const x = p * row.P + row.x[k] - off
+                if (x > W || x + row.w[k] < 0) continue
+                const key = r + ":" + p + ":" + k
+                seen.add(key)
+                let t = tiles.get(key)
                 if (!t) {
-                    t = make(); tiles.set(k, t)
-                    if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(c * px - ox + TW / 2 - W / 2, y) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
+                    t = make(); tiles.set(key, t)
+                    if (!still) { t.classList.add("g-new"); const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => tt.classList.remove("g-new"))) }
                     layer.appendChild(t)
-                    const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
                 }
-                fill(t, (((c * 3 + r * 7) % N) + N) % N)
-                t.style.transform = `translate3d(${Math.round(c * px - ox)}px, ${Math.round(y)}px, 0)`
+                fill(t, row.order[k], row.w[k])
+                t.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`
             }
         }
         tiles.forEach((t, k) => { if (!seen.has(k)) { tiles.delete(k); t.remove(); t.classList.remove("g-press"); pool.push(t) } })
-        first = false
     }
     const draw = () => { if (!raf) raf = requestAnimationFrame(render) }
-    // the page first brings the stage to the middle of the screen, then the stage pans; past its ends the page scrolls on
-    const sb = (d: number) => window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior })
-    const pan = (dx: number, dy: number) => {
-        ox += dx
-        const gap = cv.getBoundingClientRect().top - dock()
-        if (dy > 0) {
-            if (gap > 0.5) { const s = Math.min(gap, dy); sb(s); dy -= s }
-            const take = Math.min(dy, maxY() - oy); oy += take; dy -= take
-            if (dy > 0.5) sb(dy)
-        } else if (dy < 0) {
-            if (gap < -0.5) { const s = Math.max(gap, dy); sb(s); dy -= s }
-            const take = Math.max(dy, -oy); oy += take; dy -= take
-            if (dy < -0.5) sb(dy)
-        }
-        if (!cv.classList.contains("g-moved") && Math.abs(ox + Math.round((W - TW) / 2)) + oy > 40) cv.classList.add("g-moved")
-        draw()
+    const moved = () => { if (!cv.classList.contains("g-moved")) cv.classList.add("g-moved") }
+    const pan = (dx: number, dy: number) => { ox += dx; dragY += dy; idle = performance.now(); if (Math.abs(dx) + Math.abs(dy) > 0.5) moved(); draw() }
+    // the rows drift on their own while nobody is touching them
+    let dl = 0, ticking = false
+    const tick = (now: number) => {
+        const dt = dl ? Math.min(64, now - dl) : 16; dl = now
+        if (now - idle > 1600 && !pin.matches(":hover")) { drift += dt * 0.018; draw() }
+        if (started && !still && onScreen()) requestAnimationFrame(tick); else { dl = 0; ticking = false }
     }
+    const onScreen = () => { const r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight }
     const coast = () => {
         cancelAnimationFrame(inert)
         const step = () => { vx *= 0.94; vy *= 0.94; if (Math.abs(vx) < 0.15 && Math.abs(vy) < 0.15) return; pan(vx, vy); inert = requestAnimationFrame(step) }
         inert = requestAnimationFrame(step)
     }
-    cv.addEventListener("wheel", (e) => {
+    // sideways scrolling pans; up and down scrolling stays the page's (it moves the shots while the view is pinned)
+    pin.addEventListener("wheel", (e) => {
         if (e.ctrlKey) return
-        e.preventDefault(); cancelAnimationFrame(inert)
-        let dx = e.deltaX, dy = e.deltaY
-        if (e.deltaMode === 1) { dx *= 16; dy *= 16 }
-        if (e.shiftKey && !dx) { dx = dy; dy = 0 }
-        pan(dx, dy)
+        let dx = e.deltaX; if (e.deltaMode === 1) dx *= 16
+        if (e.shiftKey && !dx) dx = e.deltaY
+        if (Math.abs(dx) > Math.abs(e.deltaY) || e.shiftKey) { e.preventDefault(); cancelAnimationFrame(inert); pan(dx, 0) }
     }, { passive: false })
-    let down: any = null, moved = false
-    cv.addEventListener("pointerdown", (e) => {
+    let down: any = null, dragging = false
+    pin.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return
-        cancelAnimationFrame(inert); vx = vy = 0; moved = false
+        cancelAnimationFrame(inert); vx = vy = 0; dragging = false
         const tile = (e.target as Element).closest<HTMLElement>(".g-ct")
-        down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, tile, hist: [] as number[][] }
+        down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, tile, touch: e.pointerType !== "mouse", hist: [] as number[][] }
         tile?.classList.add("g-press")
-        try { cv.setPointerCapture(e.pointerId) } catch {}
+        if (!down.touch) try { pin.setPointerCapture(e.pointerId) } catch {}
     })
-    cv.addEventListener("pointermove", (e) => {
+    pin.addEventListener("pointermove", (e) => {
+        const r = pin.getBoundingClientRect(); pin.style.setProperty("--g-mx", e.clientX - r.left + "px"); pin.style.setProperty("--g-my", e.clientY - r.top + "px")
         if (!down) return
         const dx = e.clientX - down.lx, dy = e.clientY - down.ly
         down.lx = e.clientX; down.ly = e.clientY
-        if (!moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { moved = true; cv.classList.add("g-drag"); down.tile?.classList.remove("g-press") }
-        if (!moved) return
-        pan(-dx, -dy); down.hist.push([performance.now(), dx, dy]); if (down.hist.length > 8) down.hist.shift()
+        if (!dragging && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { dragging = true; cv.classList.add("g-drag"); down.tile?.classList.remove("g-press") }
+        if (!dragging) return
+        const ddy = down.touch ? 0 : dy // on touch screens up and down is the page's own scroll
+        pan(-dx, -ddy); down.hist.push([performance.now(), dx, ddy]); if (down.hist.length > 8) down.hist.shift()
     })
     const up = (e: PointerEvent) => {
         if (!down) return
         const d = down; down = null
         cv.classList.remove("g-drag"); d.tile?.classList.remove("g-press")
-        if (!moved) { if (d.tile && e.type === "pointerup") { svBuzz(8); shotModal(list, +d.tile.dataset.i!, d.tile.firstElementChild!.getBoundingClientRect()) } return }
+        if (!dragging) { if (d.tile && e.type === "pointerup") { svBuzz(8); shotModal(list, +d.tile.dataset.i!, d.tile.firstElementChild!.getBoundingClientRect()) } return }
         const now = performance.now(), h = d.hist.filter((q: number[]) => now - q[0] < 90)
         if (h.length > 1 && !still) {
             const dt = Math.max(16, now - h[0][0])
@@ -2884,18 +2938,23 @@ function shotStage(): HTMLElement {
             coast()
         }
     }
-    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up)
+    pin.addEventListener("pointerup", up); pin.addEventListener("pointercancel", up)
     cv.addEventListener("keydown", (e) => {
-        const m: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
-        const k = m[e.key]; if (!k) return
-        e.preventDefault(); vx = k[0] * 18; vy = k[1] * 18; coast()
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vx = (e.key === "ArrowLeft" ? -1 : 1) * 18; vy = 0; coast() }
+        else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); vy = (e.key === "ArrowUp" ? -1 : 1) * 18; vx = 0; coast() }
     })
-    // tiles come in once the stage nears the screen
-    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting) && !started) { started = true; size(); draw() } }, { rootMargin: "200px 0px" })
-    io.observe(cv)
-    new ResizeObserver(() => { size(); draw() }).observe(cv)
-    requestAnimationFrame(() => size())
-    return cv
+    onScrollFrame(() => {
+        if (!pin.isConnected) return
+        const r = sec.getBoundingClientRect(), vh = window.innerHeight
+        if (r.top < vh * 0.9 && r.bottom > 0) {
+            if (!started) { started = true; size() }
+            bt.play(); if (r.top < vh * 0.5) bb.play()
+            if (!ticking && !still) { ticking = true; requestAnimationFrame(tick) }
+        } else if (r.top > vh) { bt.reset(); bb.reset() }
+        draw()
+    })
+    new ResizeObserver(() => { size(); draw() }).observe(pin)
+    return pin
 }
 // Batch C: the interlude before the folders ("03 Shelf"). 9 Dec: on the page background, between two cube edges that follow the scroll, and
 // a slow gallery of website shots right under the "Shots" heading.
@@ -2928,7 +2987,7 @@ function setupInterlude() {
         if (si) { si.style.setProperty("padding-left", "0px", "important"); si.style.setProperty("padding-right", "0px", "important") } // a page-wide rule pads every section
         if (sw && it) { const x = Math.round(sw.getBoundingClientRect().left) + "px"; if (it.style.paddingLeft !== x) { it.style.paddingLeft = x; it.style.paddingRight = x } }
     }
-    if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement === sec) { align(); return }
+    if (sec && intro && sec.nextElementSibling === shelf && intro.parentElement?.classList.contains("g-sx-pin")) { align(); return }
     if (!intro) { // 6 Dec: a short introduction before the interlude starts
         intro = document.createElement("div"); intro.className = "g-inter-intro"
         intro.innerHTML = `<p class="g-sec-title">Shots</p><p class="g-inter-sub">Screens we’ve designed and shipped, from dashboards to checkouts.</p><a class="g-inter-all" href="/work#shots">View all shots →</a>`
@@ -2937,14 +2996,13 @@ function setupInterlude() {
     intro.style.paddingLeft = cs.paddingLeft; intro.style.paddingRight = cs.paddingRight; intro.style.maxWidth = shelf.offsetWidth + "px"
     if (!sec) {
         sec = document.createElement("section")
-        sec.className = "g-inter"
-        sec.appendChild(shotStage())
+        sec.className = "g-inter g-sx"
+        sec.appendChild(shotStage(sec))
     }
-    shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-sv")) // 9 Dec: the heading sits right above the rows
+    shelf.before(sec); sec.querySelector(".g-sx-pin")!.appendChild(intro) // 9 Dec: the heading sits right above the rows
     sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove()); align()
     // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
-    spacePanel(sec, true) // 21 Dec: the same space as the studio, playing in as each end comes into view
 }
 // 10 Dec: the contact line is bigger and further from the email; the grid lines fade inside the studio and the interlude.
 function setupExtras() {

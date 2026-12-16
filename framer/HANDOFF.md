@@ -1104,3 +1104,11 @@ Batch A went live with this publish too.
 ## 21 Dec (e) — published 1d9941257 (everything up to 3bf4086). Then: project-row emphasis (uploaded, not yet published)
 - Phones: titles 24px / weight 400; the row in focus shows two shots (one each side, tilted) and its title scales to 0.9, back to 1 as the next row takes over.
 - Desktop: hovering a row scales its title to 0.93 while its two shots pop out; the other rows fade to 0.4.
+
+## 22 Dec — section breaks are the page itself breaking up; Shots view pins (uploaded, not yet published)
+- `breakCubes()` is the one pixel edge: the top band's light cubes (colourway glints), densest on the page side, landing top-to-bottom. No dark cubes anywhere.
+- Studio `spacePanel()`: dark fill fades in across each edge (no hard line) under `breakCubes` at both ends; open 1.35s, close reverses 0.75s.
+- Home Shots (`shotStage(sec)`): `.g-inter.g-sx` is 250vh with a sticky 100vh `.g-sx-pin`. Page scroll moves the shots up while pinned; drag / sideways scroll pan any way;
+  rows repeat forever both ways (7 row variants), odd/even rows drift opposite ways when idle. Cards (padded, rounded) sized from each image's shape (`SV_AR`), 1024px images on desktop.
+  Top/bottom covers: page-tinted blur + `edgeBand()` cubes; heading sits in the top cover. Hover veil with the pointer light is back.
+- More from me: 144px (96px phones) above it.
