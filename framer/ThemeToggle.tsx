@@ -1124,6 +1124,20 @@ html body .g-pill .g-pill-btn[aria-checked="true"] { background: #F4F3EE !import
 html body .g-pill .g-pill-btn[aria-checked="false"] { background: transparent !important; color: rgba(244, 243, 238, .8) !important; }
 html body .g-pill .g-pill-btn[aria-checked="false"]:hover { color: #F4F3EE !important; }
 .g-pill .g-pill-btn:focus-visible { outline-color: #F4F3EE; }
+/* Studio: the page breaks into space (21 Dec). More room under the button, a little narrower, the music tag stays put */
+${N("04 About")} > canvas.g-space, html[data-g-closing] ${N("04 About")} > canvas.g-space { opacity: 1 !important; transition: none !important; }
+html[data-g-about] ${N("04 About")} { margin-top: 120px !important; }
+@media (max-width: 809px) { html[data-g-about] ${N("04 About")} { margin-top: 72px !important; } }
+@media (prefers-reduced-motion: no-preference) {
+  ${N("04 About")} { transition: max-height 0.6s ${EASE}, opacity 0.45s ease, padding 0.6s ${EASE}, margin 0.6s ${EASE}, visibility 0s linear 0s !important; }
+  html:not([data-g-about]) ${N("04 About")} { transition: max-height 0.5s ${EASE}, opacity 0.25s ease, padding 0.5s ${EASE}, margin 0.5s ${EASE}, visibility 0s linear 0.5s !important; }
+}
+html body .g-studio { padding: 0 80px; } @media (max-width: 809px) { html body .g-studio { padding: 0 28px; } }
+html[data-g-about] ${N("01 Hero")} > *:has(${N("Status row")}) { filter: none !important; opacity: 1 !important; }
+html[data-g-about] ${N("01 Hero")} > *:has(${N("Status row")}) > *:not(:has(${N("Status row")})),
+html[data-g-about] ${N("01 Hero")} *:has(> ${N("Status row")}) > *:not(${N("Status row")}) { filter: blur(3px); opacity: .6; }
+html[data-g-about][data-g-fab]:not([data-g-menu]) #g-fab { opacity: .28 !important; transition: opacity .35s ease, transform .45s ${EASE} !important; }
+html[data-g-about][data-g-fab]:not([data-g-menu]) #g-fab:hover, html[data-g-about][data-g-fab] #g-fab:focus-visible { opacity: 1 !important; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1322,7 +1336,7 @@ function renderStudio(): HTMLElement | null {
     // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
     sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove())
-    breakPanel(sec) // 11 Dec: back to a fill (dark green now), and the page breaks up into it
+    spacePanel(sec) // 21 Dec: the page breaks into a darker space with the top band's flickering cubes at each end
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1332,6 +1346,7 @@ function playAboutWords(open: boolean) {
     const st = renderStudio()
     const wash = st && (st as any).__gWash
     wash && wash(open ? 1 : 0)
+    if (open && st) (st as any).__gSpace?.(true)
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1399,6 +1414,7 @@ export function withAboutToggle(Component: any): ComponentType {
                 const root = document.documentElement
                 const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
                 root.setAttribute("data-g-closing", "")
+                const ms = ((sec as any).__gSpace && (sec as any).__gSpace(false)) || 380
                 setTimeout(() => {
                     const before = work ? work.getBoundingClientRect().top : 0
                     root.setAttribute("data-g-snap", "")
@@ -1413,11 +1429,21 @@ export function withAboutToggle(Component: any): ComponentType {
                         }))
                     }
                     requestAnimationFrame(place)
-                }, 380)
+                }, ms)
             }
             window.addEventListener("scroll", onScroll, { passive: true })
             return () => window.removeEventListener("scroll", onScroll)
         }, [open])
+        // 21 Dec: closing runs the pixels in reverse (the page builds itself back), then the section folds away
+        const toggle = () => {
+            if (!open) { setOpen(true); return }
+            const root = document.documentElement
+            if (root.hasAttribute("data-g-closing")) return
+            const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth) as any
+            const ms = (sec && sec.__gSpace && sec.__gSpace(false)) || 0
+            root.setAttribute("data-g-closing", "")
+            setTimeout(() => { setOpen(false); setTimeout(() => root.removeAttribute("data-g-closing"), 520) }, ms)
+        }
         const setRef = (node: HTMLElement | null) => {
             local.current = node
             if (typeof ref === "function") ref(node)
@@ -1425,8 +1451,8 @@ export function withAboutToggle(Component: any): ComponentType {
         }
         return (
             <Component {...props} ref={setRef} role="button" tabIndex={0} aria-expanded={open} aria-controls="about"
-                onClick={(e: any) => { e.preventDefault(); clicked.current = true; setOpen((o) => !o) }}
-                onKeyDown={(e: any) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clicked.current = true; setOpen((o) => !o) } }}
+                onClick={(e: any) => { e.preventDefault(); clicked.current = true; toggle() }}
+                onKeyDown={(e: any) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clicked.current = true; toggle() } }}
                 style={{ ...props.style, cursor: "pointer" }} />
         )
     })
@@ -2084,6 +2110,79 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
     new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] }) // redraw on a theme switch
     size(); onScrollFrame(draw)
     new ResizeObserver(() => { size(); draw() }).observe(host)
+}
+// 21 Dec: the studio opens like the page breaking up into space: a darker fill with a few faint stars, and at its start
+// and end the same flickering cubes as the top of the page. They land row by row as it opens (fill side first) and drop
+// out in reverse as it closes, so the page pixels back together. host.__gSpace(open) runs it; returns the duration (ms).
+const SPACE_FILL = "rgba(5, 5, 6, 0.9)"
+function spacePanel(host: HTMLElement) {
+    if (host.querySelector(":scope > canvas.g-break")) return
+    const c = document.createElement("canvas"); c.className = "g-break g-space"; c.setAttribute("aria-hidden", "true"); host.prepend(c)
+    const ctx = c.getContext("2d")!, still = reduceMotion()
+    let w = 0, h = 0, dpr = 1, cell = 12, E = 192, frame = 0, raf = 0, last = 0
+    let from = 0, to = 0, t0 = 0, dur = 1
+    const size = () => {
+        w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
+        const phone = window.innerWidth < 810; cell = phone ? 8 : 12
+        E = Math.max(0, Math.min((phone ? 14 : 16) * cell, Math.floor(h / 2 / cell) * cell))
+        dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
+    }
+    const prog = (now: number) => (still ? to : from + (to - from) * clamp01((now - t0) / dur))
+    const draw = (now: number) => {
+        if (!w || !h) return 0
+        const p = prog(now), lt = isLight(), P = p * 1.3
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+        if (p <= 0) return p
+        const cols = Math.ceil(w / cell), zr = Math.round(E / cell)
+        // the solid middle
+        ctx.globalAlpha = clamp01(P * 1.4); ctx.fillStyle = SPACE_FILL; ctx.fillRect(0, E, w, Math.max(0, h - 2 * E)); ctx.globalAlpha = 1
+        // stars: sparse, faint, twinkling
+        const sr = Math.floor((h - 2 * E) / cell)
+        for (let y = 0; y < sr; y++) for (let x = 0; x < cols; x++) {
+            if (hash2(x, y, 141) > 0.006) continue
+            const tw = 0.5 + 0.5 * Math.sin(frame * 0.35 + hash2(x, y, 143) * 6.28)
+            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(P - 0.3)).toFixed(3)})`
+            ctx.fillRect(x * cell + cell / 2 - 1, E + y * cell + cell / 2 - 1, hash2(x, y, 145) < 0.2 ? 3 : 2, hash2(x, y, 145) < 0.2 ? 3 : 2)
+        }
+        // the ragged fill edge: dark cubes eating into the page, from the fill outwards
+        for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
+            const t = (y + 1) / zr // 1 next to the fill
+            for (const end of [0, 1]) {
+                const k = end ? 500 : 0
+                if (hash2(x, y + k, 81) > Math.pow(t, 1.4) * 0.97) continue
+                if (P - 0.12 < (1 - t) * 0.8 + hash2(x, y + k, 83) * 0.3) continue
+                ctx.fillStyle = SPACE_FILL
+                ctx.fillRect(x * cell, end ? h - E + (zr - 1 - y) * cell : E - (zr - y) * cell, cell, cell)
+            }
+        }
+        // the top band's flickering cubes over both ends, dense next to the fill
+        const appear = (x: number, y: number, rows: number, top: boolean) => {
+            const t = top ? (y + 1) / rows : 1 - y / rows
+            return clamp01((P - (1 - t) * 0.75 - hash2(x, y + (top ? 0 : 700), 35) * 0.3) / 0.16)
+        }
+        flickerCubes(ctx, w, E, cell, frame, false, 1.25, (x, y, r) => appear(x, y, r, true), lt)
+        ctx.translate(0, h - E); flickerCubes(ctx, w, E, cell, frame, true, 1.25, (x, y, r) => appear(x, y, r, false), lt)
+        return p
+    }
+    const onScreen = () => { const r = c.getBoundingClientRect(); return c.isConnected && r.bottom > 0 && r.top < window.innerHeight }
+    const loop = (now: number) => {
+        raf = 0
+        if (!c.isConnected) return
+        const moving = now - t0 < dur
+        if (now - last > 80) { last = now; frame++; if (onScreen()) draw(now) }
+        if (!still && (moving || (to > 0 && onScreen()))) raf = requestAnimationFrame(loop)
+    }
+    const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
+    ;(host as any).__gSpace = (open: boolean) => {
+        const now = performance.now()
+        from = prog(now); to = open ? 1 : 0; t0 = now; dur = open ? 1300 : 750
+        size(); start(); return still ? 0 : dur
+    }
+    onScrollFrame(() => { if (to > 0 && onScreen()) start() })
+    new MutationObserver(() => draw(performance.now())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] })
+    new ResizeObserver(() => { size(); draw(performance.now()) }).observe(host)
+    size()
 }
 function addDepth(host: HTMLElement) {
     if (host.querySelector(":scope > i.g-depth")) return

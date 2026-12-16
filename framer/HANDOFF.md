@@ -1083,3 +1083,9 @@ Batch A went live with this publish too.
 - Mark stretched x1.35 across (desktop, scrolled, phone); logo box padding trimmed.
 - "Creating" tag hidden; the music tag sits beside the logo box at exactly its height (top/bottom aligned), faded glass at rest, fills light and opens on hover/tap; row drops to 0.75 opacity once scrolled.
 - Theme switch (`.g-pill`): faded glass at rest, active option on light, inactive icon light; hover fills outline + background.
+
+## 21 Dec (b) — Studio opens as the page breaking into space (uploaded, not yet published)
+- `spacePanel()` replaces `breakPanel` for "04 About": darker fill (SPACE_FILL) with faint twinkling stars; both ends get the top band's flickering cubes plus ragged fill cubes. `sec.__gSpace(open)` animates them in (1.3s, fill side first) and out in reverse (0.75s).
+- Closing (button or the auto-close on scroll) now runs the reverse first, then folds the section.
+- 120px (phone 72px) gap above the section when open; `.g-studio` side padding 80px (phone 28px).
+- Hero blur no longer sits on the music tag's ancestors (a filter made the fixed tag move); the FAB drops to 0.28 opacity while the studio is open.
