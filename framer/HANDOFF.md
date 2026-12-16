@@ -1140,3 +1140,7 @@ Batch A went live with this publish too.
 - Work Shots: idle drift, odd/even rows slide opposite ways; pauses 1.5s after a drag.
 - Nav logo is the ginci designs wordmark again (masks off, img darkened on the light box).
 - Music tag hovered/open: glass background, white bars.
+
+## 24 Dec (c): published 65b679cc8
+- Live checks: wordmark logo, solid theme chip, dark tracker chip on the menu, Shots drift and shaped cards. No page errors.
+- Fix uploaded (not published): Work Shots canvas forced to 100vw (it was cut ~40px short on the right on phones).
