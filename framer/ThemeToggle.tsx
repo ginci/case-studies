@@ -1207,6 +1207,29 @@ html[data-ginci-theme="light"] .g-ct-b { background: rgba(244,243,238,.1); borde
 .g-sv-blur.g-b { top: auto; bottom: 0; height: 14%; -webkit-mask: linear-gradient(transparent, #000 80%); mask: linear-gradient(transparent, #000 80%); }
 .g-sv .g-cv-hint { top: auto; bottom: 20px; z-index: 3; }
 .g-all-cta { margin-top: 120px !important; } @media (max-width: 809px) { .g-all-cta { margin-top: 80px !important; } }
+/* 21 Dec: project rows. The title steps back a little while its shots pop out beside it (scroll on phones, hover on desktop);
+   the other rows fade while one is hovered */
+${ROW} ${N("Name")} p { transition: transform .5s ${EASE}, opacity .4s ease; transform-origin: 50% 50%; }
+@media (hover: hover) and (pointer: fine) {
+  ${ROW} { transition: opacity .35s ease !important; }
+  ${N("Work list")}:has(${ROW}:hover) ${ROW}:not(:hover) { opacity: .4; }
+  ${ROW}:hover ${N("Name")} p { transform: scale(.93); }
+}
+@media (hover: none) {
+  ${ROW} ${N("Name")} p { font-size: 24px !important; font-weight: 400 !important; letter-spacing: -0.01em !important; }
+  ${ROW}.g-focus ${N("Name")} p { transform: scale(.9); }
+  ${ROW} { position: relative !important; overflow: visible !important; }
+  ${ROW} ${N("Name")} { position: relative; z-index: 3; }
+  html body ${ROW} .g-pm { position: absolute; inset: 0; z-index: 2; height: auto !important; overflow: visible; display: block; flex: none; order: 0; }
+  html body ${ROW} .g-pm img { position: absolute; top: 50%; width: 116px; margin: 0; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid rgba(244, 243, 238, .22);
+    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, .7); opacity: 0; transition: opacity .35s ease, transform .6s ${EASE}; }
+  html body ${ROW} .g-pm .g-pm-l { left: 8px; transform: translate(-10px, -50%) rotate(0deg) scale(.6); }
+  html body ${ROW} .g-pm .g-pm-r { right: 8px; transform: translate(10px, -50%) rotate(0deg) scale(.6); }
+  html body ${ROW}.g-focus .g-pm img { opacity: 1; }
+  html body ${ROW}.g-focus .g-pm .g-pm-l { transform: translate(0, -78%) rotate(-7deg) scale(1); }
+  html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -22%) rotate(6deg) scale(1); transition-delay: .08s; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) { ${ROW} ${N("Name")} p { transform: none !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -3005,7 +3028,7 @@ function setupPhone() {
     document.querySelectorAll<HTMLElement>('[data-framer-name^="Row / "]:not([data-g-focus])').forEach((row) => {
         row.setAttribute("data-g-focus", "")
         const slug = ((row.getAttribute("href") || "").split(/[?#]/)[0].split("/").filter(Boolean).pop() || "").toLowerCase()
-        if (ROW_POPS[slug] && !row.querySelector(".g-pm")) row.insertAdjacentHTML("beforeend", `<span class="g-pm" aria-hidden="true"><img alt="" decoding="async" src="https://framerusercontent.com/images/${ROW_POPS[slug][0]}?scale-down-to=512"></span>`)
+        if (ROW_POPS[slug] && !row.querySelector(".g-pm")) row.insertAdjacentHTML("beforeend", `<span class="g-pm" aria-hidden="true">${ROW_POPS[slug].map((f, k) => `<img class="g-pm-${k ? "r" : "l"}" alt="" decoding="async" loading="lazy" src="https://framerusercontent.com/images/${f}?scale-down-to=512">`).join("")}</span>`) // 21 Dec: two shots, one each side
         w.__gFocus.observe(row)
     })
 }

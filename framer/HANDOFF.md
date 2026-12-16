@@ -1100,3 +1100,7 @@ Batch A went live with this publish too.
 - Case studies: the next-project hover cubes use shades of the block's "Next accent swatch" colour.
 - Case-study top band: could not reproduce a cut-off at 390/1024/1440/1920 (it spans the viewport); waiting on a screenshot.
 - 21 Dec (d): last fixed teal tones in the pixel palettes (interlude edge cubes, panel glints) now follow the colourway too.
+
+## 21 Dec (e) — published 1d9941257 (everything up to 3bf4086). Then: project-row emphasis (uploaded, not yet published)
+- Phones: titles 24px / weight 400; the row in focus shows two shots (one each side, tilted) and its title scales to 0.9, back to 1 as the next row takes over.
+- Desktop: hovering a row scales its title to 0.93 while its two shots pop out; the other rows fade to 0.4.
