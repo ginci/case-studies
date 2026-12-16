@@ -1089,3 +1089,13 @@ Batch A went live with this publish too.
 - Closing (button or the auto-close on scroll) now runs the reverse first, then folds the section.
 - 120px (phone 72px) gap above the section when open; `.g-studio` side padding 80px (phone 28px).
 - Hero blur no longer sits on the music tag's ancestors (a filter made the fixed tag move); the FAB drops to 0.28 opacity while the studio is open.
+
+## 21 Dec (c) — Home Shots stage, band-identical pixel breaks, project-coloured next hover (uploaded, not yet published)
+- Home: the CTA after the 4 projects reads "View more" (120px / 80px above it).
+- The interlude ("Shots") is rebuilt: `spacePanel(sec, true)` opener/closer play as each end scrolls into view; centred heading + sub, no "View all shots" label;
+  `shotStage()` replaces the marquee rows: staggered columns repeating sideways, 6 rows (8 on phones), pan by drag/wheel/keys; the page docks the stage
+  mid-screen, pans, then hands back at either end. Blur at the stage's top (and a lighter one at the bottom). Tap opens `shotModal()` (prev/next/close, swipe, Esc).
+  `SV_LIST` is a copy of Shots.tsx `REAL` — keep the two in step.
+- `spacePanel` now matches the top band exactly: cube size 12/8, depth 24% of the screen, same landing timing (1.35s) and flicker gain. Studio uses it too.
+- Case studies: the next-project hover cubes use shades of the block's "Next accent swatch" colour.
+- Case-study top band: could not reproduce a cut-off at 390/1024/1440/1920 (it spans the viewport); waiting on a screenshot.

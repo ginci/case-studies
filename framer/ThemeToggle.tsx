@@ -1138,6 +1138,75 @@ html[data-g-about] ${N("01 Hero")} > *:has(${N("Status row")}) > *:not(:has(${N(
 html[data-g-about] ${N("01 Hero")} *:has(> ${N("Status row")}) > *:not(${N("Status row")}) { filter: blur(3px); opacity: .6; }
 html[data-g-about][data-g-fab]:not([data-g-menu]) #g-fab { opacity: .28 !important; transition: opacity .35s ease, transform .45s ${EASE} !important; }
 html[data-g-about][data-g-fab]:not([data-g-menu]) #g-fab:hover, html[data-g-about][data-g-fab] #g-fab:focus-visible { opacity: 1 !important; }
+/* 21 Dec: home Shots stage + preview (same look as the Shots canvas on /work) */
+.g-modal { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 80px 20px 96px; box-sizing: border-box;
+  background: rgba(10,10,9,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: g-mfade .25s ease; }
+@keyframes g-mfade { from { opacity: 0; } }
+.g-modal figure { margin: 0; max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; animation: g-mrise .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes g-mrise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.g-modal img { display: block; max-width: 100%; max-height: calc(100svh - 240px); object-fit: contain; margin: 0 auto; background: #fff; }
+.g-modal figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 400 12px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: #A3A29C; }
+.g-modal figcaption b { font-weight: 400; color: #F4F3EE; margin-right: 12px; }
+.g-modal figcaption a { color: #121211; background: #F4F3EE; padding: 12px 16px; text-decoration: none; white-space: nowrap; }
+.g-mbtn { all: unset; position: fixed; top: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #F4F3EE; border: 1px solid rgba(244,243,238,.25); font: 400 18px/1 "Geist Mono", monospace; }
+.g-mbtn:hover, .g-mbtn:focus-visible { background: #F4F3EE; color: #121211; }
+.g-mx { right: 20px; } /* 19 Dec: close at the top, previous and next at the bottom */
+.g-cv { position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.g-cv.g-drag { cursor: grabbing; }
+.g-cv:focus-visible { box-shadow: inset 0 0 0 2px rgba(244,243,238,.5); }
+.g-ct { position: absolute; left: 0; top: 0; width: var(--tw); height: var(--th); will-change: transform; }
+.g-ct-b { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: rgba(244,243,238,.05); border: 1px solid rgba(244,243,238,.08); box-sizing: border-box;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .6s ease, border-color .3s ease, box-shadow .45s ease; }
+.g-ct img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--p, 50% 20%); transform-origin: var(--p, 50% 20%);
+  transform: scale(var(--z, 1)); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .4s ease; pointer-events: none; -webkit-user-drag: none; }
+.g-ct img:not([data-ok]) { opacity: 0; }
+.g-ct-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; padding: 32px 12px 12px;
+  background: linear-gradient(rgba(10,10,9,0), rgba(10,10,9,.85)); font: 400 10px/1.35 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #C9C8C2;
+  opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.g-ct-cap b { display: block; font-weight: 400; color: #F4F3EE; }
+.g-ct-cap i { font-style: normal; width: 26px; height: 26px; flex: none; display: grid; place-items: center; background: #F4F3EE; color: #121211; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) {
+  .g-cv:not(.g-drag) .g-ct:hover .g-ct-b { transform: translateY(-4px) scale(1.02); border-color: rgba(244,243,238,.24); box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
+  .g-cv:not(.g-drag) .g-ct:hover img { transform: scale(calc(var(--z, 1) * 1.06)); }
+  .g-cv:not(.g-drag) .g-ct:hover .g-ct-cap { opacity: 1; transform: none; }
+}
+@media (hover: none) { .g-ct-cap { opacity: 1; transform: none; padding: 22px 8px 8px; font-size: 9px; } .g-ct-cap i { display: none; } }
+.g-ct.g-press .g-ct-b { transform: scale(.96); transition-duration: .14s; }
+.g-ct.g-new .g-ct-b { opacity: 0; transform: translateY(14px) scale(.94); }
+.g-cv-hint { position: absolute; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 9px 14px; pointer-events: none;
+  background: rgba(18,18,17,.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(244,243,238,.16); color: #F4F3EE;
+  font: 400 10px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.g-cv-hint svg { width: 12px; height: 12px; shape-rendering: crispEdges; animation: g-nudge 1.6s ease-in-out infinite; }
+@keyframes g-nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.g-cv.g-moved .g-cv-hint { opacity: 0; transform: translate(-50%, -8px); }
+html[data-ginci-theme="light"] .g-ct-b { background: rgba(244,243,238,.1); border-color: rgba(244,243,238,.14); }
+/* the preview */
+.g-modal { padding: 64px 16px 100px; background: rgba(10,10,9,.86); }
+.g-modal.g-out { animation: g-mout .22s ease forwards; }
+@keyframes g-mout { to { opacity: 0; } }
+.g-modal figure { width: min(1100px, 100%); max-height: none; animation: none; gap: 16px; touch-action: pan-y; }
+.g-mimg { position: relative; width: 100%; height: min(72vh, calc(100svh - 240px)); }
+.g-mimg img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; background: none; transition: opacity .35s ease; }
+.g-mimg img.g-hi:not([data-ok]) { opacity: 0; }
+.g-mimg.g-l { animation: g-ml .4s cubic-bezier(.2,.7,.2,1); } .g-mimg.g-r { animation: g-mr .4s cubic-bezier(.2,.7,.2,1); }
+@keyframes g-ml { from { opacity: 0; transform: translateX(-36px); } } @keyframes g-mr { from { opacity: 0; transform: translateX(36px); } }
+.g-mbar { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(18,18,17,.8); border: 1px solid rgba(244,243,238,.18); }
+.g-mbar .g-mbtn { position: static; border: 0; background: none; }
+.g-mbar .g-mbtn:active, .g-mx:active { transform: scale(.92); }
+.g-mcount { min-width: 64px; text-align: center; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; color: #A3A29C; }
+.g-mbtn { transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+@media (max-width: 809px) { .g-modal { padding: 64px 12px 96px; } .g-modal figcaption { flex-direction: column; align-items: flex-start; } .g-mimg { height: min(62vh, calc(100svh - 280px)); } }
+@media (prefers-reduced-motion: reduce) { .g-ct-b, .g-ct img, .g-ct-cap { transition: none; } .g-mimg.g-l, .g-mimg.g-r { animation: none; } .g-cv-hint svg { animation: none; } }
+.g-inter-intro { align-items: center !important; text-align: center; }
+.g-inter-intro .g-sec-title { text-align: center; } .g-inter-all { display: none !important; }
+.g-inter { padding: calc(var(--g-e, 216px) + 64px) 0 calc(var(--g-e, 216px) + 24px) !important; gap: 40px !important; }
+@media (max-width: 809px) { .g-inter { padding: calc(var(--g-e, 200px) + 40px) 0 calc(var(--g-e, 200px) + 16px) !important; gap: 28px !important; } }
+.g-sv { position: relative; z-index: 1; width: 100% !important; margin-left: 0 !important; }
+.g-sv-blur { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 26%; pointer-events: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); }
+.g-sv-blur.g-b { top: auto; bottom: 0; height: 14%; -webkit-mask: linear-gradient(transparent, #000 80%); mask: linear-gradient(transparent, #000 80%); }
+.g-sv .g-cv-hint { top: auto; bottom: 20px; z-index: 3; }
+.g-all-cta { margin-top: 120px !important; } @media (max-width: 809px) { .g-all-cta { margin-top: 80px !important; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -2010,7 +2079,9 @@ function setupNextWash() {
     for (const n of Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name^="Next project ("]'))) {
         if ((n as any).__gWash || !n.offsetWidth) continue
         const t = n.querySelector<HTMLElement>('[data-framer-name="Next title"]')
-        const wash = cubeWash(n, 14, () => [t ? t.getBoundingClientRect() : undefined], 0.8)
+        const sw = n.querySelector<HTMLElement>('[data-framer-name="Next accent swatch"]')
+        const tint = () => { const m = sw && getComputedStyle(sw).backgroundColor.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : null }
+        const wash = cubeWash(n, 14, () => [t ? t.getBoundingClientRect() : undefined], 0.8, tint)
         ;(n as any).__gWash = wash
         n.addEventListener("pointerenter", () => wash(1)); n.addEventListener("pointerleave", () => wash(0))
     }
@@ -2115,71 +2186,72 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
 // and end the same flickering cubes as the top of the page. They land row by row as it opens (fill side first) and drop
 // out in reverse as it closes, so the page pixels back together. host.__gSpace(open) runs it; returns the duration (ms).
 const SPACE_FILL = "rgba(5, 5, 6, 0.9)"
-function spacePanel(host: HTMLElement) {
+function spacePanel(host: HTMLElement, auto = false) {
     if (host.querySelector(":scope > canvas.g-break")) return
     const c = document.createElement("canvas"); c.className = "g-break g-space"; c.setAttribute("aria-hidden", "true"); host.prepend(c)
     const ctx = c.getContext("2d")!, still = reduceMotion()
     let w = 0, h = 0, dpr = 1, cell = 12, E = 192, frame = 0, raf = 0, last = 0
-    let from = 0, to = 0, t0 = 0, dur = 1
+    // each end plays on its own (time based, like the top band's cubes landing): t = [from, to, start, duration]
+    const T = [[0, 0, 0, 1], [0, 0, 0, 1]]
     const size = () => {
         w = Math.round(c.getBoundingClientRect().width) || host.clientWidth; h = host.offsetHeight
-        const phone = window.innerWidth < 810; cell = phone ? 8 : 12
-        E = Math.max(0, Math.min((phone ? 14 : 16) * cell, Math.floor(h / 2 / cell) * cell))
+        cell = window.innerWidth < 810 ? 8 : 12 // the top band's cube size
+        const band = Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell) // and its depth
+        E = Math.max(0, Math.min(band, Math.floor(h / 2 / cell) * cell)); host.style.setProperty("--g-e", band + "px")
         dpr = Math.min(2, window.devicePixelRatio || 1); if (h * dpr > 9000) dpr = Math.max(0.75, 9000 / h)
         c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
     }
-    const prog = (now: number) => (still ? to : from + (to - from) * clamp01((now - t0) / dur))
+    const prog = (e: number, now: number) => { const t = T[e]; return still ? t[1] : t[0] + (t[1] - t[0]) * clamp01((now - t[2]) / t[3]) }
+    const play = (e: number, open: boolean, now: number) => { const p = prog(e, now), t = T[e]; if (t[1] === (open ? 1 : 0)) return 0; T[e] = [p, open ? 1 : 0, now, open ? 1350 : 750]; return T[e][3] }
     const draw = (now: number) => {
-        if (!w || !h) return 0
-        const p = prog(now), lt = isLight(), P = p * 1.3
+        if (!w || !h) return
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
-        if (p <= 0) return p
+        const pt = prog(0, now), pb = prog(1, now), lt = isLight()
+        if (pt <= 0 && pb <= 0) return
         const cols = Math.ceil(w / cell), zr = Math.round(E / cell)
-        // the solid middle
-        ctx.globalAlpha = clamp01(P * 1.4); ctx.fillStyle = SPACE_FILL; ctx.fillRect(0, E, w, Math.max(0, h - 2 * E)); ctx.globalAlpha = 1
-        // stars: sparse, faint, twinkling
-        const sr = Math.floor((h - 2 * E) / cell)
-        for (let y = 0; y < sr; y++) for (let x = 0; x < cols; x++) {
+        // the top band's landing: el runs 0..1.35s; a cube lands when el passes its own delay (nearer the fill = sooner)
+        const delay = (x: number, y: number, k: number, rows: number, yd: number) => 0.05 + (yd / rows) * 0.45 + hash2(x, y + k, 35) * 0.55
+        ctx.globalAlpha = clamp01(Math.max(pt, pb) * 2.2); ctx.fillStyle = SPACE_FILL; ctx.fillRect(0, E, w, Math.max(0, h - 2 * E)); ctx.globalAlpha = 1
+        const fp = Math.max(pt, pb), sr = Math.floor((h - 2 * E) / cell)
+        for (let y = 0; y < sr; y++) for (let x = 0; x < cols; x++) { // stars: sparse, faint, twinkling
             if (hash2(x, y, 141) > 0.006) continue
-            const tw = 0.5 + 0.5 * Math.sin(frame * 0.35 + hash2(x, y, 143) * 6.28)
-            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(P - 0.3)).toFixed(3)})`
-            ctx.fillRect(x * cell + cell / 2 - 1, E + y * cell + cell / 2 - 1, hash2(x, y, 145) < 0.2 ? 3 : 2, hash2(x, y, 145) < 0.2 ? 3 : 2)
+            const tw = 0.5 + 0.5 * Math.sin(frame * 0.35 + hash2(x, y, 143) * 6.28), big = hash2(x, y, 145) < 0.2 ? 3 : 2
+            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(fp * 1.6 - 0.4)).toFixed(3)})`
+            ctx.fillRect(x * cell + cell / 2 - 1, E + y * cell + cell / 2 - 1, big, big)
         }
-        // the ragged fill edge: dark cubes eating into the page, from the fill outwards
-        for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) {
-            const t = (y + 1) / zr // 1 next to the fill
-            for (const end of [0, 1]) {
-                const k = end ? 500 : 0
+        for (const end of [0, 1]) {
+            const el = (end ? pb : pt) * 1.35, k = end ? 500 : 0
+            if (el <= 0) continue
+            for (let y = 0; y < zr; y++) for (let x = 0; x < cols; x++) { // the ragged fill edge, dark cubes eating into the page
+                const t = (y + 1) / zr // 1 next to the fill
                 if (hash2(x, y + k, 81) > Math.pow(t, 1.4) * 0.97) continue
-                if (P - 0.12 < (1 - t) * 0.8 + hash2(x, y + k, 83) * 0.3) continue
+                if (el - 0.2 < delay(x, y, k, zr, zr - 1 - y)) continue
                 ctx.fillStyle = SPACE_FILL
                 ctx.fillRect(x * cell, end ? h - E + (zr - 1 - y) * cell : E - (zr - y) * cell, cell, cell)
             }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, end ? h - E : 0)
+            flickerCubes(ctx, w, E, cell, frame, !!end, 1.15, (x, y, rows) => clamp01((el - delay(x, y, end ? 700 : 0, rows, end ? y : rows - 1 - y)) / 0.3), lt)
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
         }
-        // the top band's flickering cubes over both ends, dense next to the fill
-        const appear = (x: number, y: number, rows: number, top: boolean) => {
-            const t = top ? (y + 1) / rows : 1 - y / rows
-            return clamp01((P - (1 - t) * 0.75 - hash2(x, y + (top ? 0 : 700), 35) * 0.3) / 0.16)
-        }
-        flickerCubes(ctx, w, E, cell, frame, false, 1.25, (x, y, r) => appear(x, y, r, true), lt)
-        ctx.translate(0, h - E); flickerCubes(ctx, w, E, cell, frame, true, 1.25, (x, y, r) => appear(x, y, r, false), lt)
-        return p
     }
     const onScreen = () => { const r = c.getBoundingClientRect(); return c.isConnected && r.bottom > 0 && r.top < window.innerHeight }
+    const moving = (now: number) => T.some((t) => now - t[2] < t[3])
     const loop = (now: number) => {
         raf = 0
         if (!c.isConnected) return
-        const moving = now - t0 < dur
-        if (now - last > 80) { last = now; frame++; if (onScreen()) draw(now) }
-        if (!still && (moving || (to > 0 && onScreen()))) raf = requestAnimationFrame(loop)
+        if (now - last > 80 || moving(now)) { if (now - last > 80) { last = now; frame++ } if (onScreen()) draw(now) }
+        if (!still && (moving(now) || ((T[0][1] > 0 || T[1][1] > 0) && onScreen()))) raf = requestAnimationFrame(loop)
     }
     const start = () => { if (!raf) raf = requestAnimationFrame(loop) }
-    ;(host as any).__gSpace = (open: boolean) => {
-        const now = performance.now()
-        from = prog(now); to = open ? 1 : 0; t0 = now; dur = open ? 1300 : 750
-        size(); start(); return still ? 0 : dur
-    }
-    onScrollFrame(() => { if (to > 0 && onScreen()) start() })
+    ;(host as any).__gSpace = (open: boolean) => { const now = performance.now(); size(); const d = Math.max(play(0, open, now), play(1, open, now)); start(); return still ? 0 : d }
+    onScrollFrame(() => {
+        if (auto) { // the opener plays as the section's top comes into view, the closer as its end does; off again once it is out of view below
+            const r = host.getBoundingClientRect(), vh = window.innerHeight, now = performance.now()
+            if (r.top > vh) { T[0] = [0, 0, 0, 1]; T[1] = [0, 0, 0, 1] }
+            else { if (r.top < vh * 0.85) play(0, true, now); if (r.bottom - E < vh * 0.95) play(1, true, now) }
+        }
+        if ((T[0][1] > 0 || T[1][1] > 0) && onScreen()) start()
+    })
     new MutationObserver(() => draw(performance.now())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] })
     new ResizeObserver(() => { size(); draw(performance.now()) }).observe(host)
     size()
@@ -2541,7 +2613,7 @@ function chipAt(el: HTMLElement, on: boolean, x: number, y: number) {
 }
 // The hover style shared with the folders: light cubes coming in from all four edges, square cells of one size on every
 // side, thinning toward the middle; the given areas stay clear. Returns a setter for the target (0 = off, 1 = on).
-function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undefined)[], depth = 1) {
+function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undefined)[], depth = 1, tint?: () => number[] | null) {
     const cv = document.createElement("canvas"); cv.className = "g-inter-px"; cv.setAttribute("aria-hidden", "true"); host.appendChild(cv)
     const ctx = cv.getContext("2d")!
     let P = 0, T = 0, raf = 0
@@ -2563,6 +2635,12 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
             if (keep <= 0) continue
             const local = clamp01((P * 1.35 - d * 1.1 - hash2(x, y, 73) * 0.15) / 0.3)
             if (local <= 0) continue
+            const tc = tint && tint()
+            if (tc) { // 21 Dec: the next-project hover in shades of that project's own colour
+                const q = hash2(x, y, 75), m = q < 0.35 ? 0.45 * (1 - q / 0.35) : 0, dk = q > 0.75 ? 0.45 * ((q - 0.75) / 0.25) : 0
+                const ch = tc.map((v) => Math.round(v + (255 - v) * m - v * dk)).join(", ")
+                ctx.fillStyle = `rgba(${ch}, ${((0.08 + keep * 0.16) * local).toFixed(3)})`
+            } else
             ctx.fillStyle = hash2(x, y, 75) < 0.07 ? gAcc((0.1 * local).toFixed(3)) : `rgba(244, 243, 238, ${((0.02 + keep * 0.05) * local).toFixed(3)})` // as soft as the project rows
             ctx.fillRect(ox + x * cell, oy + y * cell, cell - 1, cell - 1)
         }
@@ -2575,6 +2653,226 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
     }
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!raf) draw() }).observe(host)
     return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
+}
+// 21 Dec: the home page's Shots: a stage you can pan in every direction (drag, wheel, keys), staggered columns of shots
+// repeating sideways, a few rows deep. Scrolling over it first brings the stage to the middle of the screen, then pans,
+// and hands back to the page at the top and bottom. A tap opens the preview with previous/next and close.
+const SVU = (f: string) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024"
+const SV_LIST: any[] = [
+    { kind: "full", title: "Tranzakt: Merchant dashboard", image: SVU("sUb0IXkxt96xuvzMDnzeltlvg.jpg"), link: "/work/tranzakt" },
+    { kind: "full", title: "Dado: Customer app", image: SVU("90RdKRi8w1YxqxkIOyopt2fHVnY.png"), link: "/work/dado" },
+    { kind: "full", title: "9mobile: 9tv streaming", image: SVU("2AW5XUceZ4cW03jczLHSyjz8O8.jpg"), link: "/work/9mobile" },
+    { kind: "full", title: "CreatorScribe: Dashboard", image: SVU("nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"), link: "/work/contentscribe" },
+    { kind: "full", title: "Tranzakt: Account setup", image: SVU("LiTD79BsziN2922axPbvJlrm9hg.png"), link: "/work/tranzakt" },
+    { kind: "full", title: "Dado: Rider app", image: SVU("Jgj6vLsxi3F816ePPrWEi1478.png"), link: "/work/dado" },
+    { kind: "detail", title: "9mobile: Product cards detail", image: SVU("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), pos: "75% 75%", zoom: 2, link: "/work/9mobile" },
+    { kind: "full", title: "NSIA: Agri supply portal", image: SVU("WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"), link: "/work/nsia" },
+    { kind: "full", title: "Dado: Vendor dashboard", image: SVU("ccuXK5INu4NS2xl7BQrORf37M.jpg"), link: "/work/dado" },
+    { kind: "detail", title: "CreatorScribe: Analytics detail", image: SVU("nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"), pos: "85% 35%", zoom: 2, link: "/work/contentscribe" },
+    { kind: "full", title: "9mobile: eShop", image: SVU("qaqYSA0v6rWrFm3whDM00ETYG60.jpg"), link: "/work/9mobile" },
+    { kind: "full", title: "Tranzakt: Payments, web and mobile", image: SVU("4iNP9xHEGRC4z7H1kygjKd9w4.png"), link: "/work/tranzakt" },
+    { kind: "full", title: "Dado: Customer web", image: SVU("FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg"), link: "/work/dado" },
+    { kind: "full", title: "CreatorScribe: Script writer", image: SVU("KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"), link: "/work/contentscribe" },
+    { kind: "detail", title: "Tranzakt: Mobile payments detail", image: SVU("4iNP9xHEGRC4z7H1kygjKd9w4.png"), pos: "80% 50%", zoom: 1.8, link: "/work/tranzakt" },
+    { kind: "full", title: "NSIA: Production reports", image: SVU("Sue7CYR1NyII8KwgHFlPdDU2hg.jpg"), link: "/work/nsia" },
+    { kind: "full", title: "9mobile: Landing", image: SVU("8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg"), link: "/work/9mobile" },
+    { kind: "detail", title: "Dado: Orders table detail", image: SVU("ccuXK5INu4NS2xl7BQrORf37M.jpg"), pos: "80% 70%", zoom: 2.2, link: "/work/dado" },
+    { kind: "full", title: "Dado: Courier landing", image: SVU("1JUBHkRCIiTl1ExMlcCE2tKo.jpg"), link: "/work/dado" },
+    { kind: "full", title: "Tranzakt: Onboarding", image: SVU("5CJ84FaxOwqV29K1y0idR1tYrc.png"), link: "/work/tranzakt" },
+    { kind: "detail", title: "Dado: Customer web hero", image: SVU("FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg"), pos: "35% 40%", zoom: 1.7, link: "/work/dado" },
+    { kind: "full", title: "Dado: Vendor landing", image: SVU("3tEEh8dUGkAAW6llu2F2ljJa4I.jpg"), link: "/work/dado" },
+    { kind: "full", title: "CreatorScribe: Script editor", image: SVU("H989IXkjxr2tnNZ57M39UGBEx4.jpg"), link: "/work/contentscribe" },
+    { kind: "detail", title: "Dado: Menu template detail", image: SVU("JMHkgydHmU8iT23WNjNFNRRTM.jpg"), pos: "30% 45%", zoom: 2, link: "/work/dado" },
+    { kind: "full", title: "Dado: App store screens", image: SVU("7KFhEjG6zs9asL53SlTvhhbPM0s.jpg"), link: "/work/dado" },
+    { kind: "full", title: "NSIA: Supply dashboard", image: SVU("Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg"), link: "/work/nsia" },
+    { kind: "full", title: "CreatorScribe: Video uploads", image: SVU("xCpxKZxRYzRvPRjDhnNaho2vo4g.jpg"), link: "/work/contentscribe" },
+    { kind: "full", title: "Dado: Menu templates", image: SVU("JMHkgydHmU8iT23WNjNFNRRTM.jpg"), link: "/work/dado" },
+    { kind: "detail", title: "CreatorScribe: Landing headline", image: SVU("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), pos: "50% 30%", zoom: 1.8, link: "/work/contentscribe" },
+    { kind: "full", title: "Dado: Order flow", image: SVU("brGtWJzApZXVCSrwMr65LMHAmE.png"), link: "/work/dado" },
+    { kind: "full", title: "CreatorScribe: Landing", image: SVU("8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg"), link: "/work/contentscribe" },
+    // 19 Dec: more from the case studies
+    { kind: "full", title: "Dado: Cart screens", image: SVU("zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg"), link: "/work/dado" },
+    { kind: "detail", title: "NSIA: Portal detail", image: SVU("WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"), pos: "30% 40%", zoom: 1.8, link: "/work/nsia" },
+    { kind: "full", title: "NSIA: Flows overview", image: SVU("p6sJng9fO9n6Lc6llZ2jIAy3as.jpg"), link: "/work/nsia" },
+    { kind: "detail", title: "9mobile: Landing detail", image: SVU("8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg"), pos: "50% 30%", zoom: 1.8, link: "/work/9mobile" },
+    { kind: "detail", title: "Dado: Cart detail", image: SVU("zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg"), pos: "50% 55%", zoom: 2, link: "/work/dado" },
+    { kind: "detail", title: "Tranzakt: Onboarding detail", image: SVU("5CJ84FaxOwqV29K1y0idR1tYrc.png"), pos: "40% 50%", zoom: 1.8, link: "/work/tranzakt" },
+    { kind: "detail", title: "CreatorScribe: Editor detail", image: SVU("H989IXkjxr2tnNZ57M39UGBEx4.jpg"), pos: "60% 40%", zoom: 2, link: "/work/contentscribe" },
+]
+const svBuzz = (ms = 8) => { try { (navigator as any).vibrate?.(ms) } catch {} }
+const svSrc = (s: any, px: number) => String(s.image || "").replace("scale-down-to=1024", "scale-down-to=" + px)
+function shotModal(list: any[], start: number, from: DOMRect | null) {
+    const html = document.documentElement, prev = html.style.overflow
+    const m = document.createElement("div"); m.className = "g-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true")
+    m.innerHTML = `<button class="g-mbtn g-mx" aria-label="Close">×</button><figure><div class="g-mimg"><img alt="" draggable="false"><img class="g-hi" alt="" draggable="false"></div>` +
+        `<figcaption><span><b></b><span></span></span><a>View case study →</a></figcaption></figure>` +
+        `<div class="g-mbar"><button class="g-mbtn" aria-label="Previous shot">←</button><span class="g-mcount" aria-live="polite"></span><button class="g-mbtn" aria-label="Next shot">→</button></div>`
+    const fig = m.querySelector("figure")!, box = m.querySelector<HTMLElement>(".g-mimg")!, [lo, hi] = Array.from(box.querySelectorAll("img"))
+    const cap = m.querySelector("figcaption")!, link = cap.querySelector("a")!, count = m.querySelector(".g-mcount")!
+    let i = start
+    hi.onload = () => hi.setAttribute("data-ok", "")
+    const set = (dir: string) => {
+        const s = list[i], t = String(s.title || "")
+        hi.removeAttribute("data-ok"); lo.src = svSrc(s, 512); hi.src = svSrc(s, 2048); hi.alt = t
+        cap.querySelector("b")!.textContent = t.split(": ")[0]; (cap.querySelector("span > span") as HTMLElement).textContent = t.split(": ")[1] || ""
+        if (s.link) { link.href = s.link; link.style.display = "" } else link.style.display = "none"
+        count.textContent = String(i + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0")
+        m.setAttribute("aria-label", t || "Shot")
+        box.classList.remove("g-l", "g-r"); if (dir) { void box.offsetWidth; box.classList.add("g-" + dir) }
+    }
+    const go = (d: number) => { svBuzz(6); i = (i + d + list.length) % list.length; set(d > 0 ? "r" : "l") }
+    const close = () => {
+        svBuzz(6); window.removeEventListener("keydown", key); m.classList.add("g-out")
+        setTimeout(() => { m.remove(); html.style.overflow = prev }, 220)
+    }
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1) }
+    m.addEventListener("click", (e) => { if (e.target === m) close() })
+    m.querySelector(".g-mx")!.addEventListener("click", close)
+    const bs = m.querySelectorAll(".g-mbar .g-mbtn"); bs[0].addEventListener("click", () => go(-1)); bs[1].addEventListener("click", () => go(1))
+    let sx: number | null = null
+    fig.addEventListener("pointerdown", (e) => { sx = e.clientX })
+    fig.addEventListener("pointerup", (e) => { const x = sx; sx = null; if (x !== null && Math.abs(e.clientX - x) > 50) go(e.clientX < x ? 1 : -1) })
+    set(""); html.style.overflow = "hidden"; document.body.appendChild(m); window.addEventListener("keydown", key)
+    ;(m.querySelector(".g-mx") as HTMLElement).focus({ preventScroll: true })
+    if (from && (fig as any).animate && !reduceMotion()) {
+        const b = box.getBoundingClientRect(), k = Math.min(from.width / b.width, from.height / b.height)
+        fig.animate([{ transform: `translate(${from.left + from.width / 2 - (b.left + b.width / 2)}px, ${from.top + from.height / 2 - (b.top + b.height / 2)}px) scale(${k})`, opacity: 0.4 }, { transform: "none", opacity: 1 }],
+            { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" })
+    }
+}
+function shotStage(): HTMLElement {
+    const list = SV_LIST, N = list.length
+    const cv = document.createElement("div"); cv.className = "g-cv g-sv"; cv.tabIndex = 0; cv.setAttribute("role", "region")
+    cv.setAttribute("aria-label", "Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it.")
+    cv.innerHTML = `<div class="g-cv-in"></div><i class="g-sv-blur" aria-hidden="true"></i><i class="g-sv-blur g-b" aria-hidden="true"></i>` +
+        `<span class="g-cv-hint" aria-hidden="true"><svg viewBox="0 0 12 12"><rect x="0" y="5" width="12" height="2" fill="currentColor"/><rect x="5" y="0" width="2" height="12" fill="currentColor"/></svg>Drag to explore</span>`
+    const layer = cv.querySelector<HTMLElement>(".g-cv-in")!
+    const tiles = new Map<string, HTMLElement>(), pool: HTMLElement[] = [], still = reduceMotion()
+    let ox = 0, oy = 0, vx = 0, vy = 0, W = 0, H = 0, TW = 0, TH = 0, G = 0, ROWS = 5, raf = 0, inert = 0, first = true, started = false
+    const PX = () => TW + G, PY = () => TH + G
+    const maxY = () => Math.max(0, G + ROWS * PY() + PY() * 0.5 - H)
+    const dock = () => Math.max(window.innerWidth < 810 ? 72 : 80, (window.innerHeight - H) / 2)
+    const size = () => {
+        const phone = window.innerWidth < 810, vh = window.innerHeight
+        TW = phone ? 148 : window.innerWidth < 1200 ? 208 : 232; TH = Math.round(TW * 1.25); G = phone ? 10 : 18; ROWS = phone ? 8 : 6
+        H = Math.round(Math.max(360, Math.min(phone ? 600 : 760, vh * (phone ? 0.72 : 0.8)))); W = cv.clientWidth || window.innerWidth
+        cv.style.height = H + "px"; cv.style.setProperty("--tw", TW + "px"); cv.style.setProperty("--th", TH + "px")
+        if (first) ox = -Math.round((W - TW) / 2)
+        oy = Math.min(oy, maxY())
+    }
+    const make = () => {
+        const t = pool.pop(); if (t) return t
+        const d = document.createElement("div"); d.className = "g-ct"
+        d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i aria-hidden="true">↗</i></span></div>`
+        const im = d.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", ""); return d
+    }
+    const fill = (t: HTMLElement, i: number) => {
+        if (t.dataset.i === String(i)) return
+        t.dataset.i = String(i)
+        const s = list[i], im = t.querySelector("img")!, title = String(s.title || "")
+        im.removeAttribute("data-ok"); im.src = svSrc(s, 512)
+        im.style.setProperty("--p", s.pos || (s.kind === "detail" ? "50% 50%" : "50% 18%"))
+        im.style.setProperty("--z", String(s.kind === "detail" ? Math.max(1.2, (s.zoom || 2) * 0.75) : 1))
+        t.querySelector("b")!.textContent = title.split(": ")[0]; (t.querySelector(".g-ct-cap > span > span") as HTMLElement).textContent = title.split(": ")[1] || ""
+    }
+    const render = () => {
+        raf = 0
+        if (!cv.isConnected || !started) return
+        const px = PX(), py = PY(), seen = new Set<string>()
+        const c0 = Math.floor(ox / px) - 1, c1 = Math.ceil((ox + W) / px) + 1
+        for (let c = c0; c <= c1; c++) {
+            const off = (((c % 2) + 2) % 2) * py * 0.5 // staggered columns
+            for (let r = 0; r < ROWS; r++) {
+                const y = G + off + r * py - oy
+                if (y > H + py || y + py < -py) continue
+                const k = c + "," + r
+                seen.add(k)
+                let t = tiles.get(k)
+                if (!t) {
+                    t = make(); tiles.set(k, t)
+                    if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(c * px - ox + TW / 2 - W / 2, y) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
+                    layer.appendChild(t)
+                    const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
+                }
+                fill(t, (((c * 3 + r * 7) % N) + N) % N)
+                t.style.transform = `translate3d(${Math.round(c * px - ox)}px, ${Math.round(y)}px, 0)`
+            }
+        }
+        tiles.forEach((t, k) => { if (!seen.has(k)) { tiles.delete(k); t.remove(); t.classList.remove("g-press"); pool.push(t) } })
+        first = false
+    }
+    const draw = () => { if (!raf) raf = requestAnimationFrame(render) }
+    // the page first brings the stage to the middle of the screen, then the stage pans; past its ends the page scrolls on
+    const sb = (d: number) => window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior })
+    const pan = (dx: number, dy: number) => {
+        ox += dx
+        const gap = cv.getBoundingClientRect().top - dock()
+        if (dy > 0) {
+            if (gap > 0.5) { const s = Math.min(gap, dy); sb(s); dy -= s }
+            const take = Math.min(dy, maxY() - oy); oy += take; dy -= take
+            if (dy > 0.5) sb(dy)
+        } else if (dy < 0) {
+            if (gap < -0.5) { const s = Math.max(gap, dy); sb(s); dy -= s }
+            const take = Math.max(dy, -oy); oy += take; dy -= take
+            if (dy < -0.5) sb(dy)
+        }
+        if (!cv.classList.contains("g-moved") && Math.abs(ox + Math.round((W - TW) / 2)) + oy > 40) cv.classList.add("g-moved")
+        draw()
+    }
+    const coast = () => {
+        cancelAnimationFrame(inert)
+        const step = () => { vx *= 0.94; vy *= 0.94; if (Math.abs(vx) < 0.15 && Math.abs(vy) < 0.15) return; pan(vx, vy); inert = requestAnimationFrame(step) }
+        inert = requestAnimationFrame(step)
+    }
+    cv.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return
+        e.preventDefault(); cancelAnimationFrame(inert)
+        let dx = e.deltaX, dy = e.deltaY
+        if (e.deltaMode === 1) { dx *= 16; dy *= 16 }
+        if (e.shiftKey && !dx) { dx = dy; dy = 0 }
+        pan(dx, dy)
+    }, { passive: false })
+    let down: any = null, moved = false
+    cv.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return
+        cancelAnimationFrame(inert); vx = vy = 0; moved = false
+        const tile = (e.target as Element).closest<HTMLElement>(".g-ct")
+        down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, tile, hist: [] as number[][] }
+        tile?.classList.add("g-press")
+        try { cv.setPointerCapture(e.pointerId) } catch {}
+    })
+    cv.addEventListener("pointermove", (e) => {
+        if (!down) return
+        const dx = e.clientX - down.lx, dy = e.clientY - down.ly
+        down.lx = e.clientX; down.ly = e.clientY
+        if (!moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { moved = true; cv.classList.add("g-drag"); down.tile?.classList.remove("g-press") }
+        if (!moved) return
+        pan(-dx, -dy); down.hist.push([performance.now(), dx, dy]); if (down.hist.length > 8) down.hist.shift()
+    })
+    const up = (e: PointerEvent) => {
+        if (!down) return
+        const d = down; down = null
+        cv.classList.remove("g-drag"); d.tile?.classList.remove("g-press")
+        if (!moved) { if (d.tile && e.type === "pointerup") { svBuzz(8); shotModal(list, +d.tile.dataset.i!, d.tile.firstElementChild!.getBoundingClientRect()) } return }
+        const now = performance.now(), h = d.hist.filter((q: number[]) => now - q[0] < 90)
+        if (h.length > 1 && !still) {
+            const dt = Math.max(16, now - h[0][0])
+            vx = -h.reduce((a: number, q: number[]) => a + q[1], 0) / dt * 16; vy = -h.reduce((a: number, q: number[]) => a + q[2], 0) / dt * 16
+            coast()
+        }
+    }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up)
+    cv.addEventListener("keydown", (e) => {
+        const m: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+        const k = m[e.key]; if (!k) return
+        e.preventDefault(); vx = k[0] * 18; vy = k[1] * 18; coast()
+    })
+    // tiles come in once the stage nears the screen
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting) && !started) { started = true; size(); draw() } }, { rootMargin: "200px 0px" })
+    io.observe(cv)
+    new ResizeObserver(() => { size(); draw() }).observe(cv)
+    requestAnimationFrame(() => size())
+    return cv
 }
 // Batch C: the interlude before the folders ("03 Shelf"). 9 Dec: on the page background, between two cube edges that follow the scroll, and
 // a slow gallery of website shots right under the "Shots" heading.
@@ -2591,7 +2889,7 @@ function setupAllCta() {
     work.querySelectorAll(".g-all-cta").forEach((e) => e.remove())
     const a = document.createElement("a"); a.className = "g-all-cta"; a.href = "/work"
     const home = !!document.querySelector('[data-framer-name="01 Hero"]')
-    if (home) a.innerHTML = `<span>All projects</span><i aria-hidden="true">→</i>`
+    if (home) a.innerHTML = `<span>View more</span><i aria-hidden="true">→</i>`
     else { a.href = "/work#shots"; a.innerHTML = `<span>View shots</span><i aria-hidden="true">→</i>`; a.addEventListener("click", (e) => { e.preventDefault(); location.hash = "shots"; window.scrollTo({ top: 0, behavior: "smooth" }) }) }
     list.after(a)
 }
@@ -2617,28 +2915,13 @@ function setupInterlude() {
     if (!sec) {
         sec = document.createElement("section")
         sec.className = "g-inter"
-        const a = document.createElement("a")
-        a.className = "g-inter-link"; a.href = "/work#shots"; a.setAttribute("aria-label", "View shots: screens we’ve designed and shipped")
-        const imgs = (o: number[]) => o.map((i) => `<img src="${SHOTS[i]}" alt="" loading="lazy" decoding="async" draggable="false">`).join("")
-        const r1 = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4], r2 = [3, 1, 4, 0, 2, 3, 1, 4, 0, 2] // each half outruns a wide screen
-        a.innerHTML = `<div class="g-inter-row" aria-hidden="true">${imgs(r1)}${imgs(r1)}</div><div class="g-inter-row g-r2" aria-hidden="true">${imgs(r2)}${imgs(r2)}</div>` +
-            `<i class="g-inter-veil" aria-hidden="true"></i>` // 7 Dec: dims the shots; on hover a soft light follows the pointer
-        a.addEventListener("pointermove", (e) => { const r = a.getBoundingClientRect(); a.style.setProperty("--g-mx", e.clientX - r.left + "px"); a.style.setProperty("--g-my", e.clientY - r.top + "px") })
-        sec.appendChild(a)
-        const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
-        if (fine) {
-            const wash: ((t: number) => void) | null = null // 5 Dec: no extra cubes on hover, the section has enough
-            const chip = chipEl("g-ichip", `${SHOTS_ICON}View shots<b>→</b>`)
-            a.addEventListener("pointerenter", (e) => { wash && wash(1); chipAt(chip, true, e.clientX, e.clientY) })
-            a.addEventListener("pointermove", (e) => chipAt(chip, true, e.clientX, e.clientY))
-            a.addEventListener("pointerleave", (e) => { wash && wash(0); chipAt(chip, false, e.clientX, e.clientY) })
-        }
+        sec.appendChild(shotStage())
     }
-    shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-inter-link")) // 9 Dec: the heading sits right above the rows
+    shelf.before(sec); sec.insertBefore(intro, sec.querySelector(".g-sv")) // 9 Dec: the heading sits right above the rows
     sec.querySelectorAll(":scope > .g-inter-sh, :scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove()); align()
     // 9 Dec: the start breaks up as it rises through the screen; the end builds up as you reach it
-    breakPanel(sec, DEEP) // 11 Dec: the page breaks into a fill and builds itself back at the end (13 Dec: a darker, distinct space)
+    spacePanel(sec, true) // 21 Dec: the same space as the studio, playing in as each end comes into view
 }
 // 10 Dec: the contact line is bigger and further from the email; the grid lines fade inside the studio and the interlude.
 function setupExtras() {
