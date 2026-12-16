@@ -1148,3 +1148,6 @@ Batch A went live with this publish too.
 ## 25 Dec: phone Shots reworked (uploaded, not published)
 - Home (phones): shotRails() replaces the pinned stage: heading, two native swipe rails (snap, real-shape cards 196/150px tall), "Swipe the rows" + "View all shots" footer; tap opens shotModal. No pinning, no covers.
 - Work Shots tab (phones): two-column grid (second column offset 36px), cards keep shape (landscape capped 1.3), scrolls with the page, tap opens the preview. Desktop keeps the drag canvas.
+
+## 25 Dec (b): published 7f559b170
+- Live at 390px: Home swipe rails (38 cards, no pinned stage) and Work two-column grid (38 cards, canvas hidden); tap opens the preview on both; no page errors.
