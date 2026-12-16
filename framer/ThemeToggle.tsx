@@ -1336,6 +1336,26 @@ html[data-g-status] ${N("Status row")} .g-np:hover, html[data-g-status] ${N("Sta
   background-color: rgba(244, 243, 238, .16) !important; border-color: rgba(244, 243, 238, .5) !important; color: #F4F3EE !important; opacity: 1 !important; }
 html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #F4F3EE !important; }
 html body .g-np.g-np-open .g-np-label, html body .g-np:hover .g-np-label { color: #B5B4AE !important; }
+/* 25 Dec: phone Shots (home): heading, two swipe rails, footer link */
+.g-sxm { display: block !important; padding: 96px 0 72px !important; height: auto !important; }
+.g-sxm-head { padding: 0 20px 24px; } .g-sxm-head .g-inter-sub { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #A3A29C; }
+.g-sxm-rail { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 0 20px; scroll-padding: 0 20px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.g-sxm-rail::-webkit-scrollbar { display: none; }
+.g-sxm-rail + .g-sxm-rail { margin-top: 12px; }
+.g-sxm-card { all: unset; position: relative; flex: none; box-sizing: border-box; scroll-snap-align: start; padding: 6px; border-radius: 12px; overflow: hidden; cursor: pointer;
+  background: rgba(244, 243, 238, .06); border: 1px solid rgba(244, 243, 238, .1); -webkit-tap-highlight-color: transparent; transition: transform .25s ${EASE}; }
+.g-sxm-card:active { transform: scale(.97); }
+.g-sxm-card:focus-visible { outline: 2px solid #F4F3EE; outline-offset: 2px; }
+.g-sxm-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; opacity: 0; transition: opacity .4s ease; }
+.g-sxm-card img[data-ok] { opacity: 1; }
+.g-sxm-cap { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 24px 10px 9px; border-radius: 0 0 8px 8px; background: linear-gradient(rgba(10, 10, 9, 0), rgba(10, 10, 9, .8));
+  font: 400 10px/1.35 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #C9C8C2; text-align: left; }
+.g-sxm-cap b { display: block; font-weight: 400; color: #F4F3EE; }
+.g-sxm-foot { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 0; font: 400 11px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #85847E; }
+html body .g-sgrid-cap, html body .g-sgrid-cap *, html body .g-sxm-cap, html body .g-sxm-cap * { font-size: 9px !important; line-height: 1.35 !important; letter-spacing: .06em !important; font-family: "Geist Mono", ui-monospace, monospace !important; }
+html body .g-sxm-foot, html body .g-sxm-foot * { font-size: 11px !important; }
+html body .g-sxm-foot .g-inter-all { display: inline-block !important; position: static !important; color: #F4F3EE !important; margin: 0 !important; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -3068,11 +3088,44 @@ function setupAllCta() {
     else { a.href = "/work#shots"; a.innerHTML = `<span>View shots</span><i aria-hidden="true">→</i>`; a.addEventListener("click", (e) => { e.preventDefault(); location.hash = "shots"; window.scrollTo({ top: 0, behavior: "smooth" }) }) }
     list.after(a)
 }
+// 25 Dec: phone Shots for the home page: a heading, then two rails of cards in each shot's own shape.
+// Swipe sideways (native scroll with snap), tap to preview. Nothing pins, nothing covers the shots.
+function shotRails() {
+    const list = SV_LIST, N = list.length
+    const sec = document.createElement("section"); sec.className = "g-inter g-sxm"
+    sec.innerHTML = `<div class="g-sxm-head"><p class="g-sec-title">Shots</p><p class="g-inter-sub">Screens we’ve designed and shipped, from dashboards to checkouts.</p></div>`
+    const rows = [Array.from({ length: Math.ceil(N / 2) }, (_, k) => k * 2), Array.from({ length: Math.floor(N / 2) }, (_, k) => k * 2 + 1)]
+    rows.forEach((idx, r) => {
+        const rail = document.createElement("div"); rail.className = "g-sxm-rail"; rail.setAttribute("role", "list")
+        const H = r ? 150 : 196
+        for (const i of idx) {
+            const s = list[i], title = String(s.title || ""), b = document.createElement("button")
+            b.type = "button"; b.className = "g-sxm-card"; b.setAttribute("role", "listitem"); b.setAttribute("aria-label", "Preview " + title)
+            b.style.height = H + "px"; b.style.width = Math.round((H - 12) * svAr(s) + 12) + "px"
+            b.innerHTML = `<img alt="" loading="lazy" decoding="async" draggable="false"><span class="g-sxm-cap"><b></b><span></span></span>`
+            const im = b.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", ""); im.src = svSrc(s, 512)
+            im.style.objectPosition = s.pos || (s.kind === "detail" ? "50% 50%" : "50% 0%")
+            b.querySelector("b")!.textContent = title.split(": ")[0]; (b.querySelector(".g-sxm-cap > span") as HTMLElement).textContent = title.split(": ")[1] || ""
+            b.addEventListener("click", () => { svBuzz(8); shotModal(list, i, b.getBoundingClientRect()) })
+            rail.appendChild(b)
+        }
+        if (r) rail.scrollLeft = 0
+        sec.appendChild(rail)
+    })
+    const foot = document.createElement("div"); foot.className = "g-sxm-foot"
+    foot.innerHTML = `<span aria-hidden="true">Swipe the rows →</span><a class="g-inter-all" href="/work#shots">View all shots →</a>`
+    sec.appendChild(foot)
+    return sec
+}
 function setupInterlude() {
     setupAllCta()
     const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
+    // 25 Dec: phones get their own Shots: two swipe rails, the page scrolls as normal
+    const phone = window.innerWidth < 810
+    if (sec && sec.classList.contains("g-sxm") !== phone) { sec.remove(); sec = null; document.querySelectorAll(".g-inter-intro").forEach((e) => e.remove()) }
+    if (phone) { if (!sec || sec.nextElementSibling !== shelf) { sec?.remove(); shelf.before(shotRails()) } return }
     let intro = document.querySelector<HTMLElement>(".g-inter-intro")
     const align = () => { // 10 Dec: the heading starts where "Featured work" starts
         const sw = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Selected work"]')).find((e) => e.offsetWidth)

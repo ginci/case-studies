@@ -1144,3 +1144,7 @@ Batch A went live with this publish too.
 ## 24 Dec (c): published 65b679cc8
 - Live checks: wordmark logo, solid theme chip, dark tracker chip on the menu, Shots drift and shaped cards. No page errors.
 - Fix uploaded (not published): Work Shots canvas forced to 100vw (it was cut ~40px short on the right on phones).
+
+## 25 Dec: phone Shots reworked (uploaded, not published)
+- Home (phones): shotRails() replaces the pinned stage: heading, two native swipe rails (snap, real-shape cards 196/150px tall), "Swipe the rows" + "View all shots" footer; tap opens shotModal. No pinning, no covers.
+- Work Shots tab (phones): two-column grid (second column offset 36px), cards keep shape (landscape capped 1.3), scrolls with the page, tap opens the preview. Desktop keeps the drag canvas.

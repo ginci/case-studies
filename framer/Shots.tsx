@@ -169,6 +169,21 @@ function Screen({ shot, kind }: { shot: Shot; kind: "phone" | "browser" }) {
 // endless to the sides and downward, with a hard edge at the top under the sticky tabs. A tap opens the shot in a
 // preview that grows out of its card, with previous / next (buttons, swipe, arrow keys) and close.
 const CV_CSS = `
+/* 25 Dec: phone grid */
+.g-cv[hidden] { display: none !important; }
+.g-sgrid { display: flex; gap: 12px; padding: 8px 0 24px; }
+.g-sgrid-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.g-sgrid-col:nth-child(2) { padding-top: 36px; }
+.g-sgrid-card { all: unset; position: relative; display: block; box-sizing: border-box; width: 100%; padding: 5px; border-radius: 12px; overflow: hidden; cursor: pointer;
+  background: rgba(244,243,238,.06); border: 1px solid rgba(244,243,238,.1); -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.g-sgrid-card:active { transform: scale(.97); }
+.g-sgrid-card:focus-visible { outline: 2px solid #F4F3EE; outline-offset: 2px; }
+.g-sgrid-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; opacity: 0; transition: opacity .4s ease; }
+.g-sgrid-card img[data-ok] { opacity: 1; }
+.g-sgrid-cap { position: absolute; left: 5px; right: 5px; bottom: 5px; padding: 20px 8px 8px; border-radius: 0 0 8px 8px; background: linear-gradient(rgba(10,10,9,0), rgba(10,10,9,.8));
+  font: 400 9px/1.35 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #C9C8C2; }
+.g-sgrid-cap b { display: block; font-weight: 400; color: #F4F3EE; }
+
 .g-cv { position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
 .g-cv.g-drag { cursor: grabbing; }
 .g-cv:focus-visible { box-shadow: inset 0 0 0 2px rgba(244,243,238,.5); }
@@ -233,6 +248,9 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
     const [out, setOut] = useState(false)
     const openAt = useRef((i: number, r: DOMRect | null) => {})
     openAt.current = (i, r) => { from.current = r; setDir(""); setOut(false); setOpen(i) }
+    // 25 Dec: phones get a two-column grid that scrolls with the page (the drag canvas is for desktop)
+    const [phone, setPhone] = useState(false)
+    useEffect(() => { const m = () => setPhone(window.innerWidth < 810); m(); window.addEventListener("resize", m); return () => window.removeEventListener("resize", m) }, [])
 
     // the canvas
     useEffect(() => {
@@ -391,7 +409,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
             cv.removeEventListener("wheel", onWheel); window.removeEventListener("scroll", onScroll)
             document.documentElement.removeAttribute("data-g-barstuck")
         }
-    }, [list.length])
+    }, [list.length, phone])
 
     // the preview: keys, scroll lock, and growing out of the card it was opened from
     const go = (d: 1 | -1) => { buzz(6); setDir(d > 0 ? "r" : "l"); setOpen((i) => (i + d + list.length) % list.length) }
@@ -418,7 +436,22 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
     return (
         <div className="g-shots-cv" style={{ ...props.style, height: "auto", width: "100%" }}>
             <style>{CSS + CV_CSS}</style>
-            <div ref={host} className="g-cv" tabIndex={0} role="region" aria-label="Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it.">
+            {phone ? (
+                <div className="g-sgrid">
+                    {[0, 1].map((col) => (
+                        <div key={col} className="g-sgrid-col">
+                            {list.map((x, i) => (i % 2 !== col ? null : (
+                                <button key={i} type="button" className="g-sgrid-card" aria-label={"Preview " + (x.title || "shot")} style={{ aspectRatio: String(Math.min(arOf(x), 1.3)) }}
+                                    onClick={(e) => { buzz(8); openAt.current(i, e.currentTarget.getBoundingClientRect()) }}>
+                                    <img src={srcOf(x, 512)} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: x.pos || "50% 0%" }} onLoad={(e) => e.currentTarget.setAttribute("data-ok", "")} />
+                                    <span className="g-sgrid-cap"><b>{(x.title || "").split(": ")[0]}</b><span>{(x.title || "").split(": ")[1] || ""}</span></span>
+                                </button>
+                            )))}
+                        </div>
+                    ))}
+                </div>
+            ) : null}
+            <div ref={host} className="g-cv" hidden={phone} tabIndex={0} role="region" aria-label="Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it.">
                 <div className="g-cv-in" />
                 <span className="g-cv-hint" aria-hidden="true">
                     <svg viewBox="0 0 12 12"><rect x="0" y="5" width="12" height="2" fill="currentColor" /><rect x="5" y="0" width="2" height="12" fill="currentColor" /></svg>
