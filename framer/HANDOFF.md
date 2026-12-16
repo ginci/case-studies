@@ -1125,3 +1125,9 @@ Batch A went live with this publish too.
 ## 23 Dec: theme chip + music bars (uploaded, not published)
 - Theme button is a solid chip like the other nav buttons; a tap presses it and a ring pulses out.
 - Music tag bars are white at rest (see-through tag) and turn green when opened or hovered.
+
+## 23 Dec (b): menu chip, Work header, Shots canvas (uploaded, not published)
+- Menu: progress grid sits on a dark chip (grey dots, green as you read).
+- Work header: title 48/28px, intro 16/14px in muted grey.
+- Work Shots: cards keep each shot's shape (rows like home), 20/32px gaps, infinite in every direction once docked under the tabs; no edge fades.
+- Home Shots: same 20/32px gaps; on phones no blur over the shots, shallower edges.

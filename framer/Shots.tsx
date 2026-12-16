@@ -219,6 +219,10 @@ html[data-ginci-theme="light"] .g-ct-b { background: rgba(244,243,238,.1); borde
 const buzz = (ms = 8) => { try { (navigator as any).vibrate?.(ms) } catch {} } // haptics where the browser allows it
 const srcOf = (s: Shot, px: number) => (typeof s.image === "string" ? s.image : s.image?.src || "").replace("scale-down-to=1024", "scale-down-to=" + px)
 
+// 23 Dec: cards keep each shot's own shape (same sizes as the home Shots section)
+const SV_AR: Record<string, number> = {"2AW5XUceZ4cW03jczLHSyjz8O8.jpg": 1.91, "LiTD79BsziN2922axPbvJlrm9hg.png": 1.91, "sUb0IXkxt96xuvzMDnzeltlvg.jpg": 1.33, "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg": 1.48, "Jgj6vLsxi3F816ePPrWEi1478.png": 1.76, "WmWqEoyaSYOXAFNLYtLRqjSWk.jpg": 1.91, "ccuXK5INu4NS2xl7BQrORf37M.jpg": 1.92, "4iNP9xHEGRC4z7H1kygjKd9w4.png": 1.91, "qaqYSA0v6rWrFm3whDM00ETYG60.jpg": 1.91, "FL8Wf26qKtJTAKVrgmi1K5fjMI.jpg": 1.52, "KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg": 1.92, "Sue7CYR1NyII8KwgHFlPdDU2hg.jpg": 1.92, "8s5XfYmXbdxeOxZSGOfNU3nTcQ.jpg": 1.91, "90RdKRi8w1YxqxkIOyopt2fHVnY.png": 0.9, "1JUBHkRCIiTl1ExMlcCE2tKo.jpg": 1.52, "5CJ84FaxOwqV29K1y0idR1tYrc.png": 1.91, "3tEEh8dUGkAAW6llu2F2ljJa4I.jpg": 1.52, "H989IXkjxr2tnNZ57M39UGBEx4.jpg": 1.92, "7KFhEjG6zs9asL53SlTvhhbPM0s.jpg": 1.51, "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg": 1.48, "xCpxKZxRYzRvPRjDhnNaho2vo4g.jpg": 1.92, "JMHkgydHmU8iT23WNjNFNRRTM.jpg": 1.52, "8GNsSU8ScTv3U0Na4Wbe4QDi1M.jpg": 1.52, "brGtWJzApZXVCSrwMr65LMHAmE.png": 1.33, "zKZFmDS584nIXPPRQ7SO3G8EQ9A.jpg": 1.92, "p6sJng9fO9n6Lc6llZ2jIAy3as.jpg": 1.91}
+const arOf = (s: any) => { if (s.kind === "detail") return 0.8; const f = String(typeof s.image === "string" ? s.image : s.image?.src || "").split("/").pop()!.split("?")[0]; const a = SV_AR[f] || 1.6; return a < 1.1 ? 0.8 : Math.min(a, 1.78) }
+
 export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) {
     const list: Shot[] = props.shots && props.shots.length ? props.shots : REAL
     const host = useRef<HTMLDivElement | null>(null)
@@ -240,12 +244,17 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         let ox = 0, oy = 0, vx = 0, vy = 0, W = 0, H = 0, TW = 0, TH = 0, G = 0, raf = 0, inert = 0, first = true, alive = true
         const stickTop = () => (window.innerWidth < 810 ? 64 : 72)
         const bar = () => document.querySelector(".g-tabs")?.closest('[data-framer-name="Frame"]') as HTMLElement | null
+        // 23 Dec: rows of one height, each card as wide as its shot; rows go on forever in every direction
+        let RH = 0, P = 0, pre: number[] = [], wd: number[] = []
         const size = () => {
             const phone = window.innerWidth < 810
-            TW = phone ? 148 : window.innerWidth < 1200 ? 208 : 232; TH = Math.round(TW * 1.25); G = phone ? 10 : 18
+            RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 268; G = phone ? 20 : 32; TW = Math.round(RH * 1.4); TH = RH
+            wd = list.map((x) => Math.round(RH * arOf(x))); pre = [0]
+            for (let i = 0; i < 2 * N; i++) pre.push(pre[i] + wd[i % N] + G)
+            P = pre[N]
             H = Math.max(380, window.innerHeight - (phone ? 64 : 72) - 70); W = cv.clientWidth
-            cv.style.height = H + "px"; cv.style.setProperty("--tw", TW + "px"); cv.style.setProperty("--th", TH + "px")
-            if (first) ox = -Math.round((W - TW) / 2)
+            cv.style.height = H + "px"
+            if (first) { ox = -Math.round(W / 2); oy = 0 }
         }
         const make = () => {
             const t = pool.pop()
@@ -267,21 +276,29 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         const render = () => {
             raf = 0
             if (!alive) return
-            const PX = TW + G, PY = TH + G, seen = new Set<string>()
-            const c0 = Math.floor(ox / PX) - 1, c1 = Math.ceil((ox + W) / PX) + 1
-            const r0 = Math.max(0, Math.floor((oy - G) / PY) - 1), r1 = Math.ceil((oy + H) / PY) + 1
-            for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-                const k = c + "," + r
-                seen.add(k)
-                let t = tiles.get(k)
-                if (!t) {
-                    t = make(); tiles.set(k, t)
-                    if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(c * PX - ox + TW / 2 - W / 2, r * PY - oy) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
-                    layer.appendChild(t)
-                    const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
+            const PY = RH + G, seen = new Set<string>()
+            const r0 = Math.floor((oy - G) / PY) - 1, r1 = Math.ceil((oy + H) / PY) + 1
+            for (let r = r0; r <= r1; r++) {
+                const st = (((r * 11) % N) + N) % N, sh = (((r * 173) % P) + P) % P + (r & 1 ? Math.round(TW / 2) : 0)
+                let k = Math.floor((ox + sh) / P) * N - 1
+                for (;;) {
+                    const kk = ((k % N) + N) % N, x = Math.floor(k / N) * P + pre[st + kk] - pre[st] - sh, w = wd[(st + kk) % N]
+                    if (x > ox + W) break
+                    k++
+                    if (x + w < ox) continue
+                    const key = r + "," + (k - 1)
+                    seen.add(key)
+                    let t = tiles.get(key)
+                    if (!t) {
+                        t = make(); tiles.set(key, t)
+                        if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(x - ox + w / 2 - W / 2, r * PY - oy) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
+                        layer.appendChild(t)
+                        const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
+                    }
+                    fill(t, (st + kk) % N)
+                    t.style.width = w + "px"; t.style.height = RH + "px"
+                    t.style.transform = `translate3d(${Math.round(x - ox)}px, ${Math.round(G + r * PY - oy)}px, 0)`
                 }
-                fill(t, (((c + r * 11) % N) + N) % N)
-                t.style.transform = `translate3d(${Math.round(c * PX - ox)}px, ${Math.round(G + r * PY - oy)}px, 0)`
             }
             tiles.forEach((t, k) => { if (!seen.has(k)) { tiles.delete(k); t.remove(); t.classList.remove("g-press"); pool.push(t) } })
             first = false
@@ -290,16 +307,12 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         // moving the view: down past the page first until the canvas sits under the tabs, back up to the page at the top edge
         const pan = (dx: number, dy: number) => {
             ox += dx
-            if (dy > 0) {
-                // how far the page still has to scroll before the tabs stick and the canvas fills the screen below them
-                const b = bar(), gap = Math.max(0, b ? b.getBoundingClientRect().top - stickTop() : cv.getBoundingClientRect().top)
-                if (gap > 0.5) { const s = Math.min(gap, dy); window.scrollBy(0, s); dy -= s }
-                oy += dy
-            } else if (dy < 0) {
-                const take = Math.max(dy, -oy); oy += take; dy -= take
-                if (dy < -0.5) window.scrollBy(0, dy)
-            }
-            if (!cv.classList.contains("g-moved") && Math.abs(ox + Math.round((W - TW) / 2)) + oy > 40) cv.classList.add("g-moved")
+            // 23 Dec: until the canvas sits under the tabs, up and down move the page; once docked, every direction moves the shots (forever)
+            const b = bar(), gap = Math.max(0, b ? b.getBoundingClientRect().top - stickTop() : cv.getBoundingClientRect().top)
+            if (dy > 0 && gap > 0.5) { const s = Math.min(gap, dy); window.scrollBy(0, s); dy -= s }
+            else if (dy < 0 && gap > 0.5) { window.scrollBy(0, dy); dy = 0 }
+            oy += dy
+            if (!cv.classList.contains("g-moved") && Math.abs(ox + Math.round(W / 2)) + Math.abs(oy) > 40) cv.classList.add("g-moved")
             draw()
         }
         const coast = () => {

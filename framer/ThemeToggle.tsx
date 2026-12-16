@@ -1308,12 +1308,30 @@ html body #g-fab .g-fab-l { white-space: nowrap; overflow: visible; }
 /* 23 Dec: on the see-through music tag the bars are white; they turn green when it is opened (tap or hover) */
 html body .g-np:not(.g-np-open):not(:hover):not(:focus-visible) .g-np-bars i { background: #F4F3EE !important; }
 html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #1E8A4A !important; }
-/* Work page Shots: the canvas fades out at every edge instead of a hard cut, so it reads as going on */
-.g-shots-cv .g-cv { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent); mask-composite: intersect; }
+/* 23 Dec: Work page Shots run edge to edge, no fades; cards get a frame and room to breathe */
 .g-shots-cv .g-ct-b { border-radius: 14px; padding: 7px; background: rgba(244, 243, 238, .06); border: 1px solid rgba(244, 243, 238, .1); }
 .g-shots-cv .g-ct img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 9px; }
 .g-shots-cv .g-ct-cap { left: 7px; right: 7px; bottom: 7px; border-radius: 0 0 9px 9px; }
+/* 23 Dec: home Shots on phones: no blur over the shots, shallower edges, just a soft shade behind the heading */
+@media (max-width: 809px) {
+  .g-sx-cover { height: calc(var(--g-e, 216px) * .75); }
+  .g-sx-cover::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(rgba(18, 18, 17, .55), rgba(18, 18, 17, 0)) !important; }
+  .g-sx-cover.g-b::before { background: none !important; }
+}
+/* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
+${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
+${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
+@media (max-width: 809px) {
+  ${N("Work title")} p { font-size: 28px !important; line-height: 1.12 !important; }
+  ${N("Work intro")} p { font-size: 14px !important; line-height: 1.55 !important; }
+}
+/* 23 Dec: the menu's progress grid sits on a dark chip so the tracker reads at a glance */
+html body #g-fab { padding-left: 4px !important; }
+html body #g-fab .g-fab-tg { background: #121211; width: 32px !important; height: 32px; align-self: center; display: flex; }
+#g-fab .g-fab-tg span i { background: rgba(244, 243, 238, .26) !important; }
+#g-fab .g-fab-tg span i.g-on { background: #6FD08C !important; }
+html[data-g-menu] #g-fab .g-fab-tg span i { background: #F4F3EE !important; }
+@media (max-width: 809px) { html body #g-fab .g-fab-tg { width: 28px !important; height: 28px; } }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -2890,7 +2908,7 @@ function shotStage(sec: HTMLElement) {
     let rows: { w: number[]; x: number[]; P: number; shift: number; order: number[] }[] = []
     const layout = () => {
         const phone = window.innerWidth < 810
-        RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 288; G = phone ? 12 : 20
+        RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 288; G = phone ? 20 : 32 // 23 Dec: more room between cards
         rows = []
         for (let v = 0; v < V; v++) {
             const order = Array.from({ length: N }, (_, k) => (k * 5 + v * 11) % N)
