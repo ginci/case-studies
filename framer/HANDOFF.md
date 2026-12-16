@@ -1121,3 +1121,7 @@ Batch A went live with this publish too.
 - Music tag: placeSolo() adds `#g-np-solo` right of the logo on pages without the home Status row.
 - Menu button: the 3×3 grid leads and acts as the scroll tracker (dots fill green as you read), then the section label. No icon, no divider. 40px desktop, 36px phone. "All projects" is now "Projects".
 - Work page Shots canvas fades at all edges (mask) instead of a hard cut.
+
+## 23 Dec: theme chip + music bars (uploaded, not published)
+- Theme button is a solid chip like the other nav buttons; a tap presses it and a ring pulses out.
+- Music tag bars are white at rest (see-through tag) and turn green when opened or hovered.

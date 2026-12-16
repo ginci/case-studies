@@ -1263,6 +1263,14 @@ html body .g-pill.g-pill-one { width: 36px !important; height: 36px !important; 
 .g-pill-one .g-pill-ic { display: grid; place-items: center; animation: g-pill-in .32s cubic-bezier(.2,.7,.2,1); }
 @keyframes g-pill-in { from { transform: rotate(-90deg) scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
 .g-pill-one:focus-visible { outline: 2px solid #F4F3EE; outline-offset: 2px; }
+/* 23 Dec: the theme button is a solid chip like the other nav buttons; a tap presses it and a ring pulses out so the switch is felt */
+html body .g-pill.g-pill-one { background: #F4F3EE !important; border-color: #F4F3EE !important; color: #121211 !important; opacity: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  position: relative; transition: transform .2s ${EASE}, background-color .25s ease !important; }
+html body .g-pill.g-pill-one:hover { background: #FFFFFF !important; }
+html body .g-pill.g-pill-one:active { transform: scale(.9); }
+.g-pill-one .g-pill-ic::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid #F4F3EE; pointer-events: none; animation: g-pill-ring .6s ${EASE} forwards; }
+@keyframes g-pill-ring { from { transform: scale(1); opacity: .9 } to { transform: scale(1.5); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .g-pill-one .g-pill-ic, .g-pill-one .g-pill-ic::after { animation: none; } }
 html body ${N("Nav (fixed)")} ${S("CTA")} { height: 36px !important; min-height: 0 !important; box-sizing: border-box !important; }
 @media (max-width: 809px) {
   html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 19.2px !important; height: 20px !important; -webkit-mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -37.50px -15.70px, -38.15px -15.70px, -36.85px -15.70px, -37.50px -16.35px, -37.50px -15.05px; mask-position: -37.50px -15.70px, -38.15px -15.70px, -36.85px -15.70px, -37.50px -16.35px, -37.50px -15.05px; -webkit-mask-size: 95.3px 50.4px; mask-size: 95.3px 50.4px; }
@@ -1297,6 +1305,9 @@ html body #g-fab .g-fab-l { white-space: nowrap; overflow: visible; }
 @keyframes g-np-bar { 0%,100% { height: 30%; } 50% { height: 100%; } }
 #g-np-solo .g-np-more { opacity: 0; transition: opacity .2s ease; } #g-np-solo.g-np-open .g-np-more { opacity: 1; transition-delay: .12s; }
 @media (prefers-reduced-motion: reduce) { #g-np-solo .g-np-bars i { animation: none; } }
+/* 23 Dec: on the see-through music tag the bars are white; they turn green when it is opened (tap or hover) */
+html body .g-np:not(.g-np-open):not(:hover):not(:focus-visible) .g-np-bars i { background: #F4F3EE !important; }
+html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #1E8A4A !important; }
 /* Work page Shots: the canvas fades out at every edge instead of a hard cut, so it reads as going on */
 .g-shots-cv .g-cv { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent); mask-composite: intersect; }
