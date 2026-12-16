@@ -1309,6 +1309,7 @@ html body #g-fab .g-fab-l { white-space: nowrap; overflow: visible; }
 html body .g-np:not(.g-np-open):not(:hover):not(:focus-visible) .g-np-bars i { background: #F4F3EE !important; }
 html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #1E8A4A !important; }
 /* 23 Dec: Work page Shots run edge to edge, no fades; cards get a frame and room to breathe */
+html body .g-shots-cv .g-cv { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; } /* 24 Dec: a page-wide max-width cut the canvas short on the right */
 .g-shots-cv .g-ct-b { border-radius: 14px; padding: 7px; background: rgba(244, 243, 238, .06); border: 1px solid rgba(244, 243, 238, .1); }
 .g-shots-cv .g-ct img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 9px; }
 .g-shots-cv .g-ct-cap { left: 7px; right: 7px; bottom: 7px; border-radius: 0 0 9px 9px; }
