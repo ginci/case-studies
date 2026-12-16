@@ -1077,3 +1077,9 @@ Batch A went live with this publish too.
 - Email: shows hi@ginciDesign.com everywhere (emailFill swaps any outlook text back); every link still opens ginciDesign@outlook.com.
 - Logo: the mark on phones too (20px tall, 18px scrolled), on the light box; the wordmark rules are gone.
 - Harness for the canvas: scratchpad h/main3.jsx + t3.cjs (stand-in tabs bar; the sticky top must match the phone/desktop value).
+
+## 21 Dec — accent pixels per colourway, wider mark, music beside logo, quieter theme switch (uploaded, not yet published)
+- Accent pixels (band, footer, loader, edges, inter cubes, name shimmer) now take the current colourway (`gAcc()` / `GPAL*` by `data-g-pal`).
+- Mark stretched x1.35 across (desktop, scrolled, phone); logo box padding trimmed.
+- "Creating" tag hidden; the music tag sits beside the logo box at exactly its height (top/bottom aligned), faded glass at rest, fills light and opens on hover/tap; row drops to 0.75 opacity once scrolled.
+- Theme switch (`.g-pill`): faded glass at rest, active option on light, inactive icon light; hover fills outline + background.

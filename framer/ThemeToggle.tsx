@@ -1082,6 +1082,48 @@ html[data-g-closing] ${N("04 About")} > canvas.g-break { opacity: 0 !important; 
 @media (max-width: 809px) { .g-inter { padding: 224px 0 !important; } }
 html[data-g-about] ${N("04 About")} { padding-top: 392px !important; padding-bottom: 360px !important; } /* 13 Dec: more room above the first paragraph */
 @media (max-width: 809px) { html[data-g-about] ${N("04 About")} { padding-top: 216px !important; padding-bottom: 200px !important; } }
+/* ---------- 21 Dec ---------- */
+/* Accent shimmer follows the colourway too */
+html[data-g-pal="1"] [data-g-photo="on"] { background-image: linear-gradient(100deg, #F4F3EE 42%, #BEB4FC 50%, #F4F3EE 58%); }
+html[data-g-pal="2"] [data-g-photo="on"] { background-image: linear-gradient(100deg, #F4F3EE 42%, #ACECA8 50%, #F4F3EE 58%); }
+html[data-g-pal="3"] [data-g-photo="on"] { background-image: linear-gradient(100deg, #F4F3EE 42%, #FCBE9E 50%, #F4F3EE 58%); }
+/* A wider mark (x1.35 across) */
+html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 21px !important; height: 22px !important; -webkit-mask-position: -41.2px -17.2px; -webkit-mask-size: 104.8px 55.5px; mask-position: -41.2px -17.2px; mask-size: 104.8px 55.5px; }
+html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 19.2px !important; height: 20px !important; -webkit-mask-position: -37.5px -15.7px; -webkit-mask-size: 95.3px 50.4px; mask-position: -37.5px -15.7px; mask-size: 95.3px 50.4px; }
+html body ${N("Nav (fixed)")} > :first-child > * { padding: 8px 10px !important; } html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 7px 9px !important; }
+@media (max-width: 809px) {
+  html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 19.2px !important; height: 20px !important; -webkit-mask-position: -37.5px -15.7px; -webkit-mask-size: 95.3px 50.4px; mask-position: -37.5px -15.7px; mask-size: 95.3px 50.4px; }
+  html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 17.3px !important; height: 18px !important; -webkit-mask-position: -33.75px -14.1px; -webkit-mask-size: 85.7px 45.4px; mask-position: -33.75px -14.1px; mask-size: 85.7px 45.4px; }
+  html body ${N("Nav (fixed)")} > :first-child > * { padding: 7px 8px !important; } html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 6px 7px !important; }
+}
+/* No "Creating" tag: the music tag sits beside the logo box, exactly as tall, top and bottom aligned */
+html[data-g-status] ${N("Status row")} > ${N("Status")} { display: none !important; }
+html[data-g-status] ${N("Status row")} { flex-direction: row !important; align-items: stretch !important; transform: translateY(-100%) !important;
+  transition: left .45s ${NAVEASE}, top .45s ${NAVEASE}, opacity .35s ease !important; }
+html[data-g-status] ${N("Status row")} > *, html[data-g-status][data-g-tags] ${N("Status row")} > * { height: var(--g-st-h, 40px) !important; max-height: var(--g-st-h, 40px) !important; min-height: 0 !important;
+  padding: 0 !important; background: transparent !important; border-color: transparent !important; }
+html[data-g-status] ${N("Status row")} .g-np, html[data-g-tags][data-g-status] ${N("Status row")} .g-np { height: var(--g-st-h, 40px) !important; max-height: var(--g-st-h, 40px) !important; min-height: 0 !important;
+  min-width: var(--g-st-h, 40px); padding: 0 calc(var(--g-st-h, 40px) / 2 - 5px) !important; gap: 10px; border-radius: 0;
+  background-color: rgba(244, 243, 238, .08) !important; border: 1px solid rgba(244, 243, 238, .22) !important; color: #F4F3EE !important;
+  backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; opacity: .7;
+  transition: max-width .4s ${EASE}, padding .4s ${EASE}, background-color .25s ease, border-color .25s ease, color .25s ease, opacity .25s ease !important; }
+html[data-g-status] ${N("Status row")} .g-np:not(.g-np-open) { max-width: var(--g-st-h, 40px) !important; }
+html[data-g-status] ${N("Status row")} .g-np * { font-size: 12px !important; color: inherit; }
+html[data-g-status] ${N("Status row")} .g-np .g-np-label { color: #85847E !important; }
+html[data-g-status] ${N("Status row")} .g-np-bars { width: 10px; flex-basis: 10px; height: 13px; gap: 2px; }
+html[data-g-status] ${N("Status row")} .g-np:hover, html[data-g-status] ${N("Status row")} .g-np.g-np-open, html[data-g-status] ${N("Status row")} .g-np:focus-visible {
+  background-color: #F4F3EE !important; border-color: #F4F3EE !important; color: #121211 !important; opacity: 1; }
+/* Scrolled: the music stays, a little quieter */
+html[data-g-scrolled][data-g-status] ${N("Status row")} { opacity: .75; }
+html[data-g-scrolled][data-g-status] ${N("Status row")}:hover, html[data-g-scrolled][data-g-status] ${N("Status row")}:has(.g-np-open) { opacity: 1; }
+/* Theme switch: a secondary action. Faded at rest, the active theme on light; hovering fills the outline and background */
+.g-pill { background: rgba(244, 243, 238, .05); border: 1px solid rgba(244, 243, 238, .16); opacity: .74; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: background-color .25s ease, border-color .25s ease, opacity .25s ease; }
+.g-pill:hover, .g-pill:focus-within { background: rgba(244, 243, 238, .16); border-color: rgba(244, 243, 238, .6); opacity: 1; }
+html body .g-pill .g-pill-btn[aria-checked="true"] { background: #F4F3EE !important; color: #121211 !important; }
+html body .g-pill .g-pill-btn[aria-checked="false"] { background: transparent !important; color: rgba(244, 243, 238, .8) !important; }
+html body .g-pill .g-pill-btn[aria-checked="false"]:hover { color: #F4F3EE !important; }
+.g-pill .g-pill-btn:focus-visible { outline-color: #F4F3EE; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1161,7 +1203,7 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
                 className="g-pill-btn"
                 style={{
                     width: 34, height: 34, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, cursor: "pointer",
-                    border: 0, background: on ? "#121211" : "transparent", color: on ? "#F4F3EE" : "#3A3A37", // 6 Dec: light pill, dark active button; 7 Dec: stronger inactive icon (filled sun)
+                    border: 0, background: on ? "#F4F3EE" : "transparent", color: on ? "#121211" : "rgba(244,243,238,0.8)", // 6 Dec: light pill, dark active button; 7 Dec: stronger inactive icon (filled sun)
                     boxShadow: on ? "0 1px 2px rgba(0,0,0,0.25)" : "none",
                     transition: "background-color 0.2s ease, color 0.2s ease",
                 }}>
@@ -1170,10 +1212,10 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
         )
     }
     return (
-        <div ref={forwardedRef} role="radiogroup" aria-label="Colour theme" data-framer-name="Theme toggle"
+        <div ref={forwardedRef} role="radiogroup" aria-label="Colour theme" data-framer-name="Theme toggle" className="g-pill"
             style={{
                 ...style, width: "auto", height: "auto", display: "flex", alignItems: "center", gap: 2, padding: 2,
-                borderRadius: 999, border: "1px solid rgba(244,243,238,0.5)", background: "#F4F3EE", boxSizing: "border-box",
+                borderRadius: 999, boxSizing: "border-box",
             }}>
             {btn("light", "Light", SUN)}
             {btn("dark", "Dark", MOON)}
@@ -1743,6 +1785,12 @@ const ROW_POPS: Record<string, [string, string]> = { // cover + one screen from 
     "9mobile": ["bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2AW5XUceZ4cW03jczLHSyjz8O8.jpg"], nsia: ["Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "WmWqEoyaSYOXAFNLYtLRqjSWk.jpg"],
     contentscribe: ["nLpgI2OzLSfll9jHtESn8oh4GD8.jpg", "KanrAJCZ7ZGu75PZ4QgR1XhUZQ4.jpg"], mobile: ["IEVLWIBNw0lZAyETdxixXFdNc4A.png", "o7ZxVGCh9YMujU1DGRudt2CA.png"],
 }
+// 21 Dec: the accent pixels follow the current colourway (data-g-pal), not always the first (mint) one.
+const GPAL = [[168, 230, 217], [190, 180, 252], [172, 236, 168], [252, 190, 158]]
+const GPAL_D = [[24, 70, 60], [44, 34, 104], [28, 76, 30], [104, 42, 20]]
+const GPAL_M = [[31, 60, 56], [44, 40, 76], [36, 62, 38], [72, 42, 32]]
+const gPalIx = () => { const h = document.documentElement; if (!h.hasAttribute("data-g-pal")) h.setAttribute("data-g-pal", String(Math.floor(Math.random() * 4))); return (+(h.getAttribute("data-g-pal") || 0) || 0) % 4 }
+const gAcc = (a?: number | string, dark?: boolean) => { const c = (dark ? GPAL_D : GPAL)[gPalIx()]; return a === undefined ? `rgb(${c.join(", ")})` : `rgba(${c.join(", ")}, ${a})` }
 const hash2 = (x: number, y: number, k: number) => { let h = Math.imul(x * 374761393 + y * 668265263 + k * 2246822519, 3266489917); h ^= h >>> 15; h = Math.imul(h, 668265263); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 }
 function setupRows() {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
@@ -1803,7 +1851,7 @@ function setupRows() {
                 const local = Math.min(1, Math.max(0, (P * 1.35 - d * 0.85 - hash2(x, y, 3) * 0.15) / 0.3)) // the wave travels from the corner
                 if (local <= 0) continue
                 const glint = hash2(x, y, 11) < 0.06
-                ctx.fillStyle = glint ? `rgba(168, 230, 217, ${0.1 * local})` : `rgba(244, 243, 238, ${(0.02 + Math.min(keep, 1) * 0.05) * local})`
+                ctx.fillStyle = glint ? gAcc(0.1 * local) : `rgba(244, 243, 238, ${(0.02 + Math.min(keep, 1) * 0.05) * local})`
                 ctx.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1) // 1px seam between cubes
             }
         }
@@ -1959,8 +2007,8 @@ function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell:
         const glint = hash2(x + slot * 17, y, 57) < 0.05 || k < 1 // a mint flash as each cube lands
         const a = (glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))) * gain * k
         // inv: drawn dark so the light theme's page inversion shows them light (19 Dec: the top band)
-        ctx.fillStyle = inv ? (glint ? `rgba(24, 70, 60, ${Math.min(1, a * 2.6).toFixed(3)})` : `rgba(0, 0, 0, ${Math.min(1, a * 5).toFixed(3)})`)
-            : glint ? `rgba(168, 230, 217, ${a.toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+        ctx.fillStyle = inv ? (glint ? gAcc(Math.min(1, a * 2.6).toFixed(3), true) : `rgba(0, 0, 0, ${Math.min(1, a * 5).toFixed(3)})`)
+            : glint ? gAcc(a.toFixed(3)) : `rgba(244, 243, 238, ${a.toFixed(3)})`
         ctx.fillRect(x * cell, off + y * cell, cell - 1, cell - 1)
     }
 }
@@ -1984,7 +2032,7 @@ function onScrollFrame(fn: () => void) {
 // and mint ones, butting up against each other like the blocks of a breaking edge.
 const IPAL = (x: number, y: number) => {
     const h = hash2(x, y, 87)
-    return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? "rgba(31, 60, 56, 0.75)" : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : "rgba(168, 230, 217, 0.22)"
+    return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? `rgba(${GPAL_M[gPalIx()].join(", ")}, 0.75)` : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : gAcc(0.22)
 }
 // 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
 // fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
@@ -2230,7 +2278,7 @@ function bootLogo(): Promise<void> {
                 const k = q.m ? (el - q.t * 0.45) / 0.14 : (el - 0.6 - q.t * 0.25) / 0.2
                 if (k <= 0) continue
                 ctx.globalAlpha = Math.min(1, k)
-                ctx.fillStyle = (q.m ? k < 1 : s < 1 && k < 1) || hash2(q.x, q.y, 73) < 0.04 ? "rgb(168, 230, 217)" : "rgb(244, 243, 238)"
+                ctx.fillStyle = (q.m ? k < 1 : s < 1 && k < 1) || hash2(q.x, q.y, 73) < 0.04 ? gAcc() : "rgb(244, 243, 238)"
                 ctx.fillRect(q.m ? q.x : q.x - (1 - e) * L.dx, q.y, g, g)
             }
             ctx.globalAlpha = 1
@@ -2256,7 +2304,7 @@ function bootLogoOld(): Promise<void> {
                 const k = (el - (q.d ? 0.62 + q.t * 0.36 : q.t * 0.55)) / 0.14 // "ginci" first, then "designs"
                 if (k <= 0) continue
                 ctx.globalAlpha = Math.min(1, k)
-                ctx.fillStyle = k < 1 || hash2(q.x, q.y, 73) < 0.04 ? "rgb(168, 230, 217)" : "rgb(244, 243, 238)"
+                ctx.fillStyle = k < 1 || hash2(q.x, q.y, 73) < 0.04 ? gAcc() : "rgb(244, 243, 238)"
                 ctx.fillRect(q.x, q.y, g, g)
             }
             ctx.globalAlpha = 1
@@ -2416,7 +2464,7 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
             if (keep <= 0) continue
             const local = clamp01((P * 1.35 - d * 1.1 - hash2(x, y, 73) * 0.15) / 0.3)
             if (local <= 0) continue
-            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? `rgba(168, 230, 217, ${(0.1 * local).toFixed(3)})` : `rgba(244, 243, 238, ${((0.02 + keep * 0.05) * local).toFixed(3)})` // as soft as the project rows
+            ctx.fillStyle = hash2(x, y, 75) < 0.07 ? gAcc((0.1 * local).toFixed(3)) : `rgba(244, 243, 238, ${((0.02 + keep * 0.05) * local).toFixed(3)})` // as soft as the project rows
             ctx.fillRect(ox + x * cell, oy + y * cell, cell - 1, cell - 1)
         }
     }
