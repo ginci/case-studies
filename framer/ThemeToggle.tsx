@@ -1356,6 +1356,9 @@ html body .g-np.g-np-open .g-np-label, html body .g-np:hover .g-np-label { color
 html body .g-sgrid-cap, html body .g-sgrid-cap *, html body .g-sxm-cap, html body .g-sxm-cap * { font-size: 9px !important; line-height: 1.35 !important; letter-spacing: .06em !important; font-family: "Geist Mono", ui-monospace, monospace !important; }
 html body .g-sxm-foot, html body .g-sxm-foot * { font-size: 11px !important; }
 html body .g-sxm-foot .g-inter-all { display: inline-block !important; position: static !important; color: #F4F3EE !important; margin: 0 !important; }
+/* 26 Dec: the phone Shots grid runs the full width of the screen, edge to edge */
+html body .g-shots-cv .g-sgrid { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; box-sizing: border-box; padding: 8px 8px 24px !important; gap: 8px !important; }
+html body .g-shots-cv .g-sgrid-col { gap: 8px !important; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }

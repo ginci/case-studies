@@ -1151,3 +1151,6 @@ Batch A went live with this publish too.
 
 ## 25 Dec (b): published 7f559b170
 - Live at 390px: Home swipe rails (38 cards, no pinned stage) and Work two-column grid (38 cards, canvas hidden); tap opens the preview on both; no page errors.
+
+## 26 Dec: Work Shots grid full width on phones (uploaded, not published)
+- .g-sgrid is 100vw, 8px gutters; desktop canvas was already edge to edge.
