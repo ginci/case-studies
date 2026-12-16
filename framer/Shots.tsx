@@ -165,72 +165,263 @@ function Screen({ shot, kind }: { shot: Shot; kind: "phone" | "browser" }) {
     return <Skeleton kind={kind} />
 }
 
+// 20 Dec: the Shots tab is a canvas of uniform cards you pan in every direction (drag, wheel or trackpad, arrow keys),
+// endless to the sides and downward, with a hard edge at the top under the sticky tabs. A tap opens the shot in a
+// preview that grows out of its card, with previous / next (buttons, swipe, arrow keys) and close.
+const CV_CSS = `
+.g-cv { position: relative; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+.g-cv.g-drag { cursor: grabbing; }
+.g-cv:focus-visible { box-shadow: inset 0 0 0 2px rgba(244,243,238,.5); }
+.g-ct { position: absolute; left: 0; top: 0; width: var(--tw); height: var(--th); will-change: transform; }
+.g-ct-b { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: rgba(244,243,238,.05); border: 1px solid rgba(244,243,238,.08); box-sizing: border-box;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .6s ease, border-color .3s ease, box-shadow .45s ease; }
+.g-ct img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--p, 50% 20%); transform-origin: var(--p, 50% 20%);
+  transform: scale(var(--z, 1)); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .4s ease; pointer-events: none; -webkit-user-drag: none; }
+.g-ct img:not([data-ok]) { opacity: 0; }
+.g-ct-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; padding: 32px 12px 12px;
+  background: linear-gradient(rgba(10,10,9,0), rgba(10,10,9,.85)); font: 400 10px/1.35 "Geist Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #C9C8C2;
+  opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.g-ct-cap b { display: block; font-weight: 400; color: #F4F3EE; }
+.g-ct-cap i { font-style: normal; width: 26px; height: 26px; flex: none; display: grid; place-items: center; background: #F4F3EE; color: #121211; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) {
+  .g-cv:not(.g-drag) .g-ct:hover .g-ct-b { transform: translateY(-4px) scale(1.02); border-color: rgba(244,243,238,.24); box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
+  .g-cv:not(.g-drag) .g-ct:hover img { transform: scale(calc(var(--z, 1) * 1.06)); }
+  .g-cv:not(.g-drag) .g-ct:hover .g-ct-cap { opacity: 1; transform: none; }
+}
+@media (hover: none) { .g-ct-cap { opacity: 1; transform: none; padding: 22px 8px 8px; font-size: 9px; } .g-ct-cap i { display: none; } }
+.g-ct.g-press .g-ct-b { transform: scale(.96); transition-duration: .14s; }
+.g-ct.g-new .g-ct-b { opacity: 0; transform: translateY(14px) scale(.94); }
+.g-cv-hint { position: absolute; z-index: 2; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 9px 14px; pointer-events: none;
+  background: rgba(18,18,17,.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(244,243,238,.16); color: #F4F3EE;
+  font: 400 10px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.g-cv-hint svg { width: 12px; height: 12px; shape-rendering: crispEdges; animation: g-nudge 1.6s ease-in-out infinite; }
+@keyframes g-nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.g-cv.g-moved .g-cv-hint { opacity: 0; transform: translate(-50%, -8px); }
+html[data-ginci-theme="light"] .g-ct-b { background: rgba(244,243,238,.1); border-color: rgba(244,243,238,.14); }
+/* the preview */
+.g-modal { padding: 64px 16px 100px; background: rgba(10,10,9,.86); }
+.g-modal.g-out { animation: g-mout .22s ease forwards; }
+@keyframes g-mout { to { opacity: 0; } }
+.g-modal figure { width: min(1100px, 100%); max-height: none; animation: none; gap: 16px; touch-action: pan-y; }
+.g-mimg { position: relative; width: 100%; height: min(72vh, calc(100svh - 240px)); }
+.g-mimg img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; background: none; transition: opacity .35s ease; }
+.g-mimg img.g-hi:not([data-ok]) { opacity: 0; }
+.g-mimg.g-l { animation: g-ml .4s cubic-bezier(.2,.7,.2,1); } .g-mimg.g-r { animation: g-mr .4s cubic-bezier(.2,.7,.2,1); }
+@keyframes g-ml { from { opacity: 0; transform: translateX(-36px); } } @keyframes g-mr { from { opacity: 0; transform: translateX(36px); } }
+.g-mbar { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 4px; background: rgba(18,18,17,.8); border: 1px solid rgba(244,243,238,.18); }
+.g-mbar .g-mbtn { position: static; border: 0; background: none; }
+.g-mbar .g-mbtn:active, .g-mx:active { transform: scale(.92); }
+.g-mcount { min-width: 64px; text-align: center; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; color: #A3A29C; }
+.g-mbtn { transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+@media (max-width: 809px) { .g-modal { padding: 64px 12px 96px; } .g-modal figcaption { flex-direction: column; align-items: flex-start; } .g-mimg { height: min(62vh, calc(100svh - 280px)); } }
+@media (prefers-reduced-motion: reduce) { .g-ct-b, .g-ct img, .g-ct-cap { transition: none; } .g-mimg.g-l, .g-mimg.g-r { animation: none; } .g-cv-hint svg { animation: none; } }
+`
+const buzz = (ms = 8) => { try { (navigator as any).vibrate?.(ms) } catch {} } // haptics where the browser allows it
+const srcOf = (s: Shot, px: number) => (typeof s.image === "string" ? s.image : s.image?.src || "").replace("scale-down-to=1024", "scale-down-to=" + px)
+
 export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) {
-    const list: Shot[] = props.shots && props.shots.length ? props.shots : REAL // 13 Dec: the device listing, with real screens
-    const root = useRef<HTMLDivElement | null>(null)
-    useEffect(() => {
-        const el = root.current
-        if (!el) return
-        const tiles = Array.from(el.querySelectorAll<HTMLElement>(".g-shot"))
-        if (!("IntersectionObserver" in window)) { tiles.forEach((t) => t.classList.add("g-in")); return }
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("g-in"); io.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" })
-        tiles.forEach((t, i) => { t.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(t) })
-        return () => io.disconnect()
-    }, [list.length])
+    const list: Shot[] = props.shots && props.shots.length ? props.shots : REAL
+    const host = useRef<HTMLDivElement | null>(null)
+    const fig = useRef<HTMLElement | null>(null)
+    const from = useRef<DOMRect | null>(null)
     const [open, setOpen] = useState(-1)
+    const [dir, setDir] = useState<"" | "l" | "r">("")
+    const [out, setOut] = useState(false)
+    const openAt = useRef((i: number, r: DOMRect | null) => {})
+    openAt.current = (i, r) => { from.current = r; setDir(""); setOut(false); setOpen(i) }
+
+    // the canvas
+    useEffect(() => {
+        const cv = host.current
+        if (!cv) return
+        const N = list.length, layer = cv.querySelector<HTMLElement>(".g-cv-in")!
+        const tiles = new Map<string, HTMLElement>(), pool: HTMLElement[] = []
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        let ox = 0, oy = 0, vx = 0, vy = 0, W = 0, H = 0, TW = 0, TH = 0, G = 0, raf = 0, inert = 0, first = true, alive = true
+        const stickTop = () => (window.innerWidth < 810 ? 64 : 72)
+        const bar = () => document.querySelector(".g-tabs")?.closest('[data-framer-name="Frame"]') as HTMLElement | null
+        const size = () => {
+            const phone = window.innerWidth < 810
+            TW = phone ? 148 : window.innerWidth < 1200 ? 208 : 232; TH = Math.round(TW * 1.25); G = phone ? 10 : 18
+            H = Math.max(380, window.innerHeight - (phone ? 64 : 72) - 70); W = cv.clientWidth
+            cv.style.height = H + "px"; cv.style.setProperty("--tw", TW + "px"); cv.style.setProperty("--th", TH + "px")
+            if (first) ox = -Math.round((W - TW) / 2)
+        }
+        const make = () => {
+            const t = pool.pop()
+            if (t) return t
+            const d = document.createElement("div"); d.className = "g-ct"
+            d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i aria-hidden="true">↗</i></span></div>`
+            const im = d.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", "")
+            return d
+        }
+        const fill = (t: HTMLElement, i: number) => {
+            if (t.dataset.i === String(i)) return
+            t.dataset.i = String(i)
+            const s = list[i], im = t.querySelector("img")!, title = s.title || ""
+            im.removeAttribute("data-ok"); im.src = srcOf(s, 512)
+            im.style.setProperty("--p", s.pos || ((s.kind as any) === "detail" ? "50% 50%" : "50% 18%"))
+            im.style.setProperty("--z", String((s.kind as any) === "detail" ? Math.max(1.2, (s.zoom || 2) * 0.75) : 1))
+            t.querySelector("b")!.textContent = title.split(": ")[0]; (t.querySelector(".g-ct-cap > span > span") as HTMLElement).textContent = title.split(": ")[1] || ""
+        }
+        const render = () => {
+            raf = 0
+            if (!alive) return
+            const PX = TW + G, PY = TH + G, seen = new Set<string>()
+            const c0 = Math.floor(ox / PX) - 1, c1 = Math.ceil((ox + W) / PX) + 1
+            const r0 = Math.max(0, Math.floor((oy - G) / PY) - 1), r1 = Math.ceil((oy + H) / PY) + 1
+            for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+                const k = c + "," + r
+                seen.add(k)
+                let t = tiles.get(k)
+                if (!t) {
+                    t = make(); tiles.set(k, t)
+                    if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(c * PX - ox + TW / 2 - W / 2, r * PY - oy) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
+                    layer.appendChild(t)
+                    const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
+                }
+                fill(t, (((c + r * 11) % N) + N) % N)
+                t.style.transform = `translate3d(${Math.round(c * PX - ox)}px, ${Math.round(G + r * PY - oy)}px, 0)`
+            }
+            tiles.forEach((t, k) => { if (!seen.has(k)) { tiles.delete(k); t.remove(); t.classList.remove("g-press"); pool.push(t) } })
+            first = false
+        }
+        const draw = () => { if (!raf) raf = requestAnimationFrame(render) }
+        // moving the view: down past the page first until the canvas sits under the tabs, back up to the page at the top edge
+        const pan = (dx: number, dy: number) => {
+            ox += dx
+            if (dy > 0) {
+                // how far the page still has to scroll before the tabs stick and the canvas fills the screen below them
+                const b = bar(), gap = Math.max(0, b ? b.getBoundingClientRect().top - stickTop() : cv.getBoundingClientRect().top)
+                if (gap > 0.5) { const s = Math.min(gap, dy); window.scrollBy(0, s); dy -= s }
+                oy += dy
+            } else if (dy < 0) {
+                const take = Math.max(dy, -oy); oy += take; dy -= take
+                if (dy < -0.5) window.scrollBy(0, dy)
+            }
+            if (!cv.classList.contains("g-moved") && Math.abs(ox + Math.round((W - TW) / 2)) + oy > 40) cv.classList.add("g-moved")
+            draw()
+        }
+        const coast = () => {
+            cancelAnimationFrame(inert)
+            const step = () => {
+                vx *= 0.94; vy *= 0.94
+                if (Math.abs(vx) < 0.15 && Math.abs(vy) < 0.15) return
+                pan(vx, vy); inert = requestAnimationFrame(step)
+            }
+            inert = requestAnimationFrame(step)
+        }
+        const onWheel = (e: WheelEvent) => {
+            if (e.ctrlKey) return // pinch zoom stays the browser's
+            e.preventDefault(); cancelAnimationFrame(inert)
+            let dx = e.deltaX, dy = e.deltaY
+            if (e.deltaMode === 1) { dx *= 16; dy *= 16 }
+            if (e.shiftKey && !dx) { dx = dy; dy = 0 }
+            pan(dx, dy)
+        }
+        let down: { x: number; y: number; lx: number; ly: number; tile: HTMLElement | null; hist: [number, number, number][] } | null = null, moved = false
+        const onDown = (e: PointerEvent) => {
+            if (e.button !== 0) return
+            cancelAnimationFrame(inert); vx = vy = 0; moved = false
+            const tile = (e.target as Element).closest<HTMLElement>(".g-ct")
+            down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, tile, hist: [] }
+            tile?.classList.add("g-press")
+            try { cv.setPointerCapture(e.pointerId) } catch {}
+        }
+        const onMove = (e: PointerEvent) => {
+            if (!down) return
+            const dx = e.clientX - down.lx, dy = e.clientY - down.ly
+            down.lx = e.clientX; down.ly = e.clientY
+            if (!moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { moved = true; cv.classList.add("g-drag"); down.tile?.classList.remove("g-press") }
+            if (!moved) return
+            pan(-dx, -dy); down.hist.push([performance.now(), dx, dy]); if (down.hist.length > 8) down.hist.shift()
+        }
+        const onUp = (e: PointerEvent) => {
+            if (!down) return
+            const d = down; down = null
+            cv.classList.remove("g-drag"); d.tile?.classList.remove("g-press")
+            if (!moved) {
+                if (d.tile && e.type === "pointerup") { buzz(8); openAt.current(+d.tile.dataset.i!, d.tile.firstElementChild!.getBoundingClientRect()) }
+                return
+            }
+            const now = performance.now(), h = d.hist.filter((q) => now - q[0] < 90)
+            if (h.length > 1 && !still) {
+                const dt = Math.max(16, now - h[0][0])
+                vx = -h.reduce((a, q) => a + q[1], 0) / dt * 16; vy = -h.reduce((a, q) => a + q[2], 0) / dt * 16
+                coast()
+            }
+        }
+        const onKey = (e: KeyboardEvent) => {
+            const m: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+            const k = m[e.key]
+            if (!k) return
+            e.preventDefault(); vx = k[0] * 18; vy = k[1] * 18; coast()
+        }
+        const onScroll = () => { const b = bar(); document.documentElement.toggleAttribute("data-g-barstuck", !!b && b.getBoundingClientRect().top <= stickTop() + 0.5) }
+        size(); render(); onScroll()
+        cv.addEventListener("wheel", onWheel, { passive: false })
+        cv.addEventListener("pointerdown", onDown); cv.addEventListener("pointermove", onMove)
+        cv.addEventListener("pointerup", onUp); cv.addEventListener("pointercancel", onUp); cv.addEventListener("keydown", onKey)
+        window.addEventListener("scroll", onScroll, { passive: true })
+        const ro = new ResizeObserver(() => { size(); draw() }); ro.observe(cv)
+        return () => {
+            alive = false; ro.disconnect(); cancelAnimationFrame(inert); cancelAnimationFrame(raf)
+            cv.removeEventListener("wheel", onWheel); window.removeEventListener("scroll", onScroll)
+            document.documentElement.removeAttribute("data-g-barstuck")
+        }
+    }, [list.length])
+
+    // the preview: keys, scroll lock, and growing out of the card it was opened from
+    const go = (d: 1 | -1) => { buzz(6); setDir(d > 0 ? "r" : "l"); setOpen((i) => (i + d + list.length) % list.length) }
+    const close = () => { buzz(6); setOut(true); setTimeout(() => { setOut(false); setOpen(-1) }, 220) }
     useEffect(() => {
         if (open < 0) return
         const html = document.documentElement, prev = html.style.overflow
         html.style.overflow = "hidden"
-        const key = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setOpen(-1)
-            else if (e.key === "ArrowRight") setOpen((i) => (i + 1) % list.length)
-            else if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + list.length) % list.length)
-        }
+        const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1) }
         window.addEventListener("keydown", key)
         return () => { html.style.overflow = prev; window.removeEventListener("keydown", key) }
-    }, [open, list.length])
-    const pick = (i: number) => (e: any) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setOpen(i) }
+    }, [open >= 0, list.length])
+    useEffect(() => {
+        const r = from.current, f = fig.current
+        if (open < 0 || !r || !f || !f.animate) return
+        from.current = null
+        const box = f.querySelector(".g-mimg")!.getBoundingClientRect()
+        const s = Math.min(r.width / box.width, r.height / box.height)
+        f.animate([{ transform: `translate(${r.left + r.width / 2 - (box.left + box.width / 2)}px, ${r.top + r.height / 2 - (box.top + box.height / 2)}px) scale(${s})`, opacity: 0.4 }, { transform: "none", opacity: 1 }],
+            { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" })
+    }, [open])
+    const swipe = useRef<number | null>(null)
     const cur = open >= 0 ? list[open] : null
-    const curImg = cur ? (typeof cur.image === "string" ? cur.image : cur.image?.src || "").replace("scale-down-to=1024", "scale-down-to=2048") : ""
     return (
-        <div ref={root} className="g-shots" style={{ ...props.style, height: "auto" }}>
-            {cur && typeof document !== "undefined" && createPortal( // 19 Dec: on the body, so no transformed parent traps it
-                <div className="g-modal" role="dialog" aria-modal="true" aria-label={cur.title || "Shot"} onClick={(e) => { if (e.target === e.currentTarget) setOpen(-1) }}>
-                    <button className="g-mbtn g-mp" aria-label="Previous shot" onClick={() => setOpen((open - 1 + list.length) % list.length)}>←</button>
-                    <button className="g-mbtn g-mn" aria-label="Next shot" onClick={() => setOpen((open + 1) % list.length)}>→</button>
-                    <button className="g-mbtn g-mx" aria-label="Close" autoFocus onClick={() => setOpen(-1)}>×</button>
-                    <figure>
-                        {curImg && <img src={curImg} alt={cur.title || ""} />}
+        <div className="g-shots-cv" style={{ ...props.style, height: "auto", width: "100%" }}>
+            <style>{CSS + CV_CSS}</style>
+            <div ref={host} className="g-cv" tabIndex={0} role="region" aria-label="Shots. Drag, scroll or use the arrow keys to explore; select a shot to preview it.">
+                <div className="g-cv-in" />
+                <span className="g-cv-hint" aria-hidden="true">
+                    <svg viewBox="0 0 12 12"><rect x="0" y="5" width="12" height="2" fill="currentColor" /><rect x="5" y="0" width="2" height="12" fill="currentColor" /></svg>
+                    Drag to explore
+                </span>
+            </div>
+            {cur && typeof document !== "undefined" && createPortal(
+                <div className={"g-modal" + (out ? " g-out" : "")} role="dialog" aria-modal="true" aria-label={cur.title || "Shot"} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+                    <button className="g-mbtn g-mx" aria-label="Close" autoFocus onClick={close}>×</button>
+                    <figure ref={fig as any}
+                        onPointerDown={(e) => { swipe.current = e.clientX }}
+                        onPointerUp={(e) => { const x = swipe.current; swipe.current = null; if (x !== null && Math.abs(e.clientX - x) > 50) go(e.clientX < x ? 1 : -1) }}>
+                        <div key={open} className={"g-mimg" + (dir ? " g-" + dir : "")}>
+                            <img src={srcOf(cur, 512)} alt="" draggable={false} />
+                            <img className="g-hi" src={srcOf(cur, 2048)} alt={cur.title || ""} draggable={false} onLoad={(e) => e.currentTarget.setAttribute("data-ok", "")} />
+                        </div>
                         <figcaption><span><b>{(cur.title || "").split(": ")[0]}</b>{(cur.title || "").split(": ")[1] || ""}</span>{cur.link && <a href={cur.link}>View case study →</a>}</figcaption>
                     </figure>
+                    <div className="g-mbar">
+                        <button className="g-mbtn" aria-label="Previous shot" onClick={() => go(-1)}>←</button>
+                        <span className="g-mcount" aria-live="polite">{String(open + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}</span>
+                        <button className="g-mbtn" aria-label="Next shot" onClick={() => go(1)}>→</button>
+                    </div>
                 </div>, document.body
             )}
-            <style>{CSS}</style>
-            {list.map((s, i) => {
-                const full = (s.kind as any) === "full" // already a finished mockup: shown as it is, no device frame
-                const detail = (s.kind as any) === "detail" // a close-up of part of a screen
-                const cap = s.title && <span className="g-cap"><b>{s.title.split(": ")[0]}</b><span>{s.title.split(": ")[1] || ""}</span></span>
-                const src = typeof s.image === "string" ? s.image : s.image?.src
-                if (detail) return <a key={i} className="g-shot g-detail" href={s.link || "#"} onClick={pick(i)} aria-label={"Preview " + (s.title || "shot")}><div className="g-fr"><img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: s.pos, transformOrigin: s.pos, ["--z" as any]: s.zoom || 2 }} /></div>{cap}</a>
-                if (full) return <a key={i} className="g-shot g-full" href={s.link || "#"} onClick={pick(i)} aria-label={"Preview " + (s.title || "shot")}><div className="g-fr"><img src={src} alt="" loading="lazy" decoding="async" onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight / im.naturalWidth > 0.85) im.closest(".g-shot")?.classList.add("g-tall") }} /></div>{cap}</a>
-                const kind = s.kind === "browser" ? "browser" : "phone"
-                const placeholder = !s.video && !s.image
-                const Tag: any = s.link ? "a" : "div"
-                return (
-                    full ? <Tag key={i} className="g-shot g-full" href={s.link || undefined} aria-label={s.title || undefined}><Screen shot={s} kind="browser" />{s.title && <span className="g-cap"><b>{s.title.split(": ")[0]}</b><span>{s.title.split(": ")[1] || ""}</span></span>}</Tag> :
-                    <Tag key={i} className="g-shot" data-kind={kind} href={s.link || undefined} aria-label={s.title || undefined}>
-                        {placeholder && <span className="g-label">{s.title || `Shot ${String(i + 1).padStart(2, "0")}`} · placeholder</span>}
-                        <div className="g-dev"><div className="g-float" style={{ animationDelay: `${-i * 1.3}s` }}>
-                            {kind === "phone" ? (
-                                <div className="g-phone"><span className="g-island" /><div className="g-scr"><Screen shot={s} kind="phone" /></div></div>
-                            ) : (
-                                <div className="g-browser"><div className="g-bar"><i /><i /><i /><b /></div><div className="g-scr"><Screen shot={s} kind="browser" /></div></div>
-                            )}
-                        </div></div>
-                    </Tag>
-                )
-            })}
         </div>
     )
 }

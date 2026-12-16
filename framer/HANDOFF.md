@@ -1070,3 +1070,10 @@ Batch A went live with this publish too.
 - Shots section: the veil is re-inverted in the light theme so it stays dark (was a white wash); the hover light is wider (--g-r 820px, clear core 38%).
 - 19 Dec (4): light theme top cubes are light (white, mint glints) like the studio/Shots edges: flickerCubes takes an `inv` flag and draws dark cubes that the page inversion turns light.
 - 19 Dec (5): published c6713af7c (whole batch), republished as f2dad4c2e without the fix by mistake. Follow-up fix uploaded, NOT yet published: the page-switch cover (setupBoot click handler) skips `.g-shot` links, which open the preview instead (live, a shot tap ran the pixel cover over the preview).
+
+## 20 Dec — Shots canvas, email text, mark on phones (uploaded, not yet published; also holds the 19 Dec shot-tap fix)
+- Shots tab (Shots.tsx): a canvas of uniform 4:5 cards (232px desktop, 208 tablet, 148 phone), endless left/right and down, hard top edge. Drag (with momentum), wheel/trackpad (shift+wheel = sideways), arrow keys. Scrolling down over it first scrolls the page until the tabs stick, then pans; panning up past the top hands back to the page. Cards: hover lift + zoom + caption (phones: caption always on), press scale, staggered entrance, "Drag to explore" hint until the first move. Tap → preview grows out of the card (WAAPI), prev/next in a bottom bar with a counter, swipe, arrow keys, Esc/close fades out. navigator.vibrate ticks on open/next/close and tab switch.
+- WorkTabs.tsx (now in upload.mjs): on the Shots tab the tab row is sticky (top 72px, 64px phones) with a glass band once stuck (`html[data-g-barstuck]`, set by Shots). The tab-in animation no longer leaves a transform behind.
+- Email: shows hi@ginciDesign.com everywhere (emailFill swaps any outlook text back); every link still opens ginciDesign@outlook.com.
+- Logo: the mark on phones too (20px tall, 18px scrolled), on the light box; the wordmark rules are gone.
+- Harness for the canvas: scratchpad h/main3.jsx + t3.cjs (stand-in tabs bar; the sticky top must match the phone/desktop value).

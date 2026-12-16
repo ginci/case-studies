@@ -1021,11 +1021,9 @@ html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 7px
 ${NEXT} > canvas.g-inter-px { left: 0 !important; right: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
 /* ---------- 18 Dec: phones ---------- */
 @media (max-width: 809px) {
-  /* the wordmark again on phones, a touch larger than the canvas size */
-  html ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 40px !important; height: 20px !important; background: none !important; -webkit-mask: none !important; mask: none !important; }
-  html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 36px !important; height: 18px !important; }
-  html body ${N("Nav (fixed)")} ${N("Logo art")} img { filter: invert(1) !important; } /* dark wordmark on the light box */
-  html ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 1 !important; width: 100% !important; height: 100% !important; }
+  /* 20 Dec: the mark on phones too, a touch smaller than desktop */
+  html ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.2px !important; height: 20px !important; -webkit-mask-position: -27.8px -15.7px; -webkit-mask-size: 70.6px 50.4px; mask-position: -27.8px -15.7px; mask-size: 70.6px 50.4px; }
+  html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 12.8px !important; height: 18px !important; -webkit-mask-position: -25px -14.1px; -webkit-mask-size: 63.5px 45.4px; mask-position: -25px -14.1px; mask-size: 63.5px 45.4px; }
   /* pixel icons: the same 12x12 grid as the menu */
   ${N("Theme toggle")} svg:not(.g-pxi), ${N("Call icon")}, ${N("Book icon")} { display: none !important; }
   .g-pxi { display: block !important; width: 14px; height: 14px; shape-rendering: crispEdges; flex: none; }
@@ -1502,7 +1500,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                         style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 52, borderRadius: 999, background: "#F4F3EE", color: "#121211", font: "500 16px/1 Outfit, sans-serif", textDecoration: "none" }}>
                         Get in touch
                     </a>
-                    <span style={{ font: mono, color: "#85847E", textAlign: "center" }}>{MENU_EMAIL}</span>
+                    <span style={{ font: mono, color: "#85847E", textAlign: "center" }}>hi@ginciDesign.com</span>
                 </div>
             </div>
         </div>
@@ -1928,7 +1926,7 @@ function setupContact() {
     if (!f || (f.previousElementSibling && f.previousElementSibling.classList.contains("g-contact"))) return
     const sec = document.createElement("section"); sec.className = "g-contact"; sec.id = "contact"
     sec.innerHTML = `<p class="g-contact-label">Contact</p><p class="g-contact-line">Got a big idea? Let’s turn it into real impact.</p>` +
-        `<a class="g-contact-email" href="mailto:ginciDesign@outlook.com">ginciDesign@outlook.com</a>` +
+        `<a class="g-contact-email" href="mailto:ginciDesign@outlook.com">hi@ginciDesign.com</a>` +
         `<div class="g-contact-soc"><span>LinkedIn ↗</span><span>Dribbble ↗</span><span>Behance ↗</span><span>Experience ↗</span></div>`
     f.before(sec)
 }
@@ -2716,9 +2714,9 @@ function setupEmailFill() {
     document.querySelectorAll<HTMLElement>('[data-framer-name^="Email ("], .g-contact-email').forEach((h) => { if (h.offsetWidth && !h.querySelector(".g-ch")) emailFill(h) })
 }
 function emailFill(host: HTMLElement) {
-    // 17 Dec: show the address the link opens (hi@ is not live yet)
+    // 20 Dec: show hi@ginciDesign.com; the link itself still opens ginciDesign@outlook.com
     const tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
-    while (tw.nextNode()) { const t = tw.currentNode as Text; if (t.data.includes("hi@ginciDesign.com")) t.data = t.data.replace("hi@ginciDesign.com", "ginciDesign@outlook.com") }
+    while (tw.nextNode()) { const t = tw.currentNode as Text; if (t.data.includes("ginciDesign@outlook.com")) t.data = t.data.replace("ginciDesign@outlook.com", "hi@ginciDesign.com") }
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT)
     const texts: Text[] = []
     while (walker.nextNode()) { const t = walker.currentNode as Text; if (t.data.trim()) texts.push(t) }
