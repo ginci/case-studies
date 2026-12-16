@@ -245,7 +245,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         const stickTop = () => (window.innerWidth < 810 ? 64 : 72)
         const bar = () => document.querySelector(".g-tabs")?.closest('[data-framer-name="Frame"]') as HTMLElement | null
         // 23 Dec: rows of one height, each card as wide as its shot; rows go on forever in every direction
-        let RH = 0, P = 0, pre: number[] = [], wd: number[] = []
+        let RH = 0, P = 0, pre: number[] = [], wd: number[] = [], drift = 0, hold = 0, dr = 0 // 24 Dec: idle drift, rows slide opposite ways
         const size = () => {
             const phone = window.innerWidth < 810
             RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 268; G = phone ? 20 : 32; TW = Math.round(RH * 1.4); TH = RH
@@ -280,24 +280,25 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
             const r0 = Math.floor((oy - G) / PY) - 1, r1 = Math.ceil((oy + H) / PY) + 1
             for (let r = r0; r <= r1; r++) {
                 const st = (((r * 11) % N) + N) % N, sh = (((r * 173) % P) + P) % P + (r & 1 ? Math.round(TW / 2) : 0)
-                let k = Math.floor((ox + sh) / P) * N - 1
+                const rx = ox + (r & 1 ? -drift : drift)
+                let k = Math.floor((rx + sh) / P) * N - 1
                 for (;;) {
                     const kk = ((k % N) + N) % N, x = Math.floor(k / N) * P + pre[st + kk] - pre[st] - sh, w = wd[(st + kk) % N]
-                    if (x > ox + W) break
+                    if (x > rx + W) break
                     k++
-                    if (x + w < ox) continue
+                    if (x + w < rx) continue
                     const key = r + "," + (k - 1)
                     seen.add(key)
                     let t = tiles.get(key)
                     if (!t) {
                         t = make(); tiles.set(key, t)
-                        if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(x - ox + w / 2 - W / 2, r * PY - oy) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
+                        if (!still) { t.classList.add("g-new"); const d = first ? Math.min(700, Math.hypot(x - rx + w / 2 - W / 2, r * PY - oy) * 0.9) : 0; (t.firstElementChild as HTMLElement).style.transitionDelay = d + "ms" }
                         layer.appendChild(t)
                         const tt = t; requestAnimationFrame(() => requestAnimationFrame(() => { tt.classList.remove("g-new"); setTimeout(() => ((tt.firstElementChild as HTMLElement).style.transitionDelay = ""), 900) }))
                     }
                     fill(t, (st + kk) % N)
                     t.style.width = w + "px"; t.style.height = RH + "px"
-                    t.style.transform = `translate3d(${Math.round(x - ox)}px, ${Math.round(G + r * PY - oy)}px, 0)`
+                    t.style.transform = `translate3d(${Math.round(x - rx)}px, ${Math.round(G + r * PY - oy)}px, 0)`
                 }
             }
             tiles.forEach((t, k) => { if (!seen.has(k)) { tiles.delete(k); t.remove(); t.classList.remove("g-press"); pool.push(t) } })
@@ -306,7 +307,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         const draw = () => { if (!raf) raf = requestAnimationFrame(render) }
         // moving the view: down past the page first until the canvas sits under the tabs, back up to the page at the top edge
         const pan = (dx: number, dy: number) => {
-            ox += dx
+            ox += dx; hold = performance.now()
             // 23 Dec: until the canvas sits under the tabs, up and down move the page; once docked, every direction moves the shots (forever)
             const b = bar(), gap = Math.max(0, b ? b.getBoundingClientRect().top - stickTop() : cv.getBoundingClientRect().top)
             if (dy > 0 && gap > 0.5) { const s = Math.min(gap, dy); window.scrollBy(0, s); dy -= s }
@@ -372,13 +373,21 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         }
         const onScroll = () => { const b = bar(); document.documentElement.toggleAttribute("data-g-barstuck", !!b && b.getBoundingClientRect().top <= stickTop() + 0.5) }
         size(); render(); onScroll()
+        const tick = (now: number) => {
+            if (!alive) return
+            dr = requestAnimationFrame(tick)
+            const r = cv.getBoundingClientRect()
+            if (still || cv.classList.contains("g-drag") || now - hold < 1500 || r.bottom < 0 || r.top > window.innerHeight) return
+            drift += window.innerWidth < 810 ? 0.25 : 0.35; render()
+        }
+        dr = requestAnimationFrame(tick)
         cv.addEventListener("wheel", onWheel, { passive: false })
         cv.addEventListener("pointerdown", onDown); cv.addEventListener("pointermove", onMove)
         cv.addEventListener("pointerup", onUp); cv.addEventListener("pointercancel", onUp); cv.addEventListener("keydown", onKey)
         window.addEventListener("scroll", onScroll, { passive: true })
         const ro = new ResizeObserver(() => { size(); draw() }); ro.observe(cv)
         return () => {
-            alive = false; ro.disconnect(); cancelAnimationFrame(inert); cancelAnimationFrame(raf)
+            alive = false; ro.disconnect(); cancelAnimationFrame(dr); cancelAnimationFrame(inert); cancelAnimationFrame(raf)
             cv.removeEventListener("wheel", onWheel); window.removeEventListener("scroll", onScroll)
             document.documentElement.removeAttribute("data-g-barstuck")
         }

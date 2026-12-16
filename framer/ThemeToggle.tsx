@@ -1320,6 +1320,21 @@ html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html
 }
 /* 24 Dec: no vignette over the Shots section: the pointer veil and the dark edge depth are off */
 .g-sx .g-inter-veil, .g-sx .g-depth { display: none !important; }
+/* 24 Dec: the nav logo is the "ginci designs" wordmark again (the mark masks are switched off) */
+html body ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { -webkit-mask: none !important; mask: none !important; background: none !important; width: 52px !important; height: 26px !important; }
+html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 44px !important; height: 22px !important; }
+html body ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 1 !important; }
+html body ${N("Nav (fixed)")} ${N("Logo art")} img { object-fit: contain !important; filter: brightness(0) !important; } /* dark on the light logo box (the light theme flips both) */
+@media (max-width: 809px) {
+  html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 44px !important; height: 22px !important; }
+  html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 40px !important; height: 20px !important; }
+}
+/* 24 Dec: music tag hovered or open: a glass background, white bars and text */
+html body .g-np:hover, html body .g-np.g-np-open, html body .g-np:focus-visible,
+html[data-g-status] ${N("Status row")} .g-np:hover, html[data-g-status] ${N("Status row")} .g-np.g-np-open, html[data-g-status] ${N("Status row")} .g-np:focus-visible {
+  background-color: rgba(244, 243, 238, .16) !important; border-color: rgba(244, 243, 238, .5) !important; color: #F4F3EE !important; opacity: 1 !important; }
+html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #F4F3EE !important; }
+html body .g-np.g-np-open .g-np-label, html body .g-np:hover .g-np-label { color: #B5B4AE !important; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -2228,7 +2243,7 @@ function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell:
         const k = appear ? appear(x, y, rows) : 1
         if (k <= 0) continue
         const glint = hash2(x + slot * 17, y, 57) < 0.05 || k < 1 // a mint flash as each cube lands
-        const a = (glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))) * gain * k
+        const a = Math.min(glint ? 0.42 : 0.5, (glint ? 0.28 : 0.03 + t * 0.08 * (0.5 + hash2(x, y + slot, 59))) * gain * k)
         // inv: drawn dark so the light theme's page inversion shows them light (19 Dec: the top band)
         ctx.fillStyle = inv ? (glint ? gAcc(Math.min(1, a * 2.6).toFixed(3), true) : `rgba(0, 0, 0, ${Math.min(1, a * 5).toFixed(3)})`)
             : glint ? gAcc(a.toFixed(3)) : `rgba(244, 243, 238, ${a.toFixed(3)})`
@@ -2314,7 +2329,7 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
 const bandDepth = (cell: number) => Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell)
 const bandCell = () => (window.innerWidth < 810 ? 8 : 12)
 function breakCubes(ctx: CanvasRenderingContext2D, w: number, E: number, cell: number, frame: number, pageTop: boolean, el: number, k: number) {
-    flickerCubes(ctx, w, E, cell, frame, pageTop, 1.15, (x, y, rows) => {
+    flickerCubes(ctx, w, E, cell, frame, pageTop, 3.6, (x, y, rows) => { // 24 Dec: light cubes (grey to white), no dark ones
         const yd = pageTop ? y : y // both ends land top to bottom, the way the page is read
         return clamp01((el - (0.05 + (yd / rows) * 0.45 + hash2(x, y + k, 35) * 0.55)) / 0.3)
     }, isLight())
@@ -2349,13 +2364,7 @@ function spacePanel(host: HTMLElement) {
             ctx.fillStyle = g; ctx.fillRect(0, end ? h - E : 0, w, E)
         }
         ctx.globalAlpha = 1
-        const cols = Math.ceil(w / cell), sr = Math.floor((h - 2 * E) / cell)
-        for (let y = 0; y < sr; y++) for (let x = 0; x < cols; x++) { // stars: sparse, faint, twinkling
-            if (hash2(x, y, 141) > 0.006) continue
-            const tw = 0.5 + 0.5 * Math.sin(frame * 0.35 + hash2(x, y, 143) * 6.28), big = hash2(x, y, 145) < 0.2 ? 3 : 2
-            ctx.fillStyle = `rgba(244, 243, 238, ${((0.05 + tw * 0.22) * clamp01(p * 1.6 - 0.4)).toFixed(3)})`
-            ctx.fillRect(x * cell + cell / 2 - 1, E + y * cell + cell / 2 - 1, big, big)
-        }
+        // 24 Dec: no twinkling pixels in the middle any more; only the two edges move
         breakCubes(ctx, w, E, cell, frame, true, el, 0)
         ctx.setTransform(dpr, 0, 0, dpr, 0, h - E); breakCubes(ctx, w, E, cell, frame, false, el, 700)
     }

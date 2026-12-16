@@ -1134,3 +1134,9 @@ Batch A went live with this publish too.
 
 ## 24 Dec: Shots vignette off (uploaded, not published)
 - Home Shots: pointer veil and dark edge depth hidden.
+
+## 24 Dec (b): studio edges, Shots drift, logo, music hover (uploaded, not published)
+- Studio: no twinkling middle pixels; edge cubes light (grey to white, gain 3.6, alpha capped).
+- Work Shots: idle drift, odd/even rows slide opposite ways; pauses 1.5s after a drag.
+- Nav logo is the ginci designs wordmark again (masks off, img darkened on the light box).
+- Music tag hovered/open: glass background, white bars.
