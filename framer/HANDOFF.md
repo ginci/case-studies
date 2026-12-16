@@ -1099,3 +1099,4 @@ Batch A went live with this publish too.
 - `spacePanel` now matches the top band exactly: cube size 12/8, depth 24% of the screen, same landing timing (1.35s) and flicker gain. Studio uses it too.
 - Case studies: the next-project hover cubes use shades of the block's "Next accent swatch" colour.
 - Case-study top band: could not reproduce a cut-off at 390/1024/1440/1920 (it spans the viewport); waiting on a screenshot.
+- 21 Dec (d): last fixed teal tones in the pixel palettes (interlude edge cubes, panel glints) now follow the colourway too.

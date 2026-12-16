@@ -2017,7 +2017,7 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
             const t = (y + 1) / rows // 1 next to the solid middle
             if (hash2(x, y, 13 + side) > Math.pow(t, 1.5)) continue
             const glint = hash2(x, y, 17 + side) < 0.05 && t < 0.8
-            ctx.fillStyle = glint ? "rgba(36, 60, 57, 0.5)" : col
+            ctx.fillStyle = glint ? `rgba(${GPAL_M[gPalIx()].join(", ")}, 0.5)` : col
             ctx.globalAlpha = (glint ? 1 : 0.6 + hash2(x, y, 19 + side) * 0.4) * (0.35 + 0.65 * t) // fainter where the panel begins
             const yy = side ? h - edge + (rows - 1 - y) * cell : edge - (rows - y) * cell // 5 Dec fix: the top edge was flipped (densest at the very top)
             ctx.fillRect(x * cell, yy, cell, cell)
@@ -2129,7 +2129,7 @@ function onScrollFrame(fn: () => void) {
 // and mint ones, butting up against each other like the blocks of a breaking edge.
 const IPAL = (x: number, y: number) => {
     const h = hash2(x, y, 87)
-    return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? "rgba(20, 32, 31, 0.95)" : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? `rgba(${GPAL_M[gPalIx()].join(", ")}, 0.75)` : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : gAcc(0.22)
+    return h < 0.3 ? "rgba(8, 9, 11, 0.92)" : h < 0.52 ? `rgba(${GPAL_D[gPalIx()].map((v) => Math.round(v * 0.6)).join(", ")}, 0.95)` : h < 0.72 ? "rgba(17, 24, 42, 0.95)" : h < 0.84 ? `rgba(${GPAL_M[gPalIx()].join(", ")}, 0.75)` : h < 0.93 ? "rgba(244, 243, 238, 0.1)" : gAcc(0.22)
 }
 // 11 Dec: the page breaks up into a dark green fill. Solid in the middle (with a faint cube texture so it reads as a
 // fill, not a hole); at its start the fill eats up into the page block by block as you scroll in, and at its end the
