@@ -1113,3 +1113,11 @@ Batch A went live with this publish too.
   Top/bottom covers: page-tinted blur + `edgeBand()` cubes; heading sits in the top cover. Hover veil with the pointer light is back.
 - More from me: 144px (96px phones) above it.
 - 22 Dec (b): published. Fix: a page-wide 40px side padding reached #g-band on case studies after navigating from Home, squeezing the cubes in from the edges; canvases now forced to padding 0.
+
+## 22 Dec (c): nav and menu tidy (published 0f8f836fc)
+- Theme toggle is one button: it shows the current theme's icon and a click switches theme (36px desktop, 32px phone).
+- Phones use the web icons. The logo is mark-only with a bolder outline on every page; the wordmark is used only on the loading screen.
+- Nav CTA is 36px on desktop and 32px on phone.
+- Music tag: placeSolo() adds `#g-np-solo` right of the logo on pages without the home Status row.
+- Menu button: the 3×3 grid leads and acts as the scroll tracker (dots fill green as you read), then the section label. No icon, no divider. 40px desktop, 36px phone. "All projects" is now "Projects".
+- Work page Shots canvas fades at all edges (mask) instead of a hard cut.

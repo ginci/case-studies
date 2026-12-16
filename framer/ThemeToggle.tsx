@@ -1025,8 +1025,7 @@ ${NEXT} > canvas.g-inter-px { left: 0 !important; right: 0 !important; width: 10
   html ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.2px !important; height: 20px !important; -webkit-mask-position: -27.8px -15.7px; -webkit-mask-size: 70.6px 50.4px; mask-position: -27.8px -15.7px; mask-size: 70.6px 50.4px; }
   html[data-g-scrolled] ${N("Nav (fixed)")} ${N("Logo art")} { width: 12.8px !important; height: 18px !important; -webkit-mask-position: -25px -14.1px; -webkit-mask-size: 63.5px 45.4px; mask-position: -25px -14.1px; mask-size: 63.5px 45.4px; }
   /* pixel icons: the same 12x12 grid as the menu */
-  ${N("Theme toggle")} svg:not(.g-pxi), ${N("Call icon")}, ${N("Book icon")} { display: none !important; }
-  .g-pxi { display: block !important; width: 14px; height: 14px; shape-rendering: crispEdges; flex: none; }
+  /* 22 Dec: phones use the same icons as the web (no pixel versions) */
 }
 .g-pxi { display: none; }
 @media (hover: none) {
@@ -1252,6 +1251,58 @@ html body .g-sx .g-inter-intro { position: absolute; z-index: 4; left: 0; right:
 html body ${N("03 Shelf")} { padding-top: 144px !important; } @media (max-width: 809px) { html body ${N("03 Shelf")} { padding-top: 96px !important; } }
 /* 22 Dec: page-wide side padding must never reach the pixel canvases (it squeezed the top band in from the edges on case studies) */
 html body #g-band, html body canvas.g-break, html body canvas.g-feed, html body canvas.g-inter-px, html body canvas.g-row-px, html body canvas.g-sx-band, html body #g-boot { padding: 0 !important; border: 0 !important; }
+/* ---------- 22 Dec: nav ---------- */
+/* The mark, bolder: the same shape drawn five times a fraction of a pixel apart */
+html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 21px !important; height: 22px !important; -webkit-mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -41.20px -17.20px, -41.95px -17.20px, -40.45px -17.20px, -41.20px -17.95px, -41.20px -16.45px; mask-position: -41.20px -17.20px, -41.95px -17.20px, -40.45px -17.20px, -41.20px -17.95px, -41.20px -16.45px; -webkit-mask-size: 104.8px 55.5px; mask-size: 104.8px 55.5px; }
+html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 19.2px !important; height: 20px !important; -webkit-mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -37.50px -15.70px, -38.20px -15.70px, -36.80px -15.70px, -37.50px -16.40px, -37.50px -15.00px; mask-position: -37.50px -15.70px, -38.20px -15.70px, -36.80px -15.70px, -37.50px -16.40px, -37.50px -15.00px; -webkit-mask-size: 95.3px 50.4px; mask-size: 95.3px 50.4px; }
+html body ${N("Nav (fixed)")} > :first-child > * { width: auto !important; min-width: 0 !important; max-width: none !important; }
+html body ${N("Nav (fixed)")} > :first-child > * > * { flex: none !important; }
+/* Smaller top buttons: 36px on desktop, 32px on phones */
+html body ${N("Nav (fixed)")} > :first-child > * { padding: 6px 10px !important; } html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 7px 9px !important; }
+html body .g-pill.g-pill-one { width: 36px !important; height: 36px !important; padding: 0 !important; color: #F4F3EE !important; }
+.g-pill-one .g-pill-ic { display: grid; place-items: center; animation: g-pill-in .32s cubic-bezier(.2,.7,.2,1); }
+@keyframes g-pill-in { from { transform: rotate(-90deg) scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
+.g-pill-one:focus-visible { outline: 2px solid #F4F3EE; outline-offset: 2px; }
+html body ${N("Nav (fixed)")} ${S("CTA")} { height: 36px !important; min-height: 0 !important; box-sizing: border-box !important; }
+@media (max-width: 809px) {
+  html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 19.2px !important; height: 20px !important; -webkit-mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -37.50px -15.70px, -38.15px -15.70px, -36.85px -15.70px, -37.50px -16.35px, -37.50px -15.05px; mask-position: -37.50px -15.70px, -38.15px -15.70px, -36.85px -15.70px, -37.50px -16.35px, -37.50px -15.05px; -webkit-mask-size: 95.3px 50.4px; mask-size: 95.3px 50.4px; }
+  html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 17.3px !important; height: 18px !important; -webkit-mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); mask-image: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"), url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: -33.75px -14.10px, -34.35px -14.10px, -33.15px -14.10px, -33.75px -14.70px, -33.75px -13.50px; mask-position: -33.75px -14.10px, -34.35px -14.10px, -33.15px -14.10px, -33.75px -14.70px, -33.75px -13.50px; -webkit-mask-size: 85.7px 45.4px; mask-size: 85.7px 45.4px; }
+  html body ${N("Nav (fixed)")} > :first-child > * { padding: 5px 8px !important; } html[data-g-scrolled] body ${N("Nav (fixed)")} > :first-child > * { padding: 6px 8px !important; }
+  html body .g-pill.g-pill-one { width: 32px !important; height: 32px !important; }
+  html body .g-pill svg { width: 14px !important; height: 14px !important; }
+  html body ${N("Nav (fixed)")} ${S("CTA")} { width: 32px !important; height: 32px !important; padding: 0 !important; justify-content: center !important; align-items: center !important; }
+}
+/* The menu button: the label, then the 3x3 grid, which now tracks how far down the page you are (green as you go) */
+.g-fab-prog { display: none !important; }
+#g-fab .g-fab-tg span i { background: rgba(18, 18, 17, .22) !important; transition: background-color .25s ease, opacity .2s ease, transform .35s ${EASE} !important; }
+#g-fab .g-fab-tg span i.g-on { background: #1E8A4A !important; }
+html[data-g-menu] #g-fab .g-fab-tg span i { background: #121211 !important; }
+/* 22 Dec: menu button = progress grid + section label. The grid leads (it is the trigger and the scroll tracker), no divider, no icon */
+html body #g-fab { height: 40px; gap: 10px; padding: 0 16px 0 12px; } html body #g-fab .g-fab-ic { display: none !important; }
+html body #g-fab .g-fab-tg { order: -1; width: auto; border-left: 0; }
+html body #g-fab .g-fab-tg span { grid-template-columns: repeat(3, 4px); gap: 2px; }
+html body #g-fab .g-fab-tg span i { width: 4px; height: 4px; }
+html body #g-fab .g-fab-l { white-space: nowrap; overflow: visible; }
+@media (max-width: 809px) { html body #g-fab { height: 36px; padding: 0 14px 0 11px; gap: 9px; } }
+/* 22 Dec: the music tag on pages without the home Status row (built by placeSolo) */
+#g-np-solo { position: fixed; z-index: 70; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box; height: var(--g-solo-h, 36px); min-width: var(--g-solo-h, 36px);
+  max-width: var(--g-solo-h, 36px); padding: 0 calc(var(--g-solo-h, 36px) / 2 - 6px); overflow: hidden; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 400 12px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .02em; color: #F4F3EE; background: rgba(244, 243, 238, .08); border: 1px solid rgba(244, 243, 238, .22);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: .7; transition: max-width .4s ${EASE}, top .3s ${EASE}, left .3s ${EASE}, height .3s ${EASE}, background-color .25s ease, border-color .25s ease, color .25s ease, opacity .25s ease; }
+#g-np-solo.g-np-open { max-width: min(320px, calc(100vw - 120px)); }
+#g-np-solo:hover, #g-np-solo.g-np-open, #g-np-solo:focus-visible { background: #F4F3EE; border-color: #F4F3EE; color: #121211; opacity: 1; outline: none; }
+#g-np-solo .g-np-bars { display: inline-flex; gap: 2px; align-items: flex-end; justify-content: center; width: 10px; height: 13px; flex: 0 0 10px; }
+#g-np-solo .g-np-bars i { width: 2px; height: 40%; background: #1E8A4A; animation: g-np-bar 1s ease-in-out infinite; }
+#g-np-solo .g-np-bars i:nth-child(2) { animation-delay: -.3s; } #g-np-solo .g-np-bars i:nth-child(3) { animation-delay: -.6s; }
+@keyframes g-np-bar { 0%,100% { height: 30%; } 50% { height: 100%; } }
+#g-np-solo .g-np-more { opacity: 0; transition: opacity .2s ease; } #g-np-solo.g-np-open .g-np-more { opacity: 1; transition-delay: .12s; }
+@media (prefers-reduced-motion: reduce) { #g-np-solo .g-np-bars i { animation: none; } }
+/* Work page Shots: the canvas fades out at every edge instead of a hard cut, so it reads as going on */
+.g-shots-cv .g-cv { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 96px), transparent), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent); mask-composite: intersect; }
+.g-shots-cv .g-ct-b { border-radius: 14px; padding: 7px; background: rgba(244, 243, 238, .06); border: 1px solid rgba(244, 243, 238, .1); }
+.g-shots-cv .g-ct img { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); border-radius: 9px; }
+.g-shots-cv .g-ct-cap { left: 7px; right: 7px; bottom: 7px; border-radius: 0 0 9px 9px; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1307,7 +1358,7 @@ const MOON = (
     </svg>
 )
 
-// Sun/moon segmented switch: a radio group, arrow keys move between the two.
+// 22 Dec: one button. Shows the current theme's icon; a click switches to the other theme.
 function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any }) {
     const [theme, setT] = useState("dark")
     useEffect(() => {
@@ -1316,38 +1367,14 @@ function ThemePill({ style, forwardedRef }: { style?: any; forwardedRef?: any })
         window.addEventListener("ginci-theme", on)
         return () => window.removeEventListener("ginci-theme", on)
     }, [])
-    const pick = (t: string) => { setTheme(t); setT(t) }
-    const btn = (t: string, label: string, icon: any) => {
-        const on = theme === t
-        return (
-            <button type="button" role="radio" aria-checked={on} aria-label={label} tabIndex={on ? 0 : -1}
-                onClick={() => pick(t)}
-                onKeyDown={(e) => {
-                    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
-                        e.preventDefault(); const n = t === "light" ? "dark" : "light"; pick(n)
-                        ;(e.currentTarget.parentElement?.querySelector(`[aria-label="${n === "light" ? "Light" : "Dark"}"]`) as HTMLElement)?.focus()
-                    }
-                }}
-                className="g-pill-btn"
-                style={{
-                    width: 34, height: 34, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, cursor: "pointer",
-                    border: 0, background: on ? "#F4F3EE" : "transparent", color: on ? "#121211" : "rgba(244,243,238,0.8)", // 6 Dec: light pill, dark active button; 7 Dec: stronger inactive icon (filled sun)
-                    boxShadow: on ? "0 1px 2px rgba(0,0,0,0.25)" : "none",
-                    transition: "background-color 0.2s ease, color 0.2s ease",
-                }}>
-                {icon}
-            </button>
-        )
-    }
+    const next = theme === "light" ? "dark" : "light"
     return (
-        <div ref={forwardedRef} role="radiogroup" aria-label="Colour theme" data-framer-name="Theme toggle" className="g-pill"
-            style={{
-                ...style, width: "auto", height: "auto", display: "flex", alignItems: "center", gap: 2, padding: 2,
-                borderRadius: 999, boxSizing: "border-box",
-            }}>
-            {btn("light", "Light", SUN)}
-            {btn("dark", "Dark", MOON)}
-        </div>
+        <button ref={forwardedRef} type="button" data-framer-name="Theme toggle" className="g-pill g-pill-one"
+            aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}
+            onClick={() => { setTheme(next); setT(next) }}
+            style={{ ...style, width: 36, height: 36, padding: 0, display: "grid", placeItems: "center", borderRadius: 999, boxSizing: "border-box", cursor: "pointer", color: "#F4F3EE" }}>
+            <span key={theme} className="g-pill-ic">{theme === "light" ? SUN : MOON}</span>
+        </button>
     )
 }
 
@@ -2073,11 +2100,34 @@ function pixelPanel(host: HTMLElement, rgb: [number, number, number], edge: numb
     if (!(c as any).__gRO) { const ro = new ResizeObserver(paint); ro.observe(host); (c as any).__gRO = ro }
 }
 // 4 Dec: the status tags move up next to the logo pill (stacked, bottom-aligned with it).
+// 22 Dec: pages without the home Status row still get the music tag, right of the logo
+function placeSolo(nav: HTMLElement | undefined, hasRow: boolean) {
+    let el = document.getElementById("g-np-solo")
+    const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
+    if (hasRow || !logo) { if (el) el.remove(); return }
+    if (!el) {
+        el = document.createElement("span"); el.id = "g-np-solo"; el.className = "g-np"; el.tabIndex = 0; el.setAttribute("role", "button")
+        el.setAttribute("aria-label", "Not playing right now"); el.setAttribute("aria-expanded", "false")
+        el.innerHTML = `<span class="g-np-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="g-np-more"><span class="g-np-text">Not playing right now</span></span>`
+        const t = el, set = (o: boolean) => { t.classList.toggle("g-np-open", o); t.setAttribute("aria-expanded", String(o)) }
+        const fine = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(true) })
+        el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(false) })
+        el.addEventListener("click", () => { if (!fine()) set(!t.classList.contains("g-np-open")) })
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(!t.classList.contains("g-np-open")) } if (e.key === "Escape") set(false) })
+        el.addEventListener("blur", () => set(false))
+        document.addEventListener("pointerdown", (e) => { if (!t.contains(e.target as Node)) set(false) })
+        document.body.appendChild(el)
+    }
+    const r = logo.getBoundingClientRect()
+    el.style.left = Math.round(r.right + 8) + "px"; el.style.top = Math.round(r.top) + "px"; el.style.setProperty("--g-solo-h", Math.round(r.height) + "px")
+}
 function placeStatus() {
     document.documentElement.setAttribute("data-g-tags", "") // 16 Dec: the tags stay beside the logo again (the menu is a bottom button)
     const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
     const row = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Status row"]')).find((e) => e.offsetParent || e.getClientRects().length)
     const logo = nav?.firstElementChild?.firstElementChild as HTMLElement | null
+    placeSolo(nav, !!row)
     if (!nav || !row || !logo) return
     // 5 Dec: at rest the tags sit side by side on the logo's baseline; once the nav floats they stack (music on top),
     // exactly as tall as the logo pill and sharing its bottom edge.
@@ -3024,7 +3074,7 @@ function setupExtras() {
 }
 // 14 Dec: the menu lives in a button that takes the place of the status tags once the page scrolls. It shows the
 // page you are on (icon + name); hover (mouse) or click opens the list. Keys H W S A C P while it is open.
-const MENU: [string, string, string][] = [["Home", "H", "home"], ["Work", "W", "work"], ["Shots", "S", "shots"], ["Studio", "A", "studio"], ["Contact", "C", "contact"], ["All projects", "P", "all"]]
+const MENU: [string, string, string][] = [["Home", "H", "home"], ["Work", "W", "work"], ["Shots", "S", "shots"], ["Studio", "A", "studio"], ["Contact", "C", "contact"], ["Projects", "P", "all"]]
 const PIX: Record<string, number[][]> = {
     home: [[5, 1, 2, 2], [3, 3, 6, 2], [1, 5, 10, 2], [2, 7, 3, 4], [7, 7, 3, 4]],
     work: [[1, 1, 4, 4], [7, 1, 4, 4], [1, 7, 4, 4], [7, 7, 4, 4]],
@@ -3097,12 +3147,12 @@ function setupMenu() {
     if (document.getElementById("g-fab")) return
     const fab = document.createElement("button"); fab.id = "g-fab"; fab.type = "button"
     fab.setAttribute("aria-haspopup", "menu"); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "g-fmenu")
-    fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-prog" aria-hidden="true">${"<b></b>".repeat(8)}</i><i class="g-fab-tg" aria-hidden="true"><span>${"<i></i>".repeat(9)}</span></i>`
+    fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-tg" aria-hidden="true"><span>${"<i></i>".repeat(9)}</span></i>`
     const pn = document.createElement("div"); pn.id = "g-fmenu"; pn.setAttribute("role", "menu"); pn.setAttribute("aria-label", "Menu")
     pn.innerHTML = MENU.map(([l, key, k], i) => `<button class="g-fi" role="menuitem" data-go="${k}" style="--i:${i}">${pix(k)}<span>${l}</span><kbd>${key}</kbd></button>`).join("")
     document.body.append(fab, pn)
     let cur = ""
-    const dots = Array.from(fab.querySelectorAll<HTMLElement>(".g-fab-prog b"))
+    const dots = Array.from(fab.querySelectorAll<HTMLElement>(".g-fab-tg span i")) // 22 Dec: the grid fills green as you read down the page
     let lit = -1
     const show = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight
