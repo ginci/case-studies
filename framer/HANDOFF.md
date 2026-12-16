@@ -1131,3 +1131,6 @@ Batch A went live with this publish too.
 - Work header: title 48/28px, intro 16/14px in muted grey.
 - Work Shots: cards keep each shot's shape (rows like home), 20/32px gaps, infinite in every direction once docked under the tabs; no edge fades.
 - Home Shots: same 20/32px gaps; on phones no blur over the shots, shallower edges.
+
+## 24 Dec: Shots vignette off (uploaded, not published)
+- Home Shots: pointer veil and dark edge depth hidden.

@@ -1318,6 +1318,8 @@ html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html
   .g-sx-cover::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(rgba(18, 18, 17, .55), rgba(18, 18, 17, 0)) !important; }
   .g-sx-cover.g-b::before { background: none !important; }
 }
+/* 24 Dec: no vignette over the Shots section: the pointer veil and the dark edge depth are off */
+.g-sx .g-inter-veil, .g-sx .g-depth { display: none !important; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
