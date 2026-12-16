@@ -2333,6 +2333,7 @@ function setupBoot() {
         if (reduceMotion() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         const a = (e.target as Element)?.closest?.("a[href]") as HTMLAnchorElement | null
         if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return
+        if (a.closest(".g-shot")) return // 19 Dec: a shot opens its preview, not the page (its link is only a fallback)
         let u: URL
         try { u = new URL(a.getAttribute("href") || "", location.origin + downPath) } catch { return }
         if (u.origin !== location.origin || u.pathname === downPath) return
