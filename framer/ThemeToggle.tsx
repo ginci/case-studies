@@ -1359,6 +1359,14 @@ html body .g-sxm-foot .g-inter-all { display: inline-block !important; position:
 /* 26 Dec: the phone Shots grid runs the full width of the screen, edge to edge */
 html body .g-shots-cv .g-sgrid { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw) !important; box-sizing: border-box; padding: 8px 8px 24px !important; gap: 8px !important; }
 html body .g-shots-cv .g-sgrid-col { gap: 8px !important; }
+/* 26 Dec: project rows pop a single mockup, on alternating sides */
+html body ${ROW} .g-pm .g-pm-r { display: none !important; }
+html body ${ROW}.g-pm-alt .g-pm .g-pm-l { display: none !important; } html body ${ROW}.g-pm-alt .g-pm .g-pm-r { display: block !important; }
+@media (max-width: 809px) {
+  html body ${ROW} .g-pm img { width: 100px !important; } html body ${ROW} .g-pm .g-pm-l { left: -6px !important; } html body ${ROW} .g-pm .g-pm-r { right: -6px !important; }
+  html body ${ROW}.g-focus .g-pm .g-pm-l { transform: translate(0, -50%) rotate(-6deg) scale(1); }
+  html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -50%) rotate(6deg) scale(1); transition-delay: 0s; }
+}
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -3238,6 +3246,8 @@ function setupPhone() {
         if (ROW_POPS[slug] && !row.querySelector(".g-pm")) row.insertAdjacentHTML("beforeend", `<span class="g-pm" aria-hidden="true">${ROW_POPS[slug].map((f, k) => `<img class="g-pm-${k ? "r" : "l"}" alt="" decoding="async" loading="lazy" src="https://framerusercontent.com/images/${f}?scale-down-to=512">`).join("")}</span>`) // 21 Dec: two shots, one each side
         w.__gFocus.observe(row)
     })
+    // 26 Dec: one mockup per row, alternating sides (left, right, left...) down the visible list
+    Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name^="Row / "]')).filter((r) => r.offsetWidth).forEach((r, i) => r.classList.toggle("g-pm-alt", i % 2 === 1))
 }
 function setupMenu() {
     setupPhone()

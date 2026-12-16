@@ -1154,3 +1154,6 @@ Batch A went live with this publish too.
 
 ## 26 Dec: Work Shots grid full width on phones (uploaded, not published)
 - .g-sgrid is 100vw, 8px gutters; desktop canvas was already edge to edge.
+
+## 26 Dec (b): project rows pop one mockup, alternating sides (uploaded, not published)
+- Rows get .g-pm-alt on every second visible row; odd rows show the left pop, even rows the right. Phones: 100px pop, vertically centred, nudged outward.
