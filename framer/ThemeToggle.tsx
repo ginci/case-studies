@@ -1250,6 +1250,8 @@ html body .g-sx .g-inter-intro { position: absolute; z-index: 4; left: 0; right:
 @media (max-width: 809px) { .g-sx .g-ct-b { border-radius: 12px; padding: 6px; } .g-sx .g-ct img { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 8px; } .g-sx .g-ct-cap { left: 6px; right: 6px; bottom: 6px; } }
 /* More from me: room to breathe after the shots */
 html body ${N("03 Shelf")} { padding-top: 144px !important; } @media (max-width: 809px) { html body ${N("03 Shelf")} { padding-top: 96px !important; } }
+/* 22 Dec: page-wide side padding must never reach the pixel canvases (it squeezed the top band in from the edges on case studies) */
+html body #g-band, html body canvas.g-break, html body canvas.g-feed, html body canvas.g-inter-px, html body canvas.g-row-px, html body canvas.g-sx-band, html body #g-boot { padding: 0 !important; border: 0 !important; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }

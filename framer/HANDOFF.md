@@ -1112,3 +1112,4 @@ Batch A went live with this publish too.
   rows repeat forever both ways (7 row variants), odd/even rows drift opposite ways when idle. Cards (padded, rounded) sized from each image's shape (`SV_AR`), 1024px images on desktop.
   Top/bottom covers: page-tinted blur + `edgeBand()` cubes; heading sits in the top cover. Hover veil with the pointer light is back.
 - More from me: 144px (96px phones) above it.
+- 22 Dec (b): published. Fix: a page-wide 40px side padding reached #g-band on case studies after navigating from Home, squeezing the cubes in from the edges; canvases now forced to padding 0.
