@@ -1172,3 +1172,8 @@ Batch A went live with this publish too.
 
 ## 20 Dec (d): published 02a3214ce
 - Studio open-scroll: the section stays 0 tall for ~1s after opening, then gains a 120px top margin. The scroll now waits until its height and top hold still. Live: section top at 5/0/0px at 1440x900, 1280x720, 390x844; button ends at 615/600/612; no errors. (57af53122 had the visible-copy fix only.)
+
+## 20 Dec (e): heavier nav symbol (uploaded, not published)
+- The nav symbol is now `MARK_BOLD`, a 111×156 data-URI PNG (top of ThemeToggle.tsx). It is the MARK_PNG crop with a round dilation of 16 source px, so strokes are about 1px heavier: +1.06px at 26px, +0.89px at 22px, +0.81px at 20px. The dot moves up 32 source px so its gap to the stem stays the original 25. The aspect is padded to 423:595, so it fills the same logo boxes (18.48/15.64/14.22 wide); no layout change.
+- The mark CSS (desktop 26/22, phone 22/20) now uses `url(MARK_BOLD) center / 100% 100%`. The wordmark-to-symbol morph is unchanged, except that its target cells are sampled from MARK_BOLD so they land on the heavier symbol.
+- Checked with an injected build at 1440 and 390 in dark and light: the morph frames and the final symbol look right (art 18.5x26 / 15.6x22, 0 errors).
