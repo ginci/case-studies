@@ -1326,12 +1326,11 @@ html body .g-shots-cv .g-cv { width: 100vw !important; max-width: none !importan
 .g-sx .g-inter-veil, .g-sx .g-depth { display: none !important; }
 /* 24 Dec: the nav logo is the "ginci designs" wordmark again (the mark masks are switched off) */
 html body ${N("Nav (fixed)")} ${N("Logo art")}, html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { -webkit-mask: none !important; mask: none !important; background: none !important; width: 52px !important; height: 26px !important; }
-html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 44px !important; height: 22px !important; }
 html body ${N("Nav (fixed)")} ${N("Logo art")} > * { opacity: 1 !important; }
 html body ${N("Nav (fixed)")} ${N("Logo art")} img { object-fit: contain !important; filter: brightness(0) !important; } /* dark on the light logo box (the light theme flips both) */
 @media (max-width: 809px) {
   html body ${N("Nav (fixed)")} ${N("Logo art")} { width: 44px !important; height: 22px !important; }
-  html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 40px !important; height: 20px !important; }
+  html[data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 44px !important; height: 22px !important; } /* 20 Dec: no shrink on scroll */
 }
 /* 24 Dec: music tag hovered or open: a glass background, white bars and text */
 html body .g-np:hover, html body .g-np.g-np-open, html body .g-np:focus-visible,
@@ -1412,17 +1411,13 @@ html body .g-st2 .g-cta-sub { margin: 10px 0 20px !important; max-width: 46ch; f
 /* 20 Dec: the logo morph. Word: the wordmark (above). Morph: the box narrows to the symbol's width while the cells move.
    Mark: the symbol, the exact MARK_PNG crop (aspect 423:595, not stretched), as tall as the wordmark */
 html body ${N("Nav (fixed)")} ${N("Logo art")} { position: relative !important; overflow: visible !important; transition: width .85s cubic-bezier(.65, 0, .35, 1) .22s, height .3s ease, background-color .22s ease !important; }
-html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} img, html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} img { opacity: 0 !important; }
+html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} img, html[data-g-logo="unmorph"] body ${N("Nav (fixed)")} ${N("Logo art")} img, html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} img { opacity: 0 !important; } /* unmorph: back to the wordmark, box at the wordmark width */
 html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 18.48px !important; }
-html[data-g-logo="morph"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; }
 .g-lmorph { position: absolute !important; left: 0; top: 0; pointer-events: none; z-index: 2; max-width: none !important; }
 html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 18.48px !important; height: 26px !important; background: #121211 !important; -webkit-mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; }
-html[data-g-logo="mark"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; height: 22px !important; background: #121211 !important; -webkit-mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; }
 @media (max-width: 809px) {
   html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; }
-  html[data-g-logo="morph"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.22px !important; }
   html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; height: 22px !important; background: #121211 !important; -webkit-mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; }
-  html[data-g-logo="mark"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.22px !important; height: 20px !important; background: #121211 !important; -webkit-mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; }
 }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
@@ -2303,7 +2298,8 @@ function placeStatus() {
     html.setAttribute("data-g-status", "")
 }
 let statusRun = false
-// 20 Dec: on every load the nav logo starts as the "ginci designs" wordmark and morphs into the symbol. Both are sampled
+// 20 Dec (scroll): the nav logo is the "ginci designs" wordmark at the top of the page and morphs into the symbol
+// when the visitor scrolls (data-g-scrolled), and back into the wordmark at the top. Earlier: once on load. Both are sampled
 // into fine cells; each wordmark cell travels on a slight curve to a symbol cell (paired by position, staggered left to
 // right), then the crisp symbol (MARK_BOLD, the MARK_PNG crop with heavier strokes) fades in under them. The logo box narrows
 // with it. Reduced motion: the symbol straight away.
@@ -2312,16 +2308,14 @@ let logoMorphRun = false
 function setupLogoMorph() {
     if (logoMorphRun) return
     const html = document.documentElement
-    const art = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"] [data-framer-name="Logo art"]')).find((e) => e.offsetWidth)
-    const img = art?.querySelector("img") as HTMLImageElement | null
-    if (!art || !img) return
+    const getArt = () => Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"] [data-framer-name="Logo art"]')).find((e) => e.offsetWidth)
+    const art0 = getArt(), img = art0?.querySelector("img") as HTMLImageElement | null
+    if (!art0 || !img) return
     logoMorphRun = true
-    if (reduceMotion()) { html.setAttribute("data-g-logo", "mark"); return }
-    const wait = (fn: () => void) => { // after the loading screen on the home page, otherwise shortly after load
-        let n = 0
-        const q = () => { if ((document.getElementById("g-boot") || (document.querySelector('[data-framer-name="01 Hero"]') && !html.hasAttribute("data-g-boot-done"))) && n++ < 80) setTimeout(q, 100); else setTimeout(fn, 700) }
-        q()
-    }
+    const want = () => html.hasAttribute("data-g-scrolled") && !document.getElementById("g-boot")
+    const snap = () => { if (want()) html.setAttribute("data-g-logo", "mark"); else html.removeAttribute("data-g-logo"); placeStatus() }
+    const listen = (fn: () => void) => { let q = 0; const on = () => { if (!q) q = requestAnimationFrame(() => requestAnimationFrame(() => { q = 0; fn() })) }; window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on); on() } // a frame late: the nav sets data-g-scrolled in its own frame callback
+    if (reduceMotion()) { listen(snap); return } // reduced motion: the two states swap without the cells
     const sample = (im: HTMLImageElement, sx: number, sy: number, sw: number, sh: number, gw: number, gh: number) => {
         const S = 4, o = document.createElement("canvas"); o.width = gw * S; o.height = gh * S
         const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
@@ -2335,15 +2329,15 @@ function setupLogoMorph() {
         return out
     }
     Promise.all([loadImg(img.currentSrc || img.src), loadImg(MARK_BOLD)]).then(([wd, mk]) => {
-        if (!wd || !mk) { html.setAttribute("data-g-logo", "mark"); return }
+        if (!wd || !mk) { listen(snap); return }
         const R = 40 // cells per logo height
         let A: [number, number][], B: [number, number][]
         try {
             A = sample(wd, 0, 0, wd.naturalWidth, wd.naturalHeight, R * 2, R)
             const bw = Math.round(R * MARK_CROP[2] / MARK_CROP[3])
             B = sample(mk, 0, 0, mk.naturalWidth, mk.naturalHeight, bw, R) // the bold symbol, so the cells land on what stays
-        } catch { html.setAttribute("data-g-logo", "mark"); return }
-        if (!A.length || !B.length) { html.setAttribute("data-g-logo", "mark"); return }
+        } catch { listen(snap); return }
+        if (!A.length || !B.length) { listen(snap); return }
         // pair by position: both sorted left to right (then top to bottom), matched by rank
         const key = (p: [number, number], w: number) => p[0] / w + p[1] / R * 0.02
         A.sort((p, q) => key(p, R * 2) - key(q, R * 2)); B.sort((p, q) => key(p, R * 0.711) - key(q, R * 0.711))
@@ -2352,30 +2346,47 @@ function setupLogoMorph() {
             const a = A[Math.floor(i * A.length / n)], b = B[Math.floor(i * B.length / n)]
             return { a, b, t: (a[0] / (R * 2)) * 0.32 + hash2(a[0], a[1], 5) * 0.08, c: (hash2(a[0], a[1], 7) - 0.5) * 0.5 }
         })
-        wait(() => {
-            const cv = document.createElement("canvas"); cv.className = "g-lmorph"; cv.setAttribute("aria-hidden", "true")
-            art.appendChild(cv)
-            html.setAttribute("data-g-logo", "morph")
-            const ctx = cv.getContext("2d")!, t0 = performance.now(), D = 0.72, END = 1.1
-            const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
-            const frame = (now: number) => {
-                const el = (now - t0) / 1000, H = art.getBoundingClientRect().height || 22, u = H / R, dpr = Math.min(2, window.devicePixelRatio || 1)
-                const W = Math.ceil(H * 2) + 2
-                if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round((H + 2) * dpr); cv.style.width = W + "px"; cv.style.height = H + 2 + "px" }
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H + 2); ctx.fillStyle = "#121211"
-                for (const q of P) {
-                    const k = ease(clamp01((el - q.t) / D)), x0 = q.a[0], y0 = q.a[1], x1 = q.b[0], y1 = q.b[1]
-                    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + q.c * Math.abs(x0 - x1) // a slight curve
-                    const x = (1 - k) * (1 - k) * x0 + 2 * (1 - k) * k * mx + k * k * x1, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * my + k * k * y1
-                    ctx.fillRect(x * u, y * u, u * 1.05, u * 1.05)
-                }
-                placeStatus()
-                if (el < END) { requestAnimationFrame(frame); return }
-                html.setAttribute("data-g-logo", "mark") // the crisp symbol fades in under the cells
-                cv.style.transition = "opacity .22s ease"; cv.style.opacity = "0"
-                setTimeout(() => { cv.remove(); placeStatus() }, 260)
+        // g is the morph clock: 0 = wordmark, END = symbol. Scrolling down runs it forward, back to the top runs it
+        // backward (the same motion in reverse), and a change of mind mid-way just turns it around.
+        const D = 0.72, END = 1.1, ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+        const cv = document.createElement("canvas"); cv.className = "g-lmorph"; cv.setAttribute("aria-hidden", "true")
+        const ctx = cv.getContext("2d")!
+        let g = html.getAttribute("data-g-logo") === "mark" ? END : 0, raf = 0, last = 0, fadeT = 0
+        const draw = (art: HTMLElement) => {
+            const H = art.getBoundingClientRect().height || 22, u = H / R, dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.ceil(H * 2) + 2
+            if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round((H + 2) * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round((H + 2) * dpr); cv.style.width = W + "px"; cv.style.height = H + 2 + "px" }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H + 2); ctx.fillStyle = "#121211"
+            for (const q of P) {
+                const k = ease(clamp01((g - q.t) / D)), x0 = q.a[0], y0 = q.a[1], x1 = q.b[0], y1 = q.b[1]
+                const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + q.c * Math.abs(x0 - x1) // a slight curve
+                const x = (1 - k) * (1 - k) * x0 + 2 * (1 - k) * k * mx + k * k * x1, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * my + k * k * y1
+                ctx.fillRect(x * u, y * u, u * 1.05, u * 1.05)
             }
-            requestAnimationFrame(frame)
+        }
+        const tick = (now: number) => {
+            const art = getArt(), to = want() ? END : 0
+            if (!art) { raf = 0; snap(); return }
+            if (cv.parentElement !== art) art.appendChild(cv) // a page switch can bring a new nav
+            const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now
+            g = to > g ? Math.min(to, g + dt) : Math.max(to, g - dt)
+            html.setAttribute("data-g-logo", to ? "morph" : "unmorph")
+            // the box width follows the same clock (a CSS transition is lost when the desktop nav re-renders on scroll)
+            const H = art.getBoundingClientRect().height || 22, kw = ease(clamp01((g - 0.22) / 0.85))
+            art.style.setProperty("transition", "background-color .22s ease", "important")
+            art.style.setProperty("width", (2 * H + (H * MARK_CROP[2] / MARK_CROP[3] - 2 * H) * kw).toFixed(2) + "px", "important")
+            draw(art); placeStatus()
+            if (g !== to) { raf = requestAnimationFrame(tick); return }
+            raf = 0
+            art.style.removeProperty("width"); art.style.removeProperty("transition")
+            snap() // the crisp wordmark or symbol takes over under the cells, then the cells fade
+            cv.style.transition = "opacity .22s ease"; cv.style.opacity = "0"
+            clearTimeout(fadeT); fadeT = window.setTimeout(() => { cv.remove(); placeStatus() }, 260)
+        }
+        listen(() => {
+            const to = want() ? END : 0
+            if (raf || (g === to && (html.getAttribute("data-g-logo") === "mark") === (to === END))) return
+            clearTimeout(fadeT); cv.style.transition = "none"; cv.style.opacity = "1"
+            last = performance.now(); raf = requestAnimationFrame(tick)
         })
     })
 }

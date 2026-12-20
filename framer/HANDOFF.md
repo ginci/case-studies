@@ -1180,3 +1180,10 @@ Batch A went live with this publish too.
 
 ## 20 Dec (f): published 6573cf73e
 - Live: the logo ends on the heavier symbol (MARK_BOLD mask) at 18.5x26 on desktop and 15.6x22 on phone; no page errors.
+
+## 20 Dec (g): logo morph on scroll, published ab9bb3cdb
+- The nav logo is the wordmark at the top of every page. It morphs into the symbol when the nav turns into its scrolled pill (`data-g-scrolled`, on past 56px, off under 32px) and morphs back at the top. It's one clock g (0 = wordmark, 1.1 = symbol), so a change of mind mid-way just turns it around. Same cells, stagger and ease as before. No auto morph on load any more.
+- No shrink on scroll: the logo stays 26px tall on desktop (wordmark 52 wide, symbol 18.48) and 22px on phone (44 / 15.64). The scrolled size rules for the wordmark, morph and mark were removed.
+- The box width is driven from the same clock as an inline !important width while the morph runs, because the desktop nav re-renders on scroll and drops a CSS width transition. The inline width is removed at rest. `data-g-logo` is morph (forward), unmorph (back: img hidden, wordmark width), mark, or absent (wordmark).
+- Reduced motion: the two states swap without the cells.
+- Live check: home and Work at 1440 and 390 load as the wordmark, morph to the symbol on scroll and back at the top; 0 errors. Headless desktop renders the live page at ~3-6 fps, so the timing looks slow there; the injected test (v65) at normal fps finishes in about 1.1s.
