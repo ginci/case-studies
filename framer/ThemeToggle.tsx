@@ -1419,6 +1419,67 @@ html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 18.4
   html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; }
   html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; height: 22px !important; background: #121211 !important; -webkit-mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; mask: url("${MARK_BOLD}") no-repeat center / 100% 100% !important; }
 }
+/* 20 Dec (round): studio steps as cards. Bigger titles, the same one-after-another reveal, and a pixel icon that re-forms on hover */
+html body .g-studio.g-st2 { max-width: 1200px; }
+.g-st-steps { gap: 16px; }
+.g-st-step { position: relative; align-items: flex-start; text-align: left; gap: 0; padding: 26px 24px 28px; box-sizing: border-box; background: rgba(244, 243, 238, .035); border: 1px solid rgba(244, 243, 238, .12);
+  transition: border-color .35s ease, background-color .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1); }
+.g-st-n { position: absolute; top: 24px; right: 22px; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .08em; color: #75746F; transition: color .3s ease; }
+.g-st-gl { grid-template-columns: repeat(5, 9px); gap: 3px; margin: 0 0 28px; }
+.g-st-gl i { width: 9px; height: 9px; transition: background-color .3s ease; }
+.g-st-step b { font: 400 22px/1.2 Outfit, sans-serif; letter-spacing: -0.01em; text-transform: none; color: #F4F3EE; margin-bottom: 10px; }
+.g-st-d { max-width: none; font-size: 15px; line-height: 1.5; color: #B3B2AC; }
+.g-st-run .g-st-step { animation: g-st-card .6s cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 220ms) both; }
+@keyframes g-st-card { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.g-st-done .g-st-step, .g-st-done .g-st-gl i.on { animation: none !important; }
+@keyframes g-st-wave { 0% { transform: none; } 35% { transform: scale(.35); opacity: .35; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  .g-st-step:hover { border-color: rgba(244, 243, 238, .3); background: rgba(244, 243, 238, .06); transform: translateY(-3px); }
+  .g-st-step:hover .g-st-gl i:not(.on) { background: rgba(244, 243, 238, .07); }
+  .g-st-step:hover .g-st-n { color: #F4F3EE; }
+  .g-st-done .g-st-step:hover .g-st-gl i.on { animation: g-st-wave .6s cubic-bezier(.2, .7, .2, 1) var(--h) both !important; }
+}
+@media (min-width: 810px) and (max-height: 820px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 64px !important; padding-bottom: 48px !important; }
+  .g-st-line { margin: 18px 0 22px; } .g-st-step { padding: 20px 20px 22px; } .g-st-n { top: 20px; } .g-st-gl { margin-bottom: 18px; }
+  html body .g-st2 .g-cta { margin-top: 28px !important; } html body .g-st2 .g-cta-sub { margin: 8px 0 14px !important; }
+}
+@media (max-width: 809px) {
+  .g-st-steps { gap: 10px; }
+  .g-st-step { padding: 14px 14px 16px; }
+  .g-st-n { top: 14px; right: 12px; font-size: 10px; }
+  .g-st-gl { grid-template-columns: repeat(5, 6px); gap: 2px; margin-bottom: 14px; } .g-st-gl i { width: 6px; height: 6px; }
+  .g-st-step b { font-size: 18px; margin-bottom: 6px; } .g-st-d { font-size: 13px; line-height: 1.4; }
+}
+@media (max-width: 809px) and (max-height: 760px) { .g-st-step { padding: 12px 12px 12px; } .g-st-gl { margin-bottom: 10px; } .g-st-step b { font-size: 16px; } .g-st-d { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .g-st-run .g-st-step { animation: none; } .g-st-step { transition: none; } }
+/* 20 Dec (round): Shots. A lighter blur, light mats under the shots, a clearer title chip and button, and an eye that opens on hover */
+.g-sx-cover::before { background: rgba(18, 18, 17, .12) !important; -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
+.g-sx-band { transition: opacity .2s linear; }
+html body .g-sx .g-ct-b, html body .g-shots-cv .g-ct-b { background: #ECEBE6; border-color: rgba(244, 243, 238, .6); }
+html[data-ginci-theme="light"] body .g-sx .g-ct-b, html[data-ginci-theme="light"] body .g-shots-cv .g-ct-b { background: #0B0B0A; border-color: rgba(244, 243, 238, .22); }
+html body .g-sxm-card, html body .g-sgrid-card { background: #ECEBE6 !important; }
+html[data-ginci-theme="light"] body .g-sxm-card, html[data-ginci-theme="light"] body .g-sgrid-card { background: #0B0B0A !important; }
+html body .g-ct-cap { background: linear-gradient(rgba(10, 10, 9, 0), rgba(10, 10, 9, .5)); padding: 28px 10px 10px; font-size: 11px; color: #E4E3DD; }
+/* light theme: the same dark chip and light button as the dark theme (values written pre-inversion), so they hold on white shots */
+html[data-ginci-theme="light"] body .g-ct-cap { background: linear-gradient(rgba(245, 245, 246, 0), rgba(245, 245, 246, .5)); color: #1B1C22; }
+html[data-ginci-theme="light"] body .g-ct-cap > span { background: rgba(243, 243, 244, .92); box-shadow: 0 0 0 1px rgba(11, 12, 17, .14); }
+html[data-ginci-theme="light"] body .g-ct-cap b { color: #000000; }
+html[data-ginci-theme="light"] body .g-ct-cap i { background: #0B0C11; color: #EDEDEE; box-shadow: 0 0 0 1px rgba(237, 237, 238, .35); }
+html body .g-ct-cap > span { background: rgba(12, 12, 11, .9); padding: 7px 9px; box-shadow: 0 0 0 1px rgba(244, 243, 238, .14); }
+html body .g-ct-cap b { color: #FFFFFF; }
+html body .g-ct-cap i { width: 30px; height: 30px; background: #F4F3EE; color: #121211; box-shadow: 0 0 0 1px rgba(18, 18, 17, .35); }
+.g-eye svg { width: 18px; height: 18px; overflow: visible; }
+.g-eye .g-eye-l, .g-eye .g-eye-p { transform-box: fill-box; transform-origin: center; }
+.g-eye .g-eye-l { transform: scaleY(.1); transition: transform .4s cubic-bezier(.2, .7, .2, 1) .05s; }
+.g-eye .g-eye-p { transform: scale(0); transition: transform .3s cubic-bezier(.2, .7, .2, 1) .28s; }
+.g-cv:not(.g-drag) .g-ct:hover .g-eye-l, .g-cv:not(.g-drag) .g-ct:hover .g-eye-p { transform: none; }
+@media (hover: none) { html body .g-ct-cap { padding: 6px; font-size: 9.5px; } html body .g-ct-cap > span { padding: 5px 7px; } }
+html body .g-cv-hint { background: #F4F3EE; color: #121211; border-color: #F4F3EE; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.g-modal figcaption { color: #D6D5CF; } .g-modal figcaption b { color: #FFFFFF; }
+.g-mimg { margin: 0 auto; transition: width .35s cubic-bezier(.2, .7, .2, 1), height .35s cubic-bezier(.2, .7, .2, 1); }
+/* 20 Dec (round): section headers sit closer to their line */
+html body ${N("Frame")}:has(+ ${N("Hairline")}) { padding-bottom: 14px !important; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -1574,6 +1635,7 @@ export function withStoryToggle(Component: any): ComponentType {
 // About statement: the words blur up into place every time "More about me" opens (Framer's own reveal runs once on
 // load, while the section is still closed). Closing clears it so the next open plays it again.
 let aboutAnims: Animation[] = []
+let stDoneT = 0
 // 3 Dec: the About becomes the studio. The same copy is in the Framer text (for search and no-JS); this renders the
 // designed version: paragraphs alternate left and right, and the words arrive one after another.
 const STUDIO_COPY = [
@@ -1602,10 +1664,10 @@ function renderStudio(): HTMLElement | null {
     const words = (t: string) => t.split(/\s+/).map((w) => `<span class="g-aw">${w}</span>`).join(" ")
     const glyph = (g: string[], k: number) => g.join("").split("").map((c, j) => {
         const x = j % 5, y = Math.floor(j / 5), d = Math.round(k * 220 + (4 - y) * 70 + x * 24 + hash2(x, y, 91 + k) * 60)
-        return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms"></i>`
+        return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms;--h:${(x + y) * 40}ms"></i>`
     }).join("")
     box.innerHTML = `<p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
-        `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step"><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
+        `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step" style="--k:${k}"><em class="g-st-n" aria-hidden="true">0${k + 1}</em><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
     const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
     cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
@@ -1632,7 +1694,7 @@ function playAboutWords(open: boolean) {
     const wash = st && (st as any).__gWash
     wash && wash(open ? 1 : 0)
     const box = st && st.querySelector<HTMLElement>(".g-st2")
-    if (box) { box.classList.remove("g-st-run"); box.querySelectorAll<HTMLElement>(".g-gl").forEach((e) => (e.style.background = gAcc())); if (open) { void box.offsetWidth; box.classList.add("g-st-run") } }
+    if (box) { clearTimeout(stDoneT); box.classList.remove("g-st-run", "g-st-done"); box.querySelectorAll<HTMLElement>(".g-gl").forEach((e) => (e.style.background = gAcc())); if (open) { void box.offsetWidth; box.classList.add("g-st-run"); stDoneT = window.setTimeout(() => box.classList.add("g-st-done"), 2000) } }
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1647,6 +1709,22 @@ function playAboutWords(open: boolean) {
             { duration: 700, delay: 260 + k++ * 42, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }))
 }
 
+// 20 Dec (round): where the studio and Featured work should land, under the nav (and above the phone menu button)
+const navBottom = () => { const nv = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth); return nv ? Math.max(0, Math.min(140, nv.getBoundingClientRect().bottom)) : 72 }
+function studioTop(sec: HTMLElement) { // the scroll position that centres the open studio in the free space (its top if it can't fit)
+    const box = sec.querySelector<HTMLElement>(".g-st2") || sec, rb = box.getBoundingClientRect(), nb = navBottom()
+    const room = window.innerHeight - nb - (window.innerWidth < 810 ? 76 : 0)
+    return Math.round(window.scrollY + rb.top - nb - Math.max(12, (room - rb.height) / 2))
+}
+function workHeadTop(work: HTMLElement | null | undefined) { // the Featured work heading, 24px under the nav
+    const head = work && (work.querySelector<HTMLElement>('[data-framer-name="Selected work"]') || work)
+    return head ? Math.round(head.getBoundingClientRect().top + window.scrollY - navBottom() - 24) : window.scrollY
+}
+function holdWheel() { // wheel and touch scrolling hold still (momentum can't carry the page on); returns the release
+    const stop = (e: Event) => e.preventDefault()
+    window.addEventListener("wheel", stop, { passive: false }); window.addEventListener("touchmove", stop, { passive: false })
+    return () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop) }
+}
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
 // Apply to the "More about me" chip. Toggles the "04 About" section and swaps
 // the chip's word More/Less.
@@ -1676,11 +1754,11 @@ export function withAboutToggle(Component: any): ComponentType {
                 // 20 Dec: the visible one (each breakpoint has its own copy; the first in the page can be a hidden one)
                 const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth) || null
                 sec && sec.querySelectorAll("[data-g-rv]").forEach((k) => k.setAttribute("data-g-in", ""))
-                // 20 Dec: bring the opened section up so its top sits at the top of the screen (it fits in one screen)
+                // 20 Dec: a short, smooth scroll so the opened studio sits centred under the nav, all of it on screen
                 if (sec && clicked.current) {
                     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
                     // wait for the section to finish opening, then glide its top to the top of the screen (and settle there)
-                    const go = (b: ScrollBehavior, max = 1e9) => { const y = Math.round(sec.getBoundingClientRect().top + window.scrollY), d = Math.abs(y - window.scrollY); if (d > 4 && d < max) window.scrollTo({ top: y, behavior: b }) }
+                    const go = (b: ScrollBehavior, max = 1e9) => { const y = studioTop(sec), d = Math.abs(y - window.scrollY); if (d > 4 && d < max) window.scrollTo({ top: y, behavior: b }) }
                     // 20 Dec: the section stays 0 tall for a moment and gains its top margin as it expands: wait until its
                     // height and position hold still, then scroll (a small settle afterwards, never a yank if they scrolled on)
                     let n = 0, lastTop = NaN
@@ -1709,6 +1787,8 @@ export function withAboutToggle(Component: any): ComponentType {
                 const root = document.documentElement
                 const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
                 root.setAttribute("data-g-closing", "")
+                // 20 Dec: the wheel and touch scrolling hold still while it folds, so momentum can't carry the page into the list
+                const release = holdWheel(), target = () => workHeadTop(work)
                 const ms = ((sec as any).__gSpace && (sec as any).__gSpace(false)) || 380
                 setTimeout(() => {
                     const before = work ? work.getBoundingClientRect().top : 0
@@ -1720,7 +1800,8 @@ export function withAboutToggle(Component: any): ComponentType {
                         if (work) window.scrollBy({ top: work.getBoundingClientRect().top - before, behavior: "instant" as ScrollBehavior })
                         requestAnimationFrame(() => requestAnimationFrame(() => {
                             root.removeAttribute("data-g-snap"); root.removeAttribute("data-g-closing")
-                            if (work && Math.abs(work.getBoundingClientRect().top) > 4) window.scrollTo({ top: work.getBoundingClientRect().top + window.scrollY, behavior: "smooth" })
+                            const y = target(); if (Math.abs(y - window.scrollY) > 4) window.scrollTo({ top: y, behavior: "smooth" }) // the Featured work heading, under the nav
+                            setTimeout(() => { const y2 = target(); if (Math.abs(y2 - window.scrollY) > 8) window.scrollTo({ top: y2, behavior: "auto" }); release() }, 750)
                         }))
                     }
                     requestAnimationFrame(place)
@@ -2434,12 +2515,12 @@ const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)")
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 // 6 Dec: one flicker for every cube edge (top band, footer edge, feed-off): light cubes on the dark page, thinning out
 // away from the dense side, each switching on and off at its own slow pace. Drawn at ~12fps.
-function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell: number, frame: number, denseTop: boolean, gain = 1, appear?: (x: number, y: number, rows: number) => number, inv = false) {
+function flickerCubes(ctx: CanvasRenderingContext2D, w: number, H: number, cell: number, frame: number, denseTop: boolean, gain = 1, appear?: (x: number, y: number, rows: number) => number, inv = false, dens = 1) {
     const cols = Math.ceil(w / cell), rows = Math.ceil(H / cell), off = denseTop ? 0 : H - rows * cell
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const t = denseTop ? 1 - y / rows : (y + 1) / rows // 1 on the dense side
         const slot = Math.floor((frame + hash2(x, y, 53) * 24) / (3 + hash2(x, y, 55) * 6))
-        if (hash2(x + slot * 131, y, 51) > Math.pow(t, 1.8) * 0.85) continue
+        if (hash2(x + slot * 131, y, 51) > Math.pow(t, 1.8) * 0.85 * dens) continue
         const k = appear ? appear(x, y, rows) : 1
         if (k <= 0) continue
         const glint = hash2(x + slot * 17, y, 57) < 0.05 || k < 1 // a mint flash as each cube lands
@@ -2528,11 +2609,11 @@ function breakPanel(host: HTMLElement, pal: Pal = SOFT) {
 // leave in reverse on close. ctx is set to the zone; dense = which side is the page (true = top).
 const bandDepth = (cell: number) => Math.max(cell * 6, Math.round((window.innerHeight * 0.24) / cell) * cell)
 const bandCell = () => (window.innerWidth < 810 ? 8 : 12)
-function breakCubes(ctx: CanvasRenderingContext2D, w: number, E: number, cell: number, frame: number, pageTop: boolean, el: number, k: number) {
+function breakCubes(ctx: CanvasRenderingContext2D, w: number, E: number, cell: number, frame: number, pageTop: boolean, el: number, k: number, dens = 1) {
     flickerCubes(ctx, w, E, cell, frame, pageTop, 3.6, (x, y, rows) => { // 24 Dec: light cubes (grey to white), no dark ones
         const yd = pageTop ? y : y // both ends land top to bottom, the way the page is read
         return clamp01((el - (0.05 + (yd / rows) * 0.45 + hash2(x, y + k, 35) * 0.55)) / 0.3)
-    }, isLight())
+    }, isLight(), dens)
 }
 // The studio: a darker space. Its fill fades in across each edge (no hard line) under the breaking cubes.
 const SPACE_FILL = "rgba(5, 5, 6, 0.9)"
@@ -2597,7 +2678,7 @@ function edgeBand(pageTop: boolean) {
     const draw = (now: number) => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, E)
         if (t0 < 0) return
-        breakCubes(ctx, w, E, cell, frame, pageTop, still ? 2 : (now - t0) / 1000, pageTop ? 0 : 700)
+        breakCubes(ctx, w, E, cell, frame, pageTop, still ? 2 : (now - t0) / 1000, pageTop ? 0 : 700, 0.4) // 20 Dec: fewer cubes
     }
     const onScreen = () => { const r = c.getBoundingClientRect(); return c.isConnected && r.bottom > 0 && r.top < window.innerHeight }
     const loop = (now: number) => {
@@ -3064,10 +3145,18 @@ function shotModal(list: any[], start: number, from: DOMRect | null) {
     const fig = m.querySelector("figure")!, box = m.querySelector<HTMLElement>(".g-mimg")!, [lo, hi] = Array.from(box.querySelectorAll("img"))
     const cap = m.querySelector("figcaption")!, link = cap.querySelector("a")!, count = m.querySelector(".g-mcount")!
     let i = start
-    hi.onload = () => hi.setAttribute("data-ok", "")
+    // 20 Dec: the shot at its own pixel size, capped to the screen (a screen-filling guess until the full image loads)
+    const fit = (nw: number, nh: number, real: boolean) => {
+        if (!nw || !nh) return
+        const ph = window.innerWidth < 810, mw = Math.min(window.innerWidth - (ph ? 24 : 80), 1600), mh = window.innerHeight - (ph ? 280 : 240)
+        const k = Math.min(real ? 1 : 1e9, mw / nw, mh / nh), w = Math.round(nw * k), h = Math.round(nh * k)
+        box.style.width = w + "px"; box.style.height = h + "px"; fig.style.width = Math.max(w, ph ? 0 : Math.min(mw, 440)) + "px"
+    }
+    const arOfShot = (s: any) => SV_AR[String(s.image || "").split("/").pop()!.split("?")[0]] || 1.6
+    hi.onload = () => { hi.setAttribute("data-ok", ""); fit(hi.naturalWidth, hi.naturalHeight, true) }
     const set = (dir: string) => {
         const s = list[i], t = String(s.title || "")
-        hi.removeAttribute("data-ok"); lo.src = svSrc(s, 512); hi.src = svSrc(s, 2048); hi.alt = t
+        hi.removeAttribute("data-ok"); fit(arOfShot(s) * 1000, 1000, false); lo.src = svSrc(s, 512); hi.src = svSrc(s, 2048); hi.alt = t
         cap.querySelector("b")!.textContent = t.split(": ")[0]; (cap.querySelector("span > span") as HTMLElement).textContent = t.split(": ")[1] || ""
         if (s.link) { link.href = s.link; link.style.display = "" } else link.style.display = "none"
         count.textContent = String(i + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0")
@@ -3134,7 +3223,7 @@ function shotStage(sec: HTMLElement) {
     const make = () => {
         const t = pool.pop(); if (t) return t
         const d = document.createElement("div"); d.className = "g-ct"
-        d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i aria-hidden="true">↗</i></span></div>`
+        d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i class="g-eye" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="g-eye-l" d="M2 12 7 7h10l5 5-5 5H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><rect class="g-eye-p" x="9.5" y="9.5" width="5" height="5" fill="currentColor"/></svg></i></span></div>`
         const im = d.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", ""); return d
     }
     const fill = (t: HTMLElement, i: number, w: number) => {
@@ -3177,10 +3266,13 @@ function shotStage(sec: HTMLElement) {
     const moved = () => { if (!cv.classList.contains("g-moved")) cv.classList.add("g-moved") }
     const pan = (dx: number, dy: number) => { ox += dx; dragY += dy; idle = performance.now(); if (Math.abs(dx) + Math.abs(dy) > 0.5) moved(); draw() }
     // the rows drift on their own while nobody is touching them
-    let dl = 0, ticking = false
+    let dl = 0, ticking = false, spd = 1, hov = false
+    pin.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") hov = !!(e.target as Element).closest(".g-ct") })
+    pin.addEventListener("pointerleave", () => { hov = false })
     const tick = (now: number) => {
         const dt = dl ? Math.min(64, now - dl) : 16; dl = now
-        if (now - idle > 1600 && !pin.matches(":hover")) { drift += dt * 0.018; draw() }
+        spd += ((now - idle > 1600 && !hov ? 1 : 0) - spd) * Math.min(1, dt / 240) // eases to a stop on a hovered shot, and back
+        if (spd > 0.003) { drift += dt * 0.018 * spd; draw() }
         if (started && !still && onScreen()) requestAnimationFrame(tick); else { dl = 0; ticking = false }
     }
     const onScreen = () => { const r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight }
@@ -3237,9 +3329,12 @@ function shotStage(sec: HTMLElement) {
         const r = sec.getBoundingClientRect(), vh = window.innerHeight
         if (r.top < vh * 0.9 && r.bottom > 0) {
             if (!started) { started = true; size() }
-            bt.play(); if (r.top < vh * 0.5) bb.play()
             if (!ticking && !still) { ticking = true; requestAnimationFrame(tick) }
-        } else if (r.top > vh) { bt.reset(); bb.reset() }
+        }
+        // 20 Dec: the cube edges only come in once the section reaches the top and pins, and fade out as it scrolls away
+        if (r.top <= 1 && r.bottom > 0) { bt.play(); bb.play() } else if (r.top > 1) { bt.reset(); bb.reset() }
+        const fo = String(Math.round(clamp01((r.bottom - vh * 0.4) / (vh * 0.6)) * 100) / 100)
+        bt.el.style.opacity = fo; bb.el.style.opacity = fo
         draw()
     })
     new ResizeObserver(() => { size(); draw() }).observe(pin)

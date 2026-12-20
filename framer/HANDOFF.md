@@ -1187,3 +1187,20 @@ Batch A went live with this publish too.
 - The box width is driven from the same clock as an inline !important width while the morph runs, because the desktop nav re-renders on scroll and drops a CSS width transition. The inline width is removed at rest. `data-g-logo` is morph (forward), unmorph (back: img hidden, wordmark width), mark, or absent (wordmark).
 - Reduced motion: the two states swap without the cells.
 - Live check: home and Work at 1440 and 390 load as the wordmark, morph to the symbol on scroll and back at the top; 0 errors. Headless desktop renders the live page at ~3-6 fps, so the timing looks slow there; the injected test (v65) at normal fps finishes in about 1.1s.
+
+## 20 Dec (h): studio cards and Shots round (uploaded, not published)
+Studio
+- The four steps are cards: numbered 01–04, 9px pixel icon, 22px titles (18px on phone), 15px lines. They reveal one after another (`--k` × 220ms), then `.g-st-done` (2s) stops the reveal so hover can run its own animation: the icon re-forms in a diagonal wave (`--h`), the card lifts and its border brightens. Short desktops (max-height 820px) get tighter padding; it fits 1280×720 (button at 582px).
+- Opening: `studioTop(sec)` centres the open studio in the space under the nav (and above the phone menu button), with one smooth scroll once the section has settled.
+- Auto-close on scroll: `holdWheel()` stops wheel and touch momentum while the studio folds, then the page lands on the Featured work heading (`workHeadTop`, 24px under the nav), with a correction at 750ms.
+Shots (home)
+- Fewer cubes (density 0.4). The edges only come in once the section reaches the top and pins, and fade out as the section scrolls away (opacity tied to its bottom edge). Before the pin: blur and shots only.
+- Lighter blur over the top and bottom (6px, 12% tint).
+- Title chip: solid dark with white text; the eye button is light, with a soft shade under the caption. The same in both themes (light-theme values are written pre-inversion). The "Drag to explore" chip is solid light.
+- Hover icon: a geometric eye that opens (lid, then pupil). Also on the Work canvas (Shots.tsx).
+- Drift: rows alternate direction; hovering a shot eases the motion to a stop and leaving eases it back (`hov` is set from pointerover on `.g-ct`; mouse only).
+- Viewer: the shot at its own pixel size, capped to the screen (it fills the screen until the full image loads, then fits the real size).
+- Light mats under the shots (#ECEBE6; pre-inverted in the light theme so they stay light), also on the Work canvas and the phone cards.
+Site
+- Section headers: 14px from the text to its line (`Frame:has(+ Hairline)`).
+Checked with an injected build on the live page at 1440×900, 1280×720, 390×844 (dark and light) and 375×667: everything above holds, 0 errors. Note for testing: opening the studio on the live page runs the old ensureStyle, so the harness re-applies the new CSS after the click.

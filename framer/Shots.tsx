@@ -278,7 +278,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
             const t = pool.pop()
             if (t) return t
             const d = document.createElement("div"); d.className = "g-ct"
-            d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i aria-hidden="true">↗</i></span></div>`
+            d.innerHTML = `<div class="g-ct-b"><img alt="" decoding="async" draggable="false"><span class="g-ct-cap"><span><b></b><span></span></span><i class="g-eye" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="g-eye-l" d="M2 12 7 7h10l5 5-5 5H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><rect class="g-eye-p" x="9.5" y="9.5" width="5" height="5" fill="currentColor"/></svg></i></span></div>`
             const im = d.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", "")
             return d
         }
