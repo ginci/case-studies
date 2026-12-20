@@ -1675,7 +1675,8 @@ export function withAboutToggle(Component: any): ComponentType {
             }
             playAboutWords(open)
             if (open) {
-                const sec = document.querySelector('[data-framer-name="04 About"]')
+                // 20 Dec: the visible one (each breakpoint has its own copy; the first in the page can be a hidden one)
+                const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth) || null
                 sec && sec.querySelectorAll("[data-g-rv]").forEach((k) => k.setAttribute("data-g-in", ""))
                 // 20 Dec: bring the opened section up so its top sits at the top of the screen (it fits in one screen)
                 if (sec && clicked.current) {

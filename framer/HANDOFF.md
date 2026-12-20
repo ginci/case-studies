@@ -1165,3 +1165,7 @@ Batch A went live with this publish too.
 - Studio: spacePanel removed (no break cubes, no dark fill). Centred: heading, a 28-cube line that fills green, four steps (STUDIO_STEPS: title, line, 5x5 glyph; "*" = colourway glint) that build cube by cube on open, then the CTA. Fits one screen at 1440x900, 1280x720, 390x844, 375x667 (short phones hide the CTA sub line). Opening scrolls the section top to the screen top after it expands.
 - Loader: bootCells samples only the wordmark (300/200px wide), built left to right.
 - Logo: setupLogoMorph. Wordmark -> symbol on every load (after the loader on home), ~1.1s cell morph, then the exact MARK_PNG crop (423x595, no stretch) at the wordmark height (26/22, phones 22/20). Reduced motion: symbol at once. html[data-g-logo] = morph | mark.
+
+## 20 Dec (c): published 599d2e04d
+- Live: logo morph runs (morph > mark, symbol 18.5x26 desktop, 15.6x22 phone); studio is How we work, no space canvas, 38 glyph cubes lit; no page errors.
+- Found live: on desktop the open-scroll used the first 04 About in the page (a hidden breakpoint copy) and stopped 110px short. Fixed to use the visible copy; uploaded, not yet published.
