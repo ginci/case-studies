@@ -1683,8 +1683,16 @@ export function withAboutToggle(Component: any): ComponentType {
                     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
                     // wait for the section to finish opening, then glide its top to the top of the screen (and settle there)
                     const go = (b: ScrollBehavior, max = 1e9) => { const y = Math.round(sec.getBoundingClientRect().top + window.scrollY), d = Math.abs(y - window.scrollY); if (d > 4 && d < max) window.scrollTo({ top: y, behavior: b }) }
-                    setTimeout(() => go(reduce ? "auto" : "smooth"), reduce ? 60 : 380)
-                    setTimeout(() => go(reduce ? "auto" : "smooth", 160), 1300) // a small settle only, never a yank if they have scrolled on
+                    // 20 Dec: the section stays 0 tall for a moment and gains its top margin as it expands: wait until its
+                    // height and position hold still, then scroll (a small settle afterwards, never a yank if they scrolled on)
+                    let n = 0, lastTop = NaN
+                    const wait = () => {
+                        const top = Math.round(sec.getBoundingClientRect().top + window.scrollY)
+                        if ((sec.offsetHeight < 120 || top !== lastTop) && n++ < 60) { lastTop = top; setTimeout(wait, 50); return }
+                        go(reduce ? "auto" : "smooth")
+                        setTimeout(() => go(reduce ? "auto" : "smooth", 160), 1100)
+                    }
+                    setTimeout(wait, 60)
                 }
             }
             clicked.current = false

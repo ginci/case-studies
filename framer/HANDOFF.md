@@ -1169,3 +1169,6 @@ Batch A went live with this publish too.
 ## 20 Dec (c): published 599d2e04d
 - Live: logo morph runs (morph > mark, symbol 18.5x26 desktop, 15.6x22 phone); studio is How we work, no space canvas, 38 glyph cubes lit; no page errors.
 - Found live: on desktop the open-scroll used the first 04 About in the page (a hidden breakpoint copy) and stopped 110px short. Fixed to use the visible copy; uploaded, not yet published.
+
+## 20 Dec (d): published 02a3214ce
+- Studio open-scroll: the section stays 0 tall for ~1s after opening, then gains a 120px top margin. The scroll now waits until its height and top hold still. Live: section top at 5/0/0px at 1440x900, 1280x720, 390x844; button ends at 615/600/612; no errors. (57af53122 had the visible-copy fix only.)
