@@ -1367,6 +1367,60 @@ html body ${ROW}.g-pm-alt .g-pm .g-pm-l { display: none !important; } html body 
   html body ${ROW}.g-focus .g-pm .g-pm-l { transform: translate(0, -50%) rotate(-6deg) scale(1); }
   html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -50%) rotate(6deg) scale(1); transition-delay: 0s; }
 }
+/* 20 Dec: the studio as "How we work": centred, one screen tall, cube glyphs that build as it opens */
+html[data-g-about] body ${N("04 About")} { padding-top: 104px !important; padding-bottom: 72px !important; }
+html body .g-studio.g-st2 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; margin: 0 auto; padding: 0 40px; max-width: 1040px; }
+.g-st2 .g-st-h { margin: 0; font: 400 clamp(26px, 2.6vw, 36px)/1.15 Outfit, sans-serif; letter-spacing: -0.02em; color: #F4F3EE; }
+.g-st-line { display: flex; justify-content: center; gap: 3px; margin: 28px 0 32px; }
+.g-st-line i { width: 6px; height: 6px; background: rgba(244, 243, 238, .16); }
+.g-st-run .g-st-line i { animation: g-st-fill .3s var(--d) both; }
+@keyframes g-st-fill { from { background: rgba(244, 243, 238, .16); } to { background: #6FD08C; } }
+.g-st-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; width: 100%; }
+.g-st-step { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.g-st-gl { display: grid; grid-template-columns: repeat(5, 7px); gap: 2px; margin-bottom: 6px; }
+.g-st-gl i { width: 7px; height: 7px; }
+.g-st-gl i.on { background: rgba(244, 243, 238, .88); }
+.g-st-run .g-st-gl i.on { animation: g-st-cube .34s var(--d) both; }
+@keyframes g-st-cube { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+.g-st-step b { font: 400 12px/1.3 "Geist Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #F4F3EE; }
+.g-st-d { max-width: 24ch; font: 400 15px/1.5 Outfit, sans-serif; color: #A3A29C; text-wrap: pretty; }
+html body .g-st2 .g-cta { align-self: center !important; margin-top: 48px !important; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+html body .g-st2 .g-cta .g-sp { max-width: 30ch; font-size: clamp(20px, 1.8vw, 26px) !important; text-align: center; }
+html body .g-st2 .g-cta-sub { margin: 10px 0 20px !important; max-width: 46ch; font-size: 14px !important; text-align: center; }
+@media (max-width: 809px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 84px !important; padding-bottom: 40px !important; }
+  html body .g-studio.g-st2 { padding: 0 20px; }
+  .g-st-line { margin: 18px 0 22px; } .g-st-line i { width: 5px; height: 5px; }
+  .g-st-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .g-st-step { gap: 6px; } .g-st-gl { grid-template-columns: repeat(5, 5px); margin-bottom: 4px; } .g-st-gl i { width: 5px; height: 5px; }
+  .g-st-step b { font-size: 11px; } .g-st-d { font-size: 13px; line-height: 1.4; }
+  html body .g-st2 .g-cta { margin-top: 28px !important; }
+  html body .g-st2 .g-cta .g-sp { font-size: 19px !important; } html body .g-st2 .g-cta-sub { font-size: 13px !important; margin: 8px 0 14px !important; }
+  html body .g-st2 .g-cta-btn { padding: 13px 16px 13px 18px !important; margin-top: 0 !important; }
+}
+/* short phones (375x667 and the like): tighter, and the CTA's sub line steps aside so the button clears the menu */
+@media (max-width: 809px) and (max-height: 760px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 72px !important; padding-bottom: 96px !important; }
+  .g-st2 .g-st-h { font-size: 24px; } .g-st-line { margin: 12px 0 16px; } .g-st-steps { gap: 14px 12px; }
+  .g-st-d { font-size: 12.5px; } html body .g-st2 .g-cta { margin-top: 18px !important; } html body .g-st2 .g-cta-sub { display: none !important; }
+  html body .g-st2 .g-cta .g-sp { font-size: 18px !important; margin-bottom: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .g-st-run .g-st-gl i.on, .g-st-run .g-st-line i { animation: none; } .g-st-line i { background: #6FD08C; } }
+/* 20 Dec: the logo morph. Word: the wordmark (above). Morph: the box narrows to the symbol's width while the cells move.
+   Mark: the symbol, the exact MARK_PNG crop (aspect 423:595, not stretched), as tall as the wordmark */
+html body ${N("Nav (fixed)")} ${N("Logo art")} { position: relative !important; overflow: visible !important; transition: width .85s cubic-bezier(.65, 0, .35, 1) .22s, height .3s ease, background-color .22s ease !important; }
+html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} img, html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} img { opacity: 0 !important; }
+html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 18.48px !important; }
+html[data-g-logo="morph"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; }
+.g-lmorph { position: absolute !important; left: 0; top: 0; pointer-events: none; z-index: 2; max-width: none !important; }
+html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 18.48px !important; height: 26px !important; background: #121211 !important; -webkit-mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -36.09px -20.36px / 91.7px 65.59px !important; mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -36.09px -20.36px / 91.7px 65.59px !important; }
+html[data-g-logo="mark"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; height: 22px !important; background: #121211 !important; -webkit-mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.54px -17.23px / 77.6px 55.5px !important; mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.54px -17.23px / 77.6px 55.5px !important; }
+@media (max-width: 809px) {
+  html[data-g-logo="morph"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; }
+  html[data-g-logo="morph"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.22px !important; }
+  html[data-g-logo="mark"] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 15.64px !important; height: 22px !important; background: #121211 !important; -webkit-mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.54px -17.23px / 77.6px 55.5px !important; mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -30.54px -17.23px / 77.6px 55.5px !important; }
+  html[data-g-logo="mark"][data-g-scrolled] body ${N("Nav (fixed)")} ${N("Logo art")} { width: 14.22px !important; height: 20px !important; background: #121211 !important; -webkit-mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -27.76px -15.66px / 70.54px 50.45px !important; mask: url("https://framerusercontent.com/images/I88AT8eURjYMFIBofIok9X11a8s.png") no-repeat -27.76px -15.66px / 70.54px 50.45px !important; }
+}
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -1529,6 +1583,15 @@ const STUDIO_COPY = [
     "Every project starts with your users. We ask the sharp questions early, prototype fast and test with real people, so every screen earns its place and every decision has a reason.",
     "We bring a stylist’s eye and an engineer’s patience to the details others skip, because that is where trust is won. If it doesn’t feel right, it isn’t done.",
 ]
+// 20 Dec: the studio is "How we work": a heading, four steps with cube glyphs, then the CTA. Steps and glyphs live here
+// together so the whole section can be swapped for another idea. Glyph rows: "x" = a cube, "*" = a colourway glint.
+const STUDIO_HEAD = "How we work"
+const STUDIO_STEPS = [
+    { t: "Listen", d: "We start with your users and ask the sharp questions early.", g: ["..x..", "x.x..", "x.x.x", "x*x.x", "xxxxx"] },
+    { t: "Shape", d: "We prototype fast, so ideas meet real screens in days.", g: ["..x..", ".x.x.", "x.*.x", ".x.x.", "..x.."] },
+    { t: "Test", d: "Real people try it first, so every screen earns its place.", g: [".....", "....x", "...x.", "x.*..", ".x..."] },
+    { t: "Ship", d: "We finish the details others skip. That is where trust is won.", g: ["..*..", ".xxx.", "x.x.x", "..x..", "..x.."] },
+]
 const STUDIO_CTA = "Have a product that deserves this kind of care?" // 10 Dec: reworked
 const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea to a live product that needs fixing."
 function renderStudio(): HTMLElement | null {
@@ -1537,9 +1600,14 @@ function renderStudio(): HTMLElement | null {
     const sec = st.closest<HTMLElement>('[data-framer-name="04 About"]')
     if (!sec) return null
     if (sec.querySelector(".g-studio")) return sec
-    const box = document.createElement("div"); box.className = "g-studio"
+    const box = document.createElement("div"); box.className = "g-studio g-st2"
     const words = (t: string) => t.split(/\s+/).map((w) => `<span class="g-aw">${w}</span>`).join(" ")
-    STUDIO_COPY.forEach((t, i) => { const p = document.createElement("p"); p.className = "g-sp " + (i % 2 ? "g-sp-r" : "g-sp-l"); p.innerHTML = words(t); box.appendChild(p) })
+    const glyph = (g: string[], k: number) => g.join("").split("").map((c, j) => {
+        const x = j % 5, y = Math.floor(j / 5), d = Math.round(k * 220 + (4 - y) * 70 + x * 24 + hash2(x, y, 91 + k) * 60)
+        return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms"></i>`
+    }).join("")
+    box.innerHTML = `<p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
+        `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step"><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
     const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
     cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
@@ -1555,7 +1623,7 @@ function renderStudio(): HTMLElement | null {
     // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
     sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove())
-    spacePanel(sec) // 21 Dec: the page breaks into a darker space with the top band's flickering cubes at each end
+    sec.querySelectorAll(":scope > canvas.g-break").forEach((e) => e.remove()) // 20 Dec: no break cubes or dark fill; the page background stays
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
@@ -1565,7 +1633,8 @@ function playAboutWords(open: boolean) {
     const st = renderStudio()
     const wash = st && (st as any).__gWash
     wash && wash(open ? 1 : 0)
-    if (open && st) (st as any).__gSpace?.(true)
+    const box = st && st.querySelector<HTMLElement>(".g-st2")
+    if (box) { box.classList.remove("g-st-run"); box.querySelectorAll<HTMLElement>(".g-gl").forEach((e) => (e.style.background = gAcc())); if (open) { void box.offsetWidth; box.classList.add("g-st-run") } }
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1608,13 +1677,13 @@ export function withAboutToggle(Component: any): ComponentType {
             if (open) {
                 const sec = document.querySelector('[data-framer-name="04 About"]')
                 sec && sec.querySelectorAll("[data-g-rv]").forEach((k) => k.setAttribute("data-g-in", ""))
-                // Bring the opened section up so its top sits at the middle of the screen.
+                // 20 Dec: bring the opened section up so its top sits at the top of the screen (it fits in one screen)
                 if (sec && clicked.current) {
                     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                    requestAnimationFrame(() => {
-                        const y = sec.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2
-                        if (y > window.scrollY + 8) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" })
-                    })
+                    // wait for the section to finish opening, then glide its top to the top of the screen (and settle there)
+                    const go = (b: ScrollBehavior, max = 1e9) => { const y = Math.round(sec.getBoundingClientRect().top + window.scrollY), d = Math.abs(y - window.scrollY); if (d > 4 && d < max) window.scrollTo({ top: y, behavior: b }) }
+                    setTimeout(() => go(reduce ? "auto" : "smooth"), reduce ? 60 : 380)
+                    setTimeout(() => go(reduce ? "auto" : "smooth", 160), 1300) // a small settle only, never a yank if they have scrolled on
                 }
             }
             clicked.current = false
@@ -2222,6 +2291,82 @@ function placeStatus() {
     html.setAttribute("data-g-status", "")
 }
 let statusRun = false
+// 20 Dec: on every load the nav logo starts as the "ginci designs" wordmark and morphs into the symbol. Both are sampled
+// into fine cells; each wordmark cell travels on a slight curve to a symbol cell (paired by position, staggered left to
+// right), then the crisp symbol (the exact MARK_PNG crop, never stretched) fades in under them. The logo box narrows
+// with it. Reduced motion: the symbol straight away.
+const MARK_CROP = [826, 466, 423, 595] // x, y, w, h of the symbol in MARK_PNG
+let logoMorphRun = false
+function setupLogoMorph() {
+    if (logoMorphRun) return
+    const html = document.documentElement
+    const art = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"] [data-framer-name="Logo art"]')).find((e) => e.offsetWidth)
+    const img = art?.querySelector("img") as HTMLImageElement | null
+    if (!art || !img) return
+    logoMorphRun = true
+    if (reduceMotion()) { html.setAttribute("data-g-logo", "mark"); return }
+    const wait = (fn: () => void) => { // after the loading screen on the home page, otherwise shortly after load
+        let n = 0
+        const q = () => { if ((document.getElementById("g-boot") || (document.querySelector('[data-framer-name="01 Hero"]') && !html.hasAttribute("data-g-boot-done"))) && n++ < 80) setTimeout(q, 100); else setTimeout(fn, 700) }
+        q()
+    }
+    const sample = (im: HTMLImageElement, sx: number, sy: number, sw: number, sh: number, gw: number, gh: number) => {
+        const S = 4, o = document.createElement("canvas"); o.width = gw * S; o.height = gh * S
+        const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
+        x.drawImage(im, sx, sy, sw, sh, 0, 0, o.width, o.height)
+        const d = x.getImageData(0, 0, o.width, o.height).data, out: [number, number][] = []
+        for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+            let a = 0
+            for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) a += d[((gy * S + j) * o.width + gx * S + i) * 4 + 3]
+            if (a / (S * S) > 110) out.push([gx, gy])
+        }
+        return out
+    }
+    Promise.all([loadImg(img.currentSrc || img.src), loadImg(MARK_PNG)]).then(([wd, mk]) => {
+        if (!wd || !mk) { html.setAttribute("data-g-logo", "mark"); return }
+        const R = 40 // cells per logo height
+        let A: [number, number][], B: [number, number][]
+        try {
+            A = sample(wd, 0, 0, wd.naturalWidth, wd.naturalHeight, R * 2, R)
+            const bw = Math.round(R * MARK_CROP[2] / MARK_CROP[3])
+            B = sample(mk, MARK_CROP[0], MARK_CROP[1], MARK_CROP[2], MARK_CROP[3], bw, R)
+        } catch { html.setAttribute("data-g-logo", "mark"); return }
+        if (!A.length || !B.length) { html.setAttribute("data-g-logo", "mark"); return }
+        // pair by position: both sorted left to right (then top to bottom), matched by rank
+        const key = (p: [number, number], w: number) => p[0] / w + p[1] / R * 0.02
+        A.sort((p, q) => key(p, R * 2) - key(q, R * 2)); B.sort((p, q) => key(p, R * 0.711) - key(q, R * 0.711))
+        const n = Math.max(A.length, B.length)
+        const P = Array.from({ length: n }, (_, i) => {
+            const a = A[Math.floor(i * A.length / n)], b = B[Math.floor(i * B.length / n)]
+            return { a, b, t: (a[0] / (R * 2)) * 0.32 + hash2(a[0], a[1], 5) * 0.08, c: (hash2(a[0], a[1], 7) - 0.5) * 0.5 }
+        })
+        wait(() => {
+            const cv = document.createElement("canvas"); cv.className = "g-lmorph"; cv.setAttribute("aria-hidden", "true")
+            art.appendChild(cv)
+            html.setAttribute("data-g-logo", "morph")
+            const ctx = cv.getContext("2d")!, t0 = performance.now(), D = 0.72, END = 1.1
+            const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+            const frame = (now: number) => {
+                const el = (now - t0) / 1000, H = art.getBoundingClientRect().height || 22, u = H / R, dpr = Math.min(2, window.devicePixelRatio || 1)
+                const W = Math.ceil(H * 2) + 2
+                if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round((H + 2) * dpr); cv.style.width = W + "px"; cv.style.height = H + 2 + "px" }
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H + 2); ctx.fillStyle = "#121211"
+                for (const q of P) {
+                    const k = ease(clamp01((el - q.t) / D)), x0 = q.a[0], y0 = q.a[1], x1 = q.b[0], y1 = q.b[1]
+                    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + q.c * Math.abs(x0 - x1) // a slight curve
+                    const x = (1 - k) * (1 - k) * x0 + 2 * (1 - k) * k * mx + k * k * x1, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * my + k * k * y1
+                    ctx.fillRect(x * u, y * u, u * 1.05, u * 1.05)
+                }
+                placeStatus()
+                if (el < END) { requestAnimationFrame(frame); return }
+                html.setAttribute("data-g-logo", "mark") // the crisp symbol fades in under the cells
+                cv.style.transition = "opacity .22s ease"; cv.style.opacity = "0"
+                setTimeout(() => { cv.remove(); placeStatus() }, 260)
+            }
+            requestAnimationFrame(frame)
+        })
+    })
+}
 function setupStatus() {
     placeStatus()
     if (statusRun) return
@@ -2596,27 +2741,24 @@ function loadImg(src: string): Promise<HTMLImageElement | null> {
 }
 function bootCells(w: number, h: number): Promise<{ cells: BootCell[]; cell: number; dx: number } | null> {
     const wm = document.querySelector('[data-framer-name="Logo art"] img') as HTMLImageElement | null
-    return Promise.all([loadImg(MARK_PNG), wm && (wm.currentSrc || wm.src) ? loadImg(wm.currentSrc || wm.src) : Promise.resolve(null)]).then(([mk, wd]) => {
-        if (!mk) return null
-        const phone = w < 810, cell = phone ? 3 : 4, MH = phone ? 64 : 92, MW = MH * 423 / 595, WW = wd ? (phone ? 150 : 210) : 0, WH = WW / 2, gap = wd ? (phone ? 14 : 22) : 0
-        const GW = MW + gap + WW, gx = Math.round((w - GW) / 2 / cell) * cell, gy = Math.round((h - MH) / 2 / cell) * cell
+    return Promise.all([Promise.resolve(null), wm && (wm.currentSrc || wm.src) ? loadImg(wm.currentSrc || wm.src) : Promise.resolve(null)]).then(([_mk, wd]) => {
+        // 20 Dec: the loader is the wordmark alone (no "gi" mark); it builds cube by cube from left to right
+        if (!wd) return null
+        const phone = w < 810, cell = phone ? 3 : 4, WW = phone ? 200 : 300, WH = WW / 2
+        const gx = Math.round((w - WW) / 2 / cell) * cell, gy = Math.round((h - WH) / 2 / cell) * cell
         const cells: BootCell[] = []
-        const sample = (paint: (x: CanvasRenderingContext2D) => void, W: number, H: number, ox: number, oy: number, m: boolean) => {
-            const o = document.createElement("canvas"); o.width = Math.ceil(W); o.height = Math.ceil(H)
-            const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
-            paint(x)
-            let d: Uint8ClampedArray
-            try { d = x.getImageData(0, 0, o.width, o.height).data } catch { return false }
-            for (let yy = 0; yy + cell <= o.height; yy += cell) for (let xx = 0; xx + cell <= o.width; xx += cell) {
-                let a = 0
-                for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) a += d[((yy + j) * o.width + xx + i) * 4 + 3]
-                if (a / (cell * cell) < 90) continue
-                cells.push({ x: ox + xx, y: oy + yy, m, t: m ? (1 - yy / H) * 0.7 + hash2(xx, yy, 71) * 0.3 : (xx / W) * 0.7 + hash2(xx, yy, 71) * 0.3 })
-            }
-            return true
+        const o = document.createElement("canvas"); o.width = Math.ceil(WW); o.height = Math.ceil(WH)
+        const x = o.getContext("2d", { willReadFrequently: true } as any) as CanvasRenderingContext2D
+        x.drawImage(wd, 0, 0, WW, WH)
+        let d: Uint8ClampedArray
+        try { d = x.getImageData(0, 0, o.width, o.height).data } catch { return null }
+        for (let yy = 0; yy + cell <= o.height; yy += cell) for (let xx = 0; xx + cell <= o.width; xx += cell) {
+            let a = 0
+            for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) a += d[((yy + j) * o.width + xx + i) * 4 + 3]
+            if (a / (cell * cell) < 90) continue
+            cells.push({ x: gx + xx, y: gy + yy, m: true, t: (xx / WW) * 0.7 + hash2(xx, yy, 71) * 0.3 })
         }
-        if (!sample((x) => x.drawImage(mk, 826, 466, 423, 595, 0, 0, MW, MH), MW, MH, gx, gy, true)) return null
-        if (wd) sample((x) => x.drawImage(wd, 0, 0, WW, WH), WW, WH, Math.round((gx + MW + gap) / cell) * cell, Math.round((gy + (MH - WH) / 2) / cell) * cell, false)
+        if (!cells.length) return null
         return { cells, cell, dx: phone ? 36 : 56 }
     })
 }
@@ -2635,14 +2777,14 @@ function bootLogo(): Promise<void> {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "rgb(18, 18, 17)"; ctx.fillRect(0, 0, w, h)
             const s = clamp01((el - 0.6) / 0.55), e = 1 - Math.pow(1 - s, 3) // the wordmark's slide (ease out)
             for (const q of L.cells) {
-                const k = q.m ? (el - q.t * 0.45) / 0.14 : (el - 0.6 - q.t * 0.25) / 0.2
+                const k = q.m ? (el - q.t * 0.7) / 0.16 : (el - 0.6 - q.t * 0.25) / 0.2
                 if (k <= 0) continue
                 ctx.globalAlpha = Math.min(1, k)
                 ctx.fillStyle = (q.m ? k < 1 : s < 1 && k < 1) || hash2(q.x, q.y, 73) < 0.04 ? gAcc() : "rgb(244, 243, 238)"
                 ctx.fillRect(q.m ? q.x : q.x - (1 - e) * L.dx, q.y, g, g)
             }
             ctx.globalAlpha = 1
-            if (el < 1.7) requestAnimationFrame(frame) // mark by ~0.6s, wordmark in by ~1.2s, a short hold
+            if (el < 1.4) requestAnimationFrame(frame) // 20 Dec: wordmark built by ~0.9s, a short hold
             else res()
         }
         requestAnimationFrame(frame)
@@ -3797,6 +3939,7 @@ function setupFX() {
     setupContact()
     setupNextWash()
     setupStatus()
+    setupLogoMorph()
     setupBand()
     setupBoot()
     setupFeedOff()

@@ -1160,3 +1160,8 @@ Batch A went live with this publish too.
 
 ## 20 Dec: published 6870bb8bf
 - Live at 390px: project rows pop one mockup, sides alternate (L R L R); Work Shots grid full width (x0, 390px, 38 cards, no sideways scroll); no page errors.
+
+## 20 Dec (b): studio "How we work", wordmark loader, logo morph (uploaded, not published)
+- Studio: spacePanel removed (no break cubes, no dark fill). Centred: heading, a 28-cube line that fills green, four steps (STUDIO_STEPS: title, line, 5x5 glyph; "*" = colourway glint) that build cube by cube on open, then the CTA. Fits one screen at 1440x900, 1280x720, 390x844, 375x667 (short phones hide the CTA sub line). Opening scrolls the section top to the screen top after it expands.
+- Loader: bootCells samples only the wordmark (300/200px wide), built left to right.
+- Logo: setupLogoMorph. Wordmark -> symbol on every load (after the loader on home), ~1.1s cell morph, then the exact MARK_PNG crop (423x595, no stretch) at the wordmark height (26/22, phones 22/20). Reduced motion: symbol at once. html[data-g-logo] = morph | mark.
