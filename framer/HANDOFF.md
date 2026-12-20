@@ -1157,3 +1157,6 @@ Batch A went live with this publish too.
 
 ## 26 Dec (b): project rows pop one mockup, alternating sides (uploaded, not published)
 - Rows get .g-pm-alt on every second visible row; odd rows show the left pop, even rows the right. Phones: 100px pop, vertically centred, nudged outward.
+
+## 20 Dec: published 6870bb8bf
+- Live at 390px: project rows pop one mockup, sides alternate (L R L R); Work Shots grid full width (x0, 390px, 38 cards, no sideways scroll); no page errors.
