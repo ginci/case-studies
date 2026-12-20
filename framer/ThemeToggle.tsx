@@ -1480,6 +1480,24 @@ html body .g-cv-hint { background: #F4F3EE; color: #121211; border-color: #F4F3E
 .g-mimg { margin: 0 auto; transition: width .35s cubic-bezier(.2, .7, .2, 1), height .35s cubic-bezier(.2, .7, .2, 1); }
 /* 20 Dec (round): section headers sit closer to their line */
 html body ${N("Frame")}:has(+ ${N("Hairline")}) { padding-bottom: 14px !important; }
+/* 20 Dec (headers): glyph + short uppercase label + a dotted cube line tight under it, the same everywhere */
+html body p.g-hd.g-hd { display: inline-grid !important; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 10px; row-gap: 9px; margin: 0;
+  font: 400 12px/1.2 "Geist Mono", ui-monospace, monospace !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: #F4F3EE !important; text-align: left; }
+html body .g-hd.g-hd .g-hd-t { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important; white-space: nowrap; }
+.g-hd-gl { display: grid; grid-template-columns: repeat(5, 3px); gap: 1px; }
+.g-hd-gl i { width: 3px; height: 3px; } .g-hd-gl i.on { background: #F4F3EE; }
+.g-hd-line { grid-column: 1 / -1; display: block; width: 100%; min-width: 112px; height: 4px;
+  background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .5) 0 4px, transparent 4px 7px); }
+html.g-hd-js .g-hd-line:not(.g-hd-in) { clip-path: inset(0 100% 0 0); }
+.g-hd-line.g-hd-in { animation: g-hd-draw var(--t, 600ms) steps(var(--n, 30), jump-end) both; }
+@keyframes g-hd-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .g-hd-line { animation: none !important; clip-path: none !important; } }
+html body [data-framer-name="Hairline"].g-hd-off { visibility: hidden !important; }
+html body [data-framer-name="Hairline"].g-hd-off ~ [data-framer-name="Work list"] { border-top-color: transparent !important; } /* phones: the list's own top rule, under the new header line */
+.g-inter-intro p.g-hd.g-hd { justify-self: center; align-self: center; }
+html body .g-st2 p.g-st-lab { align-self: center; margin-bottom: 22px; }
+@media (max-width: 809px) { html body p.g-hd.g-hd { font-size: 11px !important; column-gap: 8px; row-gap: 8px; } html body .g-st2 p.g-st-lab { margin-bottom: 12px; } .g-st2 .g-st-line { margin: 14px 0 16px; } }
+@media (max-width: 809px) and (max-height: 760px) { html body .g-st2 p.g-st-lab { display: none !important; } }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -1666,7 +1684,7 @@ function renderStudio(): HTMLElement | null {
         const x = j % 5, y = Math.floor(j / 5), d = Math.round(k * 220 + (4 - y) * 70 + x * 24 + hash2(x, y, 91 + k) * 60)
         return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms;--h:${(x + y) * 40}ms"></i>`
     }).join("")
-    box.innerHTML = `<p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
+    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
         `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step" style="--k:${k}"><em class="g-st-n" aria-hidden="true">0${k + 1}</em><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
     const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
     cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
@@ -1691,6 +1709,7 @@ function playAboutWords(open: boolean) {
     if (typeof document === "undefined") return
     aboutAnims.forEach((a) => a.cancel()); aboutAnims = []
     const st = renderStudio()
+    setupHeads()
     const wash = st && (st as any).__gWash
     wash && wash(open ? 1 : 0)
     const box = st && st.querySelector<HTMLElement>(".g-st2")
@@ -1721,9 +1740,15 @@ function workHeadTop(work: HTMLElement | null | undefined) { // the Featured wor
     return head ? Math.round(head.getBoundingClientRect().top + window.scrollY - navBottom() - 24) : window.scrollY
 }
 function holdWheel() { // wheel and touch scrolling hold still (momentum can't carry the page on); returns the release
-    const stop = (e: Event) => e.preventDefault()
+    let last = 0
+    const stop = (e: Event) => { last = performance.now(); e.preventDefault() }
     window.addEventListener("wheel", stop, { passive: false }); window.addEventListener("touchmove", stop, { passive: false })
-    return () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop) }
+    const off = () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop) }
+    return () => { // let go once the wheel has been quiet for a moment (trackpad momentum can run on for a second or two)
+        const t0 = performance.now()
+        const q = () => { const now = performance.now(); if (now - last > 280 || now - t0 > 2500) off(); else setTimeout(q, 80) }
+        q()
+    }
 }
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
 // Apply to the "More about me" chip. Toggles the "04 About" section and swaps
@@ -2483,6 +2508,58 @@ function setupStatus() {
 function setupFooterEdge() {
     // 7 Dec: no cube edge above the footer any more; the one at the very bottom of the page is the only footer effect
     document.querySelectorAll('[data-framer-name="06 Footer"] > canvas.g-edge').forEach((e) => e.remove())
+}
+// 20 Dec (headers): one pattern for every section header: a small pixel glyph (the studio cards' cubes), a short
+// uppercase label, and a dotted line of cubes tight under it that draws in once, cube by cube, as it scrolls into view.
+// Reduced motion: the line is there whole. The Framer hairline under "Featured work" steps aside for it.
+const HEAD_GL: Record<string, string[]> = {
+    work: ["xx.xx", "xx.xx", ".....", "xx.xx", "xx.x*"],
+    shots: ["xxxxx", "x...x", "x.*.x", "x...x", "xxxxx"],
+    studio: ["..x..", ".xxx.", "xx*xx", ".xxx.", "..x.."],
+    contact: ["xxxxx", "xx.xx", "x.*.x", "x...x", "xxxxx"],
+    more: ["x.x.x", ".....", "x.*.x", ".....", "x.x.x"],
+    outcomes: ["....*", "...xx", "..xxx", ".xxxx", "xxxxx"],
+    section: ["..x..", "...x.", "xxxx*", "...x.", "..x.."],
+}
+let headIO: IntersectionObserver | null = null
+function setupHeads() {
+    const html = document.documentElement, still = reduceMotion()
+    html.classList.add("g-hd-js")
+    if (!headIO && "IntersectionObserver" in window) headIO = new IntersectionObserver((es) => {
+        for (const e of es) {
+            if (!e.isIntersecting) continue
+            const el = e.target as HTMLElement, n = Math.max(8, Math.round(el.getBoundingClientRect().width / 7))
+            el.style.setProperty("--n", String(n)); el.style.setProperty("--t", Math.min(900, n * 22) + "ms")
+            el.classList.add("g-hd-in"); headIO!.unobserve(el)
+        }
+    }, { rootMargin: "0px 0px -10% 0px" })
+    const glyph = (k: string) => `<span class="g-hd-gl" aria-hidden="true">${HEAD_GL[k].join("").split("").map((c) =>
+        `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}"${c === "*" ? ` style="background:${gAcc()}"` : ""}></i>`).join("")}</span>`
+    const mark = (p: HTMLElement | null | undefined, key: string, text?: string) => {
+        if (!p || p.classList.contains("g-hd")) return
+        const t = (text || p.textContent || "").trim()
+        if (!t) return
+        p.classList.add("g-hd")
+        p.innerHTML = glyph(key) + `<span class="g-hd-t"></span><span class="g-hd-line" aria-hidden="true"></span>`
+        p.querySelector(".g-hd-t")!.textContent = t
+        const line = p.querySelector<HTMLElement>(".g-hd-line")!
+        if (still || !headIO) line.classList.add("g-hd-in"); else headIO.observe(line)
+        for (let e: HTMLElement | null = p, n = 0; e && n < 4; e = e.parentElement, n++) { // the hairline that used to sit under it
+            const sib = e.nextElementSibling as HTMLElement | null
+            if (sib && sib.getAttribute("data-framer-name") === "Hairline") { sib.classList.add("g-hd-off"); break }
+        }
+    }
+    const each = (sel: string, key: string | ((p: HTMLElement) => string), text?: string) =>
+        document.querySelectorAll<HTMLElement>(sel).forEach((p) => mark(p, typeof key === "string" ? key : key(p), text))
+    each('[data-framer-name="Selected work"] p:first-child', "work", "Work")
+    each('[data-framer-name="Work label"] p:first-child', "work")
+    each("p.g-sec-title", "shots")
+    each("p.g-st-lab", "studio")
+    each('[data-framer-name="Shelf label"] p:first-child', "more")
+    each('[data-framer-name="Chapter label"] p:first-child', (p) => (/contact/i.test(p.textContent || "") ? "contact" : "section"))
+    each("p.g-contact-label", "contact")
+    each('[data-framer-name="Outcomes label"] p:first-child', "outcomes")
+    each('[data-framer-name="Section label"] p:first-child', "section")
 }
 // 7 Dec: every page ends like the home page: the contact block (line, big email, socials) above the footer.
 function setupContact() {
@@ -4055,6 +4132,7 @@ function setupFX() {
     setupRows()
     setupFooterEdge()
     setupContact()
+    setupHeads()
     setupNextWash()
     setupStatus()
     setupLogoMorph()

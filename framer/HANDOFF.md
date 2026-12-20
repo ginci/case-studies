@@ -1204,3 +1204,10 @@ Shots (home)
 Site
 - Section headers: 14px from the text to its line (`Frame:has(+ Hairline)`).
 Checked with an injected build on the live page at 1440×900, 1280×720, 390×844 (dark and light) and 375×667: everything above holds, 0 errors. Note for testing: opening the studio on the live page runs the old ensureStyle, so the harness re-applies the new CSS after the click.
+
+## 20 Dec (i): section headers; published 0070c88a3 (studio/Shots round + headers), then b193dd85c (mobile pass)
+- Gift said in this session to publish once the run was done, then optimise for mobile and publish again.
+- `setupHeads()` (called in setupFX and when the studio renders) gives every section header the same pattern: a 5×5 pixel glyph in the studio cubes' style (`HEAD_GL`: work, shots, studio, contact, more, outcomes, section), a short uppercase Geist Mono label (12px, 11px on phone), and a dotted cube line under it (`.g-hd-line`, as wide as the label, min 112px). The line draws in cube by cube once (clip-path with steps(--n)), when it scrolls into view (IntersectionObserver). Reduced motion: whole.
+- Covered: Home "Featured work" (now "Work"), Shots, Studio (a new "Studio" label above "How we work"; hidden on short phones), More from me, Contact; Work page "Works" and Contact; case studies "Outcomes" and every "Section label". The Framer hairline under the header and, on phones, the Work list's top rule are hidden.
+- holdWheel now lets go only once the wheel has been quiet for 280ms (2.5s max), so trackpad momentum can't carry the page past the Featured work heading after the studio auto-closes.
+- Live checks: studio open centres it (desktop: section top 62 after settling; phone: box 73..755, button above the menu button); auto-close lands the heading 90px from the top (nav + 24); the phone viewer fits a 1140×855 shot at 366×275 with the caption under it; headers on Home, Work and Dado at 1440 and 390 in both themes; 0 errors.
