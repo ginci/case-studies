@@ -1177,3 +1177,6 @@ Batch A went live with this publish too.
 - The nav symbol is now `MARK_BOLD`, a 111×156 data-URI PNG (top of ThemeToggle.tsx). It is the MARK_PNG crop with a round dilation of 16 source px, so strokes are about 1px heavier: +1.06px at 26px, +0.89px at 22px, +0.81px at 20px. The dot moves up 32 source px so its gap to the stem stays the original 25. The aspect is padded to 423:595, so it fills the same logo boxes (18.48/15.64/14.22 wide); no layout change.
 - The mark CSS (desktop 26/22, phone 22/20) now uses `url(MARK_BOLD) center / 100% 100%`. The wordmark-to-symbol morph is unchanged, except that its target cells are sampled from MARK_BOLD so they land on the heavier symbol.
 - Checked with an injected build at 1440 and 390 in dark and light: the morph frames and the final symbol look right (art 18.5x26 / 15.6x22, 0 errors).
+
+## 20 Dec (f): published 6573cf73e
+- Live: the logo ends on the heavier symbol (MARK_BOLD mask) at 18.5x26 on desktop and 15.6x22 on phone; no page errors.
