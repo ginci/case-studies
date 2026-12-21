@@ -1591,8 +1591,10 @@ html body .g-sx-cover.g-b::before { opacity: var(--g-cb, 1); background: linear-
 html body .g-sx-cover .g-sx-band { z-index: 1; }
 /* the Shots header reads on any shot: white label, bright sub, and its own soft field (centred, no edges) */
 html body .g-sx .g-inter-intro { isolation: isolate; gap: 14px; }
-html body .g-sx .g-inter-intro::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(820px, 94vw); height: 260%; transform: translate(-50%, -50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(12, 13, 12, .9), rgba(12, 13, 12, .72) 50%, rgba(12, 13, 12, 0)); }
+html body .g-sx .g-inter-intro::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(900px, 96vw); height: 300%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--g-acc, 168, 230, 217), .1), rgba(var(--g-acc, 168, 230, 217), 0)), rgba(12, 13, 12, .74);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
 html body .g-sx .g-inter-sub { color: #ECEBE5 !important; font-weight: 400 !important; font-size: 18px !important; max-width: 46ch; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
 html body .g-sx .g-inter-intro p.g-hd.g-hd { color: #FFFFFF !important; }
 html body .g-sx .g-inter-intro .g-hd-line { background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .85) 0 4px, transparent 4px 7px); }
