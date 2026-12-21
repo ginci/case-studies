@@ -3352,7 +3352,7 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
 // page, 1 = mostly content). The page-side cubes nearest the break catch light: a light canvas (and a colourway glint)
 // drawn over them on the host. edges() gives the top and bottom of the cut in the masked element's coordinates.
 type PixEdges = { top: number; bottom: number; pt: number; pb: number }
-function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges | null) {
+function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges | null, depth = 1) {
     const still = reduceMotion(), PX = 4 // mask pixels per cube (the mask is scaled up, pixelated)
     masked.classList.add("g-pxm")
     const mk = () => { const c = document.createElement("canvas"); return [c, c.getContext("2d")!] as const }
@@ -3360,7 +3360,7 @@ function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges |
     const lights = [0, 1].map((k) => { const c = document.createElement("canvas"); c.className = "g-pxe " + (k ? "g-b" : "g-t"); c.setAttribute("aria-hidden", "true"); host.appendChild(c); return [c, c.getContext("2d")!] as const })
     let W = 0, cell = 12, rows = 18, cols = 0, E = 216, dpr = 1, raf = 0, last = 0, frame = 0, key = ""
     const size = () => {
-        W = masked.clientWidth || host.clientWidth; cell = bandCell(); E = bandDepth(cell); rows = Math.round(E / cell); cols = Math.ceil(W / cell)
+        W = masked.clientWidth || host.clientWidth; cell = bandCell(); rows = Math.max(6, Math.round((bandDepth(cell) * depth) / cell)); E = rows * cell; cols = Math.ceil(W / cell)
         dpr = Math.min(2, window.devicePixelRatio || 1)
         for (const c of [mt, mb]) { c.width = cols * PX; c.height = rows * PX }
         for (const [c] of lights) { c.width = Math.round(cols * cell * dpr); c.height = Math.round(E * dpr); c.style.width = cols * cell + "px"; c.style.height = E + "px" }
@@ -3441,7 +3441,7 @@ function setupWorkShotEdges() {
     document.querySelectorAll<HTMLElement>(".g-shots-cv .g-cv").forEach((cv) => {
         const layer = cv.querySelector<HTMLElement>(".g-cv-in")
         if (!layer || (cv as any).__gPx || !cv.offsetWidth) return
-        ;(cv as any).__gPx = pixEdge(layer, cv, () => ({ top: 0, bottom: layer.clientHeight || cv.clientHeight, pt: 0.55, pb: 0.55 }))
+        ;(cv as any).__gPx = pixEdge(layer, cv, () => ({ top: 0, bottom: layer.clientHeight || cv.clientHeight, pt: 0.5, pb: 0.5 }), 0.6) // a shallower break: the canvas is one screen tall
     })
 }
 // 21 Dec: the home page's Shots: a stage you can pan in every direction (drag, wheel, keys), staggered columns of shots
