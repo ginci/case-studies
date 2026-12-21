@@ -1233,3 +1233,17 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - Desktop: the two hover mockups beside a project title are held at least the page margin + 24px (64px) from the screen edges (setupRows clamps --g-pl/--g-pr); at 1440 they sit 230px+ in, at 1024 72px.
 - Phones: the focused row's mockup sits 36px in (was 10px), 88px wide; about 33px of clear space to the edge after the tilt.
 - 21 Dec (4) published 870be8047 (Gift's word). Live check: 1024 pops 72px+ from the edges, 390 phone mockups 33px; 0 page errors.
+
+## 22 Dec: new round (uploaded, NOT published)
+
+Merge first: another session (branch `claude/studio-shots-rework`, plus later direct uploads such as "21 Dec (k)") published studio v3 and Shots changes over this branch's 21 Dec work. ThemeToggle.tsx and Shots.tsx are now a three-way merge (base 0b7b05b, this branch, Framer's current files), so both sets of work are kept. The studio markup takes this round's new stage (studio v3's cards and icon code are removed); the studio close timing "(k)", the Shots pixel edge, the header field and the Work Shots hint come from the other session. Shots header sub stays 40px (Gift's later ask); its field is theirs.
+
+1. Menu button: `#g-fab-blur`, a soft blurred field behind it (fixed, z 70, radial mask), shown with the FAB, hidden while the menu is open.
+2. Section headers: chip and glyph kept; the dotted line is 10 cubes (67px).
+3. Studio rethought as a pixel stage (`.g-s3`, set up by `setupStudio3`): a cube field that ripples and lights under the pointer, a big looping 9x9 icon, and the step's number, name and line, with four tabs below. Each tab has its own looping icon and a stepped progress bar. Steps auto-advance every 4.2s; hovering a tab picks it, hovering the panel holds it, tap picks it on phones. Icons: Listen (equaliser), Shape (cubes re-form square, diamond, circle, plus), Test (viewfinder scan, then a check), Ship (arrow with speed lines). Reduced motion: still frames, no auto-advance.
+4. Music tag: at rest only white bars (no chip, border or blur); on hover a white chip with dark bars and what's playing.
+5. Logo: unchanged.
+6. /work Shots: the same frame as home (accent mat, 16px radius, 10px inset; 12px/6px on phones).
+7. Page headers: /work title 34px light, intro 15px muted, three project mockups beside the header from 1200px; case studies: title 40px light, lede 17px muted (56ch), a small mono year and industry line above the title (from ROW_META).
+
+Checked at 1440x900, 390x844 and 375x667 by injection into the live pages: no page errors, studio icons animate, studio button clear of the menu button on phones.

@@ -1546,9 +1546,97 @@ html body .g-studio.g-st2 { max-width: 1360px; }
 @media (max-width: 809px) and (max-height: 760px) { .g-st-step { padding: 12px 12px 13px; } .g-st-gl { margin-bottom: 10px; } .g-st-step b { font-size: 19px; padding-right: 30px; } .g-st-d { font-size: 13px; } .g-st2 .g-st-h { font-size: 24px; }
   .g-st-n { display: none; } .g-st-gl { position: absolute; top: 13px; right: 12px; grid-template-columns: repeat(5, 4px); gap: 1px; margin: 0; } .g-st-gl i { width: 4px; height: 4px; } } /* short phones: the icon moves into the corner */
 @media (max-width: 809px) { html body .g-st2 .g-cta-sub { display: none !important; } html body .g-st2 .g-cta .g-sp { margin-bottom: 16px !important; } } /* phones: room for the bigger cards above the menu button */
-html body .g-sx .g-inter-intro::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(980px, 92%); height: 240%; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(12, 12, 11, .8), rgba(12, 12, 11, .55) 55%, rgba(12, 12, 11, 0)); }
 @media (max-width: 809px) { html body ${N("01 Hero")}:has(> ${N("Hero portrait")}) { padding-bottom: 72px !important; } } /* 21 Dec: phones: the hero text and "The studio" sit above the Made in Framer badge (they overlapped it) */
+/* 22 Dec: menu button: a soft blur behind it, like the nav's, so it stands off the page */
+#g-fab-blur { position: fixed; z-index: 70; left: 50%; bottom: 0; width: min(560px, 100vw); height: 120px; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: rgba(18, 18, 17, .32); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask: radial-gradient(50% 50% at 50% 60%, #000 35%, transparent 100%); mask: radial-gradient(50% 50% at 50% 60%, #000 35%, transparent 100%); }
+html[data-g-fab]:not([data-g-menu]) #g-fab-blur { opacity: 1; }
+@media (max-width: 809px) { #g-fab-blur { height: 180px; -webkit-mask-position: 0 0; -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%); mask: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%); } }
+/* 22 Dec: section headers: the dotted line is 10 cubes */
+html body .g-hd .g-hd-line { width: 67px !important; min-width: 0 !important; justify-self: start; }
+/* 22 Dec: music tag: just the moving bars, white, at rest; a white chip with what's playing on hover */
+html ${N("Status row")} .g-np.g-np:not(.g-np-open):not(:hover) { background-color: transparent !important; border-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; opacity: 1 !important; }
+html ${N("Status row")} .g-np.g-np:not(.g-np-open):not(:hover) .g-np-bars i { background: #F4F3EE !important; }
+html ${N("Status row")} .g-np .g-np-bars { width: 12px; height: 14px; flex-basis: 12px; gap: 3px; } html ${N("Status row")} .g-np .g-np-bars i { width: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  html ${N("Status row")} .g-np.g-np:hover { max-width: 360px !important; background-color: #FFFFFF !important; border-color: #FFFFFF !important; color: #121211 !important; opacity: 1 !important; }
+  html ${N("Status row")} .g-np:hover .g-np-more { opacity: 1 !important; } html ${N("Status row")} .g-np:hover .g-np-bars i { background: #121211 !important; opacity: 1 !important; }
+}
+/* 22 Dec: the studio as a pixel stage */
+html body .g-studio.g-st2.g-s3 { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab lab" "h cta" "stage stage" "tabs tabs"; column-gap: 40px; align-items: end;
+  max-width: 1200px; width: 100%; padding: 0 40px; box-sizing: border-box; text-align: left; }
+html body .g-st2.g-s3 > p.g-st-lab { grid-area: lab; justify-self: start; align-self: start; margin: 0 0 20px !important; }
+.g-s3 > .g-s3-h { grid-area: h; margin: 0; font: 400 clamp(40px, 4.2vw, 60px)/1.02 Outfit, sans-serif; letter-spacing: -0.03em; color: #F4F3EE; }
+html body .g-st2.g-s3 > .g-cta { grid-area: cta; margin: 0 !important; align-self: end !important; flex-direction: row; align-items: center; gap: 20px; text-align: right; }
+html body .g-st2.g-s3 .g-cta .g-sp { margin: 0 !important; max-width: 26ch; font-size: 16px !important; line-height: 1.4; text-align: right; color: #A3A29C; }
+html body .g-st2.g-s3 .g-cta-sub { display: none !important; }
+.g-s3-stage { grid-area: stage; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 56px; margin-top: 28px; padding: 44px 48px; min-height: 340px;
+  box-sizing: border-box; border: 1px solid rgba(244, 243, 238, .14); background: rgba(12, 12, 11, .55); overflow: hidden; }
+.g-s3-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.g-s3-big { position: relative; display: block; width: 252px; height: 252px; }
+.g-s3-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.g-s3-copy.g-in { animation: g-s3-in .45s steps(7, jump-end) both; }
+@keyframes g-s3-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.g-s3-n { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .12em; color: #8E8D87; }
+.g-s3-t { font: 400 clamp(52px, 5.6vw, 84px)/1 Outfit, sans-serif; letter-spacing: -0.03em; color: #F4F3EE; }
+.g-s3-d { max-width: 30ch; font: 400 20px/1.45 Outfit, sans-serif; color: #B3B2AC; text-wrap: pretty; }
+.g-s3-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgba(244, 243, 238, .14); border-top: 0; }
+.g-s3-tab { all: unset; position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px 20px; box-sizing: border-box; cursor: pointer; color: #8E8D87;
+  border-right: 1px solid rgba(244, 243, 238, .14); transition: background-color .3s ease, color .3s ease; }
+.g-s3-tab:last-child { border-right: 0; }
+.g-s3-tab canvas { flex: none; width: 36px; height: 36px; opacity: .5; transition: opacity .3s ease; }
+.g-s3-tab em { font: 400 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .1em; }
+.g-s3-tab b { font: 400 20px/1.1 Outfit, sans-serif; color: inherit; }
+.g-s3-tab:hover, .g-s3-tab.g-on { color: #F4F3EE; } .g-s3-tab.g-on { background: rgba(244, 243, 238, .06); }
+.g-s3-tab:hover canvas, .g-s3-tab.g-on canvas { opacity: 1; }
+.g-s3-tab:focus-visible { outline: 2px solid #6FD08C; outline-offset: -2px; }
+.g-s3-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--g-s3-acc, #6FD08C) 0 6px, transparent 6px 9px); clip-path: inset(0 100% 0 0); }
+.g-s3-tab.g-on .g-s3-bar { animation: g-s3-bar 4.2s steps(24, jump-end) both; }
+.g-s3-hold .g-s3-tab.g-on .g-s3-bar { animation-play-state: paused; }
+@keyframes g-s3-bar { to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .g-s3-copy.g-in, .g-s3-tab.g-on .g-s3-bar { animation: none; clip-path: none; } }
+@media (min-width: 810px) and (max-height: 820px) { .g-s3-stage { min-height: 280px; padding: 32px 40px; margin-top: 20px; } .g-s3-big { width: 200px; height: 200px; } .g-s3-tab { padding: 14px 18px 16px; } }
+@media (max-width: 809px) {
+  html body .g-studio.g-st2.g-s3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lab" "h" "stage" "tabs" "cta"; padding: 0 16px; }
+  html body .g-st2.g-s3 > p.g-st-lab { margin-bottom: 12px !important; }
+  .g-s3 > .g-s3-h { font-size: 34px; }
+  .g-s3-stage { grid-template-columns: auto minmax(0, 1fr); gap: 18px; margin-top: 16px; padding: 18px; min-height: 0; }
+  .g-s3-big { width: 96px; height: 96px; }
+  .g-s3-copy { gap: 6px; } .g-s3-t { font-size: 30px; } .g-s3-d { font-size: 14px; line-height: 1.4; }
+  .g-s3-tab { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 10px 14px; }
+  .g-s3-tab canvas { width: 28px; height: 28px; } .g-s3-tab em { display: none; } .g-s3-tab b { font-size: 14px; }
+  html body .g-st2.g-s3 > .g-cta { margin-top: 20px !important; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; justify-self: start; }
+  html body .g-st2.g-s3 .g-cta .g-sp { text-align: left; max-width: none; font-size: 17px !important; color: #D6D5CF; }
+}
+@media (max-width: 809px) and (max-height: 760px) { .g-s3 > .g-s3-h { font-size: 28px; } .g-s3-stage { padding: 14px; margin-top: 12px; } .g-s3-big { width: 80px; height: 80px; } .g-s3-t { font-size: 26px; } .g-s3-d { font-size: 13px; } .g-s3-tab { padding: 10px 8px 12px; } }
+/* 22 Dec: /work Shots cards framed like the home page */
+html body .g-shots-cv .g-ct-b { border-radius: 16px !important; padding: 10px !important; }
+html body .g-shots-cv .g-ct img { inset: 10px !important; width: calc(100% - 20px) !important; height: calc(100% - 20px) !important; border-radius: 10px !important; }
+html body .g-shots-cv .g-ct-cap { left: 10px !important; right: 10px !important; bottom: 10px !important; border-radius: 0 0 10px 10px !important; }
+@media (max-width: 809px) { html body .g-shots-cv .g-ct-b { border-radius: 12px !important; padding: 6px !important; } html body .g-shots-cv .g-ct img { inset: 6px !important; width: calc(100% - 12px) !important; height: calc(100% - 12px) !important; border-radius: 8px !important; } html body .g-shots-cv .g-ct-cap { left: 6px !important; right: 6px !important; bottom: 6px !important; } }
+/* 22 Dec: quiet page headers (Work and case studies): lighter, smaller type, more air, mockups beside the Work header */
+html body ${N("Work title")} p { font-size: 34px !important; line-height: 1.22 !important; font-weight: 300 !important; letter-spacing: -0.015em !important; color: #E9E8E3 !important; max-width: 21ch; }
+html body ${N("Work intro")} p { font-size: 15px !important; line-height: 1.65 !important; color: #8E8D87 !important; max-width: 40ch; }
+${N("Work header")} { position: relative !important; }
+.g-wh { position: absolute; right: 0; top: 50%; width: 46%; max-width: 640px; height: 330px; transform: translateY(-40%); pointer-events: none; }
+.g-wh img { position: absolute; width: 300px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid rgba(244, 243, 238, .14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85);
+  animation: g-wh-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+.g-wh-0 { right: 230px; top: 28px; rotate: -4deg; animation-delay: .1s !important; }
+.g-wh-1 { right: 24px; top: 0; rotate: 3deg; z-index: 1; animation-delay: .22s !important; }
+.g-wh-2 { right: 120px; top: 150px; rotate: -1deg; z-index: 2; animation-delay: .34s !important; }
+@keyframes g-wh-in { from { opacity: 0; translate: 0 24px; } to { opacity: .94; translate: 0 0; } }
+${LIGHT} .g-wh img { filter: invert(1) hue-rotate(180deg); }
+@media (max-width: 1199px) { .g-wh { display: none; } }
+@media (prefers-reduced-motion: reduce) { .g-wh img { animation: none; opacity: .94; } }
+html body ${N("Case study page")} ${N("Title")} p { font-size: 40px !important; line-height: 1.1 !important; font-weight: 300 !important; letter-spacing: -0.02em !important; }
+html body ${N("Case study page")} ${N("Lede")} p { font-size: 17px !important; line-height: 1.65 !important; color: #A3A29C !important; max-width: 56ch; }
+.g-cs-kick { margin: 0 0 14px !important; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8E8D87; }
+@media (max-width: 809px) {
+  html body ${N("Work title")} p { font-size: 26px !important; } html body ${N("Work intro")} p { font-size: 14px !important; }
+  html body ${N("Case study page")} ${N("Title")} p { font-size: 30px !important; } html body ${N("Case study page")} ${N("Lede")} p { font-size: 15px !important; }
+  .g-cs-kick { font-size: 10px; margin-bottom: 10px !important; }
+}
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -1563,6 +1651,99 @@ html body #g-fab .g-fab-tg { background: #121211; width: 32px !important; height
 #g-fab .g-fab-tg span i.g-on { background: #6FD08C !important; }
 html[data-g-menu] #g-fab .g-fab-tg span i { background: #F4F3EE !important; }
 @media (max-width: 809px) { html body #g-fab .g-fab-tg { width: 28px !important; height: 28px; } }
+/* 21 Dec (studio v3): split header, big cards with living pixel icons and the pixel hover, split close */
+html[data-g-about] body ${N("04 About")} { padding-top: 112px !important; padding-bottom: 112px !important; }
+html body .g-studio.g-st3 { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; text-align: left; }
+.g-st3-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; column-gap: 48px; row-gap: 28px; margin-bottom: 48px; }
+.g-st3-hl { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+html body .g-st3 p.g-st-lab { margin: 0; align-self: flex-start; }
+.g-st3 .g-st-h { margin: 0; font: 400 clamp(48px, 5.6vw, 84px)/0.98 Outfit, sans-serif; letter-spacing: -0.04em; color: #F4F3EE; }
+.g-st3-hr { display: flex; flex-direction: column; gap: 24px; padding-bottom: 10px; }
+.g-st3-intro { margin: 0; max-width: 40ch; font: 300 17px/1.5 Outfit, sans-serif; color: #B3B2AC; text-wrap: pretty; }
+.g-st3-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.g-st3-seg { display: flex; flex-direction: column; gap: 9px; }
+.g-st3-seg em { font: 400 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .1em; color: #75746F; transition: color .3s ease; }
+.g-st3-seg > span { display: flex; gap: 3px; }
+.g-st3-seg i { flex: 1 1 0; height: 6px; background: rgba(244, 243, 238, .14); transition: background-color .3s ease; }
+.g-st-run .g-st3-seg i { animation: g-st-fill .3s var(--d) both; }
+.g-st-done .g-st3-seg i { animation: none; background: #6FD08C; }
+.g-st-done.g-st3-hov .g-st3-seg:not(.g-hot) i { background: rgba(244, 243, 238, .18); }
+.g-st3-seg.g-hot em { color: #F4F3EE; }
+.g-st3-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.g-st3-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 460px; padding: 24px 24px 28px; box-sizing: border-box; overflow: hidden;
+  background: rgba(244, 243, 238, .028); border: 1px solid rgba(244, 243, 238, .1); transition: border-color .35s ease, background-color .35s ease; }
+.g-st3-card > canvas.g-inter-px { z-index: 0; }
+.g-st3-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #75746F; }
+.g-st3-top em { font-style: normal; color: #A3A29C; transition: color .3s ease; }
+.g-st3-top span { transition: color .3s ease; }
+.g-st3-ic { position: relative; z-index: 1; display: block; width: 100%; flex: 1 1 auto; min-height: 170px; margin: 24px 0 28px; }
+.g-st3-txt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.g-st3-txt b { font: 400 30px/1.1 Outfit, sans-serif; letter-spacing: -0.02em; color: #F4F3EE; }
+.g-st3-txt span { font: 300 15px/1.5 Outfit, sans-serif; color: #A3A29C; text-wrap: pretty; min-height: 4.5em; }
+.g-st-run .g-st3-card { animation: g-st-card .7s cubic-bezier(.2, .7, .2, 1) calc(120ms + var(--k) * 140ms) both; }
+.g-st-done .g-st3-card { animation: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .g-st3-card:hover { border-color: rgba(244, 243, 238, .3); background: rgba(244, 243, 238, .045); }
+  .g-st3-card:hover .g-st3-top em, .g-st3-card:hover .g-st3-top span { color: #F4F3EE; }
+}
+html body .g-st3 .g-st3-cta { align-self: stretch !important; display: flex !important; flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; gap: 48px;
+  margin: 72px 0 0 !important; padding-top: 44px; text-align: left !important;
+  background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .3) 0 4px, transparent 4px 7px) 0 0 / 100% 4px no-repeat; }
+.g-st3-cl { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+html body .g-st3 .g-st3-cta .g-sp { max-width: 20ch; margin: 0; font-size: clamp(30px, 3.2vw, 48px) !important; line-height: 1.08; letter-spacing: -0.03em; text-align: left; }
+html body .g-st3 .g-st3-cta .g-cta-sub { margin: 0 !important; max-width: 50ch; font-size: 16px !important; text-align: left; }
+html body .g-st3 .g-st3-cta .g-cta-btn { flex: none; margin: 0 0 4px !important; }
+@media (min-width: 810px) and (max-width: 1199px) {
+  .g-st3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-st3-card { min-height: 400px; }
+  .g-st3-head { grid-template-columns: 1fr; }
+}
+@media (min-width: 1200px) and (max-height: 820px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 80px !important; padding-bottom: 80px !important; }
+  .g-st3 .g-st-h { font-size: clamp(44px, 4.6vw, 64px); } .g-st3-head { margin-bottom: 36px; } .g-st3-card { min-height: 400px; } .g-st3-ic { min-height: 140px; margin: 16px 0 20px; }
+}
+@media (max-width: 809px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 88px !important; padding-bottom: 72px !important; }
+  html body .g-studio.g-st3 { padding: 0 20px; }
+  .g-st3-head { grid-template-columns: 1fr; row-gap: 20px; margin-bottom: 28px; } .g-st3-hl { gap: 20px; }
+  .g-st3 .g-st-h { font-size: 44px; } .g-st3-intro { font-size: 15px; } .g-st3-hr { gap: 18px; padding-bottom: 0; }
+  .g-st3-cards { display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .g-st3-cards::-webkit-scrollbar { display: none; }
+  .g-st3-card { flex: 0 0 78vw; max-width: 340px; min-height: 400px; padding: 20px 20px 24px; scroll-snap-align: start; }
+  .g-st3-ic { min-height: 150px; margin: 18px 0 22px; }
+  .g-st3-txt b { font-size: 26px; } .g-st3-txt span { font-size: 14px; }
+  html body .g-st3 .g-st3-cta { flex-direction: column !important; align-items: flex-start !important; gap: 24px; margin-top: 40px !important; padding-top: 28px; }
+  html body .g-st3 .g-st3-cta .g-sp { font-size: 30px !important; } html body .g-st3 .g-st3-cta .g-cta-sub { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .g-st-run .g-st3-card, .g-st-run .g-st3-seg i { animation: none; } .g-st3-seg i { background: #6FD08C; } }
+/* 21 Dec (cutoff): the Shots stage breaks up into the page (pixEdge). The mask is scaled up, so it stays square; the shots keep smooth scaling */
+/* the off-screen close collapses the studio in one frame (beats the closing transition above) */
+html[data-g-snap]:not([data-g-about]) body ${N("04 About")}, html[data-g-snap]:not([data-g-about]) body ${N("04 About")} * { transition: none !important; animation: none !important; }
+.g-pxm { image-rendering: pixelated; } .g-pxm * { image-rendering: auto; }
+canvas.g-pxe { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 0 !important; border: 0 !important; max-width: none !important; }
+.g-shots-cv .g-cv-in { position: absolute; inset: 0; }
+/* the blur covers wait for the pin (top) and leave before the end (bottom); a colour field (the page tone, a hint of the colourway) under the blur */
+html body .g-sx-cover.g-t::before { opacity: var(--g-ct, 0); background: linear-gradient(rgba(13, 14, 13, .78), rgba(13, 14, 13, .42) 60%, rgba(13, 14, 13, 0)),
+  radial-gradient(70% 110% at 50% 0%, rgba(var(--g-acc, 168, 230, 217), .16), rgba(var(--g-acc, 168, 230, 217), 0) 70%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important; backdrop-filter: blur(14px) saturate(1.15) !important;
+  -webkit-mask: linear-gradient(#000 50%, transparent) !important; mask: linear-gradient(#000 50%, transparent) !important; }
+html body .g-sx-cover.g-b::before { opacity: var(--g-cb, 1); background: linear-gradient(rgba(13, 14, 13, 0), rgba(13, 14, 13, .55) 60%, rgba(13, 14, 13, .78)),
+  radial-gradient(70% 110% at 50% 100%, rgba(var(--g-acc, 168, 230, 217), .12), rgba(var(--g-acc, 168, 230, 217), 0) 70%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important; backdrop-filter: blur(14px) saturate(1.15) !important; }
+html body .g-sx-cover .g-sx-band { z-index: 1; }
+/* the Shots header reads on any shot: white label, bright sub, and its own soft field (centred, no edges) */
+html body .g-sx .g-inter-intro { isolation: isolate; gap: 14px; }
+html body .g-sx .g-inter-intro::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(900px, 96vw); height: 300%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--g-acc, 168, 230, 217), .1), rgba(var(--g-acc, 168, 230, 217), 0)), rgba(12, 13, 12, .74);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); }
+html body .g-sx .g-inter-sub { color: #ECEBE5 !important; font-weight: 400 !important; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
+html body .g-sx .g-inter-intro p.g-hd.g-hd { color: #FFFFFF !important; }
+html body .g-sx .g-inter-intro .g-hd-line { background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .85) 0 4px, transparent 4px 7px); }
+/* 21 Dec: the Work page's Shots match the home Shots: the same card (8px light mat), the hint at the foot */
+html body .g-shots-cv .g-ct-b { padding: 8px; }
+html body .g-shots-cv .g-ct img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+html body .g-shots-cv .g-ct-cap { left: 8px; right: 8px; bottom: 8px; }
+html body .g-shots-cv .g-cv-hint { top: auto; bottom: 88px; z-index: 4; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1715,14 +1896,18 @@ const STUDIO_COPY = [
 // 20 Dec: the studio is "How we work": a heading, four steps with cube glyphs, then the CTA. Steps and glyphs live here
 // together so the whole section can be swapped for another idea. Glyph rows: "x" = a cube, "*" = a colourway glint.
 const STUDIO_HEAD = "How we work"
+// 21 Dec (studio v3): bigger cards, each with a living pixel icon, the site's pixel hover,
+// a split header (section label + title on the left, intro + a four-step track on the right) and a split close
+// (headline + supporting copy on the left, the button on the right). t = title, d = line, v = the mono tag over the title.
 const STUDIO_STEPS = [
-    { t: "Listen", d: "We start with your users and ask the sharp questions early.", g: ["..x..", "x.x..", "x.x.x", "x*x.x", "xxxxx"] },
-    { t: "Shape", d: "We prototype fast, so ideas meet real screens in days.", g: ["..x..", ".x.x.", "x.*.x", ".x.x.", "..x.."] },
-    { t: "Test", d: "Real people try it first, so every screen earns its place.", g: [".....", "....x", "...x.", "x.*..", ".x..."] },
-    { t: "Ship", d: "We finish the details others skip. That is where trust is won.", g: ["..*..", ".xxx.", "x.x.x", "..x..", "..x.."] },
+    { t: "Listen", v: "Discovery", d: "We start with your users and ask the sharp questions early, before a single screen exists." },
+    { t: "Shape", v: "Prototype", d: "We prototype fast, so ideas meet real screens in days, not weeks." },
+    { t: "Test", v: "Validate", d: "Real people try it first, so every screen earns its place before it ships." },
+    { t: "Ship", v: "Deliver", d: "We finish the details others skip and stay close through launch. That is where trust is won." },
 ]
+const STUDIO_INTRO = "Four steps we run on every product, from the first question to the day it ships."
 const STUDIO_CTA = "Have a product that deserves this kind of care?" // 10 Dec: reworked
-const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea to a live product that needs fixing."
+const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea on a napkin to a live product that needs fixing. We reply within two working days."
 function renderStudio(): HTMLElement | null {
     const st = document.querySelector<HTMLElement>('[data-framer-name^="Statement"]')
     if (!st) return null
@@ -1735,8 +1920,11 @@ function renderStudio(): HTMLElement | null {
         const x = j % 5, y = Math.floor(j / 5), d = Math.round(k * 220 + (4 - y) * 70 + x * 24 + hash2(x, y, 91 + k) * 60)
         return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms;--h:${(x + y) * 40}ms"></i>`
     }).join("")
-    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
-        `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step" style="--k:${k}"><em class="g-st-n" aria-hidden="true">0${k + 1}</em><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
+    box.classList.add("g-s3") // 22 Dec: a pixel stage (see setupStudio3)
+    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-s3-h">${STUDIO_HEAD}</p>` +
+        `<div class="g-s3-stage"><canvas class="g-s3-field" aria-hidden="true"></canvas><canvas class="g-s3-big" aria-hidden="true"></canvas>` +
+        `<div class="g-s3-copy" aria-live="polite"><em class="g-s3-n"></em><b class="g-s3-t"></b><span class="g-s3-d"></span></div></div>` +
+        `<div class="g-s3-tabs" role="tablist">${STUDIO_STEPS.map((x, k) => `<button type="button" class="g-s3-tab" role="tab" aria-selected="false"><canvas aria-hidden="true"></canvas><em>0${k + 1}</em><b>${x.t}</b><i class="g-s3-bar" aria-hidden="true"></i></button>`).join("")}</div>`
     const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
     cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
@@ -1744,17 +1932,113 @@ function renderStudio(): HTMLElement | null {
         e.preventDefault(); c.scrollIntoView({ behavior: "smooth", block: "start" })
     })
     box.appendChild(cta)
+    setupStudio3(box)
     let hide: HTMLElement = st // the outermost wrapper inside the section that holds only the statement
     for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
-    // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
-    // in the page's own background colour (not a darker block)
-    // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
     sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > canvas.g-break").forEach((e) => e.remove()) // 20 Dec: no break cubes or dark fill; the page background stays
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
+}
+// 22 Dec: the studio as a pixel stage. The four steps play one after another (hover or tap picks one); each has a
+// looping 9x9 pixel icon, drawn on a canvas at ~8fps, and the stage behind the big icon is a field of cubes that
+// ripples and lights up under the pointer.
+const S3_SHAPES: ((x: number, y: number) => boolean)[] = [
+    (x, y) => Math.max(Math.abs(x - 4), Math.abs(y - 4)) === 3,
+    (x, y) => Math.abs(x - 4) + Math.abs(y - 4) === 4,
+    (x, y) => Math.round(Math.hypot(x - 4, y - 4)) === 3,
+    (x, y) => (Math.abs(x - 4) <= 1 && Math.abs(y - 4) <= 3) || (Math.abs(y - 4) <= 1 && Math.abs(x - 4) <= 3),
+]
+const S3_CHECK = [[1, 4], [2, 5], [3, 6], [4, 5], [5, 4], [6, 3], [7, 2]]
+const S3_ICONS: ((t: number, x: number, y: number) => number)[] = [ // 0 off, 1 on, 2 accent, 3 dim
+    (t, x, y) => { // Listen: an equaliser
+        if (x % 2) return 0
+        const top = 9 - (2 + Math.round(6 * Math.abs(Math.sin(t * 0.42 + x * 0.8))))
+        return y < top ? 0 : y === top ? 2 : 1
+    },
+    (t, x, y) => { // Shape: the cubes re-form from one shape into the next
+        if (x === 4 && y === 4) return 2
+        const P = 14, i = Math.floor(t / P) % 4, ph = t % P, a = S3_SHAPES[i](x, y), b = S3_SHAPES[(i + 1) % 4](x, y)
+        return (ph < 8 ? a : hash2(x, y, 7) < (ph - 7) / 7 ? b : a) ? 1 : 0
+    },
+    (t, x, y) => { // Test: a viewfinder scans the screen, then a check
+        if (((x === 0 || x === 8) && (y <= 1 || y >= 7)) || ((y === 0 || y === 8) && (x <= 1 || x >= 7))) return 1
+        const ph = t % 22
+        if (ph < 9) return x >= 1 && x <= 7 ? (y === ph ? 2 : y === ph - 1 ? 3 : 0) : 0
+        if (ph === 20) return 0
+        const n = Math.min(S3_CHECK.length, ph - 8)
+        for (let k = 0; k < n; k++) if (S3_CHECK[k][0] === x && S3_CHECK[k][1] === y) return 2
+        return 0
+    },
+    (t, x, y) => { // Ship: an arrow flies out to the right, speed lines behind it
+        const d = (t % 16) - 3 - x
+        if (y === 4 && d >= 0 && d <= 4) return d === 0 ? 2 : 1
+        if ((d === 1 && (y === 3 || y === 5)) || (d === 2 && (y === 2 || y === 6))) return 1
+        if ((d === 6 && y === 4) || (d === 7 && (y === 2 || y === 6))) return 3
+        return 0
+    },
+]
+function s3Icon(cv: HTMLCanvasElement, k: number, t: number) {
+    const ctx = cv.getContext("2d"); if (!ctx || !cv.width) return
+    const W = cv.width, gap = Math.max(1, Math.round(W / 56)), c = (W - gap * 8) / 9, acc = gAcc()
+    ctx.clearRect(0, 0, W, W)
+    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+        const v = S3_ICONS[k](t, x, y)
+        ctx.fillStyle = v === 1 ? "#F4F3EE" : v === 2 ? acc : v === 3 ? "rgba(244, 243, 238, .34)" : "rgba(244, 243, 238, .07)"
+        ctx.fillRect(Math.round(x * (c + gap)), Math.round(y * (c + gap)), Math.round(c), Math.round(c))
+    }
+}
+function s3Field(cv: HTMLCanvasElement, t: number, px: number, py: number) {
+    const ctx = cv.getContext("2d"); if (!ctx || !cv.width) return
+    const dpr = cv.width / Math.max(1, cv.clientWidth), w = cv.clientWidth, h = cv.clientHeight, cell = window.innerWidth < 810 ? 10 : 14, acc = gAcc()
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+    for (let y = 0; y * cell < h; y++) for (let x = 0; x * cell < w; x++) {
+        const wv = Math.max(0, Math.sin(t * 0.12 - (x + y) * 0.22)); let a = 0.025 + 0.07 * wv * wv * wv
+        if (px >= 0) { const d = Math.hypot(x * cell + cell / 2 - px, y * cell + cell / 2 - py); if (d < 170) a += 0.22 * (1 - d / 170) }
+        if (hash2(x, y, Math.floor(t / 5)) > 0.993) { ctx.fillStyle = acc; ctx.globalAlpha = 0.5 } else { ctx.fillStyle = "#F4F3EE"; ctx.globalAlpha = a }
+        ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2)
+    }
+    ctx.globalAlpha = 1
+}
+function setupStudio3(box: HTMLElement) {
+    const tabs = Array.from(box.querySelectorAll<HTMLElement>(".g-s3-tab")), icons = tabs.map((b) => b.querySelector("canvas")!)
+    const big = box.querySelector<HTMLCanvasElement>(".g-s3-big")!, field = box.querySelector<HTMLCanvasElement>(".g-s3-field")!, stage = field.parentElement!
+    const copy = box.querySelector<HTMLElement>(".g-s3-copy")!, nEl = copy.querySelector("em")!, tEl = copy.querySelector("b")!, dEl = copy.querySelector("span")!
+    const still = reduceMotion(), DUR = 4200
+    let cur = 0, f = 0, f0 = 0, on = false, iv = 0, nextT = 0, hold = false, px = -1, py = -1
+    const size = () => {
+        const dpr = Math.min(2, window.devicePixelRatio || 1)
+        for (const c of [big, ...icons]) { const v = Math.round(c.clientWidth * dpr); if (v && c.width !== v) { c.width = v; c.height = v } }
+        const w = Math.round(field.clientWidth * dpr), h = Math.round(field.clientHeight * dpr); if (w && (field.width !== w || field.height !== h)) { field.width = w; field.height = h }
+    }
+    const frame = () => { size(); s3Icon(big, cur, f - f0); icons.forEach((c, k) => s3Icon(c, k, f)); s3Field(field, f, px, py) }
+    const select = (k: number) => {
+        cur = (k + 4) % 4; f0 = f
+        box.style.setProperty("--g-s3-acc", gAcc())
+        tabs.forEach((b, i) => { b.setAttribute("aria-selected", String(i === cur)); b.classList.remove("g-on") })
+        void box.offsetWidth; tabs[cur].classList.add("g-on")
+        const st = STUDIO_STEPS[cur]; nEl.textContent = `0${cur + 1} / 0${tabs.length}`; tEl.textContent = st.t; dEl.textContent = st.d
+        copy.classList.remove("g-in"); void copy.offsetWidth; copy.classList.add("g-in")
+        clearTimeout(nextT); if (on && !still && !hold) nextT = window.setTimeout(() => select(cur + 1), DUR)
+        frame()
+    }
+    tabs.forEach((b, k) => {
+        b.addEventListener("click", () => { if (k !== cur) select(k) })
+        b.addEventListener("pointerenter", (e) => { if ((e as PointerEvent).pointerType === "mouse" && k !== cur) select(k) })
+    })
+    box.addEventListener("pointerenter", (e) => { if ((e as PointerEvent).pointerType !== "mouse") return; hold = true; box.classList.add("g-s3-hold"); clearTimeout(nextT) })
+    box.addEventListener("pointerleave", () => { if (!hold) return; hold = false; box.classList.remove("g-s3-hold"); select(cur) })
+    stage.addEventListener("pointermove", (e) => { const r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top })
+    stage.addEventListener("pointerleave", () => { px = py = -1 })
+    const tick = () => { if (!on || document.hidden) return; const r = box.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) { f++; frame() } }
+    ;(box as any).__s3 = (open: boolean) => {
+        on = open; clearInterval(iv); clearTimeout(nextT)
+        if (open) { select(0); if (!still) iv = window.setInterval(tick, 120) }
+    }
+    window.addEventListener("resize", () => { if (on) frame() })
+    select(0)
 }
 function playAboutWords(open: boolean) {
     if (typeof document === "undefined") return
@@ -1765,6 +2049,7 @@ function playAboutWords(open: boolean) {
     wash && wash(open ? 1 : 0)
     const box = st && st.querySelector<HTMLElement>(".g-st2")
     if (box) { clearTimeout(stDoneT); box.classList.remove("g-st-run", "g-st-done"); box.querySelectorAll<HTMLElement>(".g-gl").forEach((e) => (e.style.background = gAcc())); if (open) { void box.offsetWidth; box.classList.add("g-st-run"); stDoneT = window.setTimeout(() => box.classList.add("g-st-done"), 2000) } }
+    if (box && (box as any).__s3) (box as any).__s3(open)
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1785,21 +2070,6 @@ function studioTop(sec: HTMLElement) { // the scroll position that centres the o
     const box = sec.querySelector<HTMLElement>(".g-st2") || sec, rb = box.getBoundingClientRect(), nb = navBottom()
     const room = window.innerHeight - nb - (window.innerWidth < 810 ? 76 : 0)
     return Math.round(window.scrollY + rb.top - nb - Math.max(12, (room - rb.height) / 2))
-}
-function workHeadTop(work: HTMLElement | null | undefined) { // the Featured work heading, 24px under the nav
-    const head = work && (work.querySelector<HTMLElement>('[data-framer-name="Selected work"]') || work)
-    return head ? Math.round(head.getBoundingClientRect().top + window.scrollY - navBottom() - 24) : window.scrollY
-}
-function holdWheel() { // wheel and touch scrolling hold still (momentum can't carry the page on); returns the release
-    let last = 0
-    const stop = (e: Event) => { last = performance.now(); e.preventDefault() }
-    window.addEventListener("wheel", stop, { passive: false }); window.addEventListener("touchmove", stop, { passive: false })
-    const off = () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop) }
-    return () => { // let go once the wheel has been quiet for a moment (trackpad momentum can run on for a second or two)
-        const t0 = performance.now()
-        const q = () => { const now = performance.now(); if (now - last > 280 || now - t0 > 2500) off(); else setTimeout(q, 80) }
-        q()
-    }
 }
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
 // Apply to the "More about me" chip. Toggles the "04 About" section and swaps
@@ -1849,42 +2119,59 @@ export function withAboutToggle(Component: any): ComponentType {
             }
             clicked.current = false
         }, [open])
-        // Once more than half of the open studio has scrolled past the top, it closes and Featured work takes the screen.
+        // 21 Dec (k): the studio no longer closes the moment it leaves the screen. It waits until the reader is well into
+        // Work (studio bottom at least a full screen above, Work's top above the screen), and only then, once scrolling has
+        // come to rest (no scroll for 260ms, no finger on the glass), collapses it in one frame and puts the page back by
+        // exactly the height lost. Doing it at rest means it never fights a wheel or momentum scroll (Safari/iOS included).
         useEffect(() => {
             if (!open) return
             const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth)
             if (!sec) return
-            const onScroll = () => {
-                const r = sec.getBoundingClientRect()
-                if (r.height < 200 || r.top + r.height / 2 > 0) return
-                window.removeEventListener("scroll", onScroll)
-                // 10 Dec: smoother: the studio's content fades out, it folds away while what is on screen holds still, then
-                // the page glides Featured work up to the top of the screen
-                const root = document.documentElement
-                const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
-                root.setAttribute("data-g-closing", "")
-                // 20 Dec: the wheel and touch scrolling hold still while it folds, so momentum can't carry the page into the list
-                const release = holdWheel(), target = () => workHeadTop(work)
-                const ms = ((sec as any).__gSpace && (sec as any).__gSpace(false)) || 380
-                setTimeout(() => {
-                    const before = work ? work.getBoundingClientRect().top : 0
-                    root.setAttribute("data-g-snap", "")
-                    setOpen(false)
-                    let n = 0
-                    const place = () => {
-                        if (root.hasAttribute("data-g-about") && n++ < 30) { requestAnimationFrame(place); return }
-                        if (work) window.scrollBy({ top: work.getBoundingClientRect().top - before, behavior: "instant" as ScrollBehavior })
-                        requestAnimationFrame(() => requestAnimationFrame(() => {
-                            root.removeAttribute("data-g-snap"); root.removeAttribute("data-g-closing")
-                            const y = target(); if (Math.abs(y - window.scrollY) > 4) window.scrollTo({ top: y, behavior: "smooth" }) // the Featured work heading, under the nav
-                            setTimeout(() => { const y2 = target(); if (Math.abs(y2 - window.scrollY) > 8) window.scrollTo({ top: y2, behavior: "auto" }); release() }, 750)
-                        }))
-                    }
-                    requestAnimationFrame(place)
-                }, ms)
+            const work = () => Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth) || null
+            let idle: any = 0, touching = false, done = false
+            const deepInWork = () => {
+                const r = sec.getBoundingClientRect(), w = work()
+                if (r.height < 200 || r.bottom > -window.innerHeight) return false
+                return !w || w.getBoundingClientRect().top < 0
             }
+            const close = () => {
+                if (done || touching || !deepInWork() || document.documentElement.hasAttribute("data-g-closing")) return
+                done = true; detach()
+                const root = document.documentElement
+                const anchor = () => { // the first thing below the studio that is on screen (falls back to Featured work)
+                    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"] [data-framer-name], .g-inter, [data-framer-name="03 Shelf"]'))
+                    return els.find((e) => { const q = e.getBoundingClientRect(); return e.offsetWidth && q.bottom > 0 && q.top < window.innerHeight }) || work()
+                }
+                const a = anchor(), before = a ? a.getBoundingClientRect().top : 0
+                const fix = () => { if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) } }
+                root.setAttribute("data-g-snap", ""); root.style.setProperty("overflow-anchor", "none")
+                root.removeAttribute("data-g-about") // collapse now, in this frame, and put the page back before it paints
+                fix()
+                setOpen(false)
+                let n = 0
+                const place = () => { // keep the anchor still on every frame until the section has collapsed for good
+                    fix()
+                    if (n++ < 40 && (n < 6 || sec.offsetHeight > 0)) requestAnimationFrame(place)
+                    else { root.removeAttribute("data-g-snap"); root.style.removeProperty("overflow-anchor") }
+                }
+                place()
+            }
+            const arm = () => { clearTimeout(idle); if (!done && deepInWork()) idle = setTimeout(close, 260) }
+            const onScroll = () => arm()
+            const onTouchStart = () => { touching = true; clearTimeout(idle) }
+            const onTouchEnd = () => { touching = false; arm() }
+            const detach = () => {
+                clearTimeout(idle)
+                window.removeEventListener("scroll", onScroll)
+                window.removeEventListener("touchstart", onTouchStart)
+                window.removeEventListener("touchend", onTouchEnd)
+                window.removeEventListener("touchcancel", onTouchEnd)
+            }
+            window.addEventListener("touchstart", onTouchStart, { passive: true })
+            window.addEventListener("touchend", onTouchEnd, { passive: true })
+            window.addEventListener("touchcancel", onTouchEnd, { passive: true })
             window.addEventListener("scroll", onScroll, { passive: true })
-            return () => window.removeEventListener("scroll", onScroll)
+            return detach
         }, [open])
         // 21 Dec: closing runs the pixels in reverse (the page builds itself back), then the section folds away
         const toggle = () => {
@@ -2614,6 +2901,22 @@ function setupHeads() {
     each('[data-framer-name="Outcomes label"] p:first-child', "outcomes")
     each('[data-framer-name="Section label"] p:first-child', "section")
 }
+// 22 Dec: quiet page headers. /work: three project mockups beside the header (desktop). Case studies: a small
+// year and industry line above the title.
+function setupPageHeads() {
+    const head = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Work header"]')).find((e) => e.offsetWidth)
+    if (head && !head.querySelector(".g-wh")) {
+        const m = document.createElement("div"); m.className = "g-wh"; m.setAttribute("aria-hidden", "true")
+        m.innerHTML = ["tranzakt", "dado", "9mobile"].map((k, i) => `<img class="g-wh-${i}" alt="" decoding="async" src="https://framerusercontent.com/images/${ROW_POPS[k][0]}?scale-down-to=512">`).join("")
+        head.appendChild(m)
+    }
+    const slug = (location.pathname.match(/^\/work\/([^/]+)/) || [])[1], meta = slug && ROW_META[slug]
+    const title = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Case study page"] [data-framer-name="Title"]')).find((e) => e.offsetWidth)
+    if (meta && title && !(title.previousElementSibling && title.previousElementSibling.classList.contains("g-cs-kick"))) {
+        const k = document.createElement("p"); k.className = "g-cs-kick"; k.textContent = meta.filter(Boolean).join(" · ")
+        title.parentElement!.insertBefore(k, title)
+    }
+}
 // 7 Dec: every page ends like the home page: the contact block (line, big email, socials) above the footer.
 function setupContact() {
     if (document.querySelector('[data-framer-name="05 Contact"]')) return
@@ -3219,6 +3522,104 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!raf) draw() }).observe(host)
     return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
 }
+// 21 Dec (cutoff): a section that starts or ends over moving content never stops on a straight line. The content's own
+// edge breaks up into cubes: a cube mask cuts it so the real page (shader, grid, grain) shows through the gaps, not a
+// flat black. The cut drifts slowly (each cube has its own pace) and opens up as the edge scrolls in (pt/pb: 0 = mostly
+// page, 1 = mostly content). The page-side cubes nearest the break catch light: a light canvas (and a colourway glint)
+// drawn over them on the host. edges() gives the top and bottom of the cut in the masked element's coordinates.
+type PixEdges = { top: number; bottom: number; pt: number; pb: number }
+function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges | null, depth = 1) {
+    const still = reduceMotion(), PX = 4 // mask pixels per cube (the mask is scaled up, pixelated)
+    masked.classList.add("g-pxm")
+    const mk = () => { const c = document.createElement("canvas"); return [c, c.getContext("2d")!] as const }
+    const [mt, mtx] = mk(), [mb, mbx] = mk()
+    const lights = [0, 1].map((k) => { const c = document.createElement("canvas"); c.className = "g-pxe " + (k ? "g-b" : "g-t"); c.setAttribute("aria-hidden", "true"); host.appendChild(c); return [c, c.getContext("2d")!] as const })
+    let W = 0, cell = 12, rows = 18, cols = 0, E = 216, dpr = 1, raf = 0, last = 0, frame = 0, key = ""
+    const size = () => {
+        W = masked.clientWidth || host.clientWidth; cell = bandCell(); rows = Math.max(6, Math.round((bandDepth(cell) * depth) / cell)); E = rows * cell; cols = Math.ceil(W / cell)
+        dpr = Math.min(2, window.devicePixelRatio || 1)
+        for (const c of [mt, mb]) { c.width = cols * PX; c.height = rows * PX }
+        for (const [c] of lights) { c.width = Math.round(cols * cell * dpr); c.height = Math.round(E * dpr); c.style.width = cols * cell + "px"; c.style.height = E + "px" }
+        key = ""
+    }
+    // v > 0: the content shows; just under 0: a see-through cube; below that: page. y = rows from the page side.
+    const vis = (x: number, y: number, p: number, salt: number) => {
+        const t = (y + 0.5) / rows, q = hash2(x, y, 61 + salt)
+        const f = still ? 0 : Math.sin(frame * 0.07 * (0.4 + hash2(x, y, 63 + salt)) + hash2(x, y, 65 + salt) * 6.283) * 0.08
+        return t * 1.05 + (q - 0.5) * 0.7 + f + p * 0.34 - 0.66
+    }
+    const paint = (mctx: CanvasRenderingContext2D, lctx: CanvasRenderingContext2D, p: number, bottom: boolean) => {
+        mctx.clearRect(0, 0, cols * PX, rows * PX)
+        lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, cols * cell, E)
+        const lt = isLight()
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const v = vis(x, y, p, bottom ? 500 : 0), ry = bottom ? rows - 1 - y : y // ry: the canvas row
+            if (v > 0.06) {
+                mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX)
+                // the content just inside the break is shaded in steps of the page tone, so bright shots don't glare at the edge
+                // (in steps of a quarter, deeper into the section = lighter shade; the light theme inverts it to its own page tone)
+                const t = (y + 0.5) / rows, sh = Math.round(clamp01((1 - t) * 1.05 + (hash2(x, y, 77) - 0.5) * 0.35 + (0.3 - v) * 0.8 - 0.1) * 4) / 4
+                if (sh > 0) { lctx.fillStyle = `rgba(13, 14, 13, ${(sh * 0.88).toFixed(3)})`; lctx.fillRect(x * cell, ry * cell, cell, cell) }
+                continue
+            }
+            if (v > -0.1) { mctx.fillStyle = "rgba(0, 0, 0, .34)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
+            if (v < -0.3) continue
+            // the page-side cubes at the break catch light, each at its own slow flicker; a few take the colourway
+            const slot = Math.floor((frame + hash2(x, y, 67) * 40) / (6 + hash2(x, y, 69) * 10))
+            const h = hash2(x + slot * 131, y, 71)
+            if (h > 0.55) continue
+            const near = 1 - Math.abs(v + 0.05) / 0.25
+            const glint = h < 0.045
+            const a = glint ? 0.34 * near + 0.08 : (0.03 + 0.1 * hash2(x, y + slot, 73)) * (0.4 + near)
+            lctx.fillStyle = glint ? gAcc(a.toFixed(3), lt) : lt ? `rgba(0, 0, 0, ${Math.min(1, a * 2.4).toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+            lctx.fillRect(x * cell, ry * cell, cell - 1, cell - 1)
+        }
+    }
+    const draw = () => {
+        if (!masked.isConnected) return
+        const e = edges(); if (!e || !W) return
+        const H = masked.clientHeight, topOn = e.top + E > 0 && e.top < H, botOn = e.bottom > 0 && e.bottom - E < H
+        const k = [Math.round(e.top), Math.round(e.bottom), e.pt.toFixed(2), e.pb.toFixed(2), frame, W, isLight()].join()
+        if (k === key) return
+        key = k
+        lights[0][0].style.display = topOn ? "" : "none"; lights[1][0].style.display = botOn ? "" : "none"
+        if (!topOn && !botOn && e.top <= 0 && e.bottom >= H) { masked.style.removeProperty("mask"); masked.style.removeProperty("-webkit-mask"); return }
+        if (topOn) paint(mtx, lights[0][1], e.pt, false)
+        if (botOn) paint(mbx, lights[1][1], e.pb, true)
+        lights[0][0].style.transform = `translate3d(0, ${Math.round(e.top)}px, 0)`; lights[1][0].style.transform = `translate3d(0, ${Math.round(e.bottom - E)}px, 0)`
+        const t0 = Math.round(e.top + E), b0 = Math.round(e.bottom - E), w = cols * cell
+        const layers = [] as string[], sizes = [] as string[], pos = [] as string[]
+        if (topOn) { layers.push(`url(${mt.toDataURL()})`); sizes.push(`${w}px ${E}px`); pos.push(`0 ${Math.round(e.top)}px`) }
+        if (botOn) { layers.push(`url(${mb.toDataURL()})`); sizes.push(`${w}px ${E}px`); pos.push(`0 ${b0}px`) }
+        layers.push(`linear-gradient(transparent ${t0}px, #000 ${t0}px, #000 ${b0}px, transparent ${b0}px)`); sizes.push("100% 100%"); pos.push("0 0")
+        const m = `${layers.join(", ")}`
+        for (const pre of ["-webkit-mask", "mask"]) {
+            masked.style.setProperty(pre + "-image", m); masked.style.setProperty(pre + "-size", sizes.join(", "))
+            masked.style.setProperty(pre + "-position", pos.join(", ")); masked.style.setProperty(pre + "-repeat", "no-repeat")
+        }
+    }
+    const onScreen = () => { const r = host.getBoundingClientRect(); return host.isConnected && r.bottom > 0 && r.top < window.innerHeight }
+    const loop = (now: number) => {
+        raf = 0
+        if (!masked.isConnected) return
+        if (now - last > 90) { last = now; frame++; draw() }
+        if (!still && onScreen()) raf = requestAnimationFrame(loop)
+    }
+    const kick = () => { draw(); if (!raf && !still) raf = requestAnimationFrame(loop) }
+    onScrollFrame(() => { if (masked.isConnected && onScreen()) kick() })
+    new MutationObserver(() => { key = ""; draw() }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] })
+    new ResizeObserver(() => { size(); draw() }).observe(masked)
+    size(); kick()
+    return kick
+}
+// 21 Dec: the Work page's Shots canvas ends the same way as the home Shots: its top and bottom break up into the page.
+function setupWorkShotEdges() {
+    document.querySelectorAll<HTMLElement>(".g-shots-cv .g-cv").forEach((cv) => {
+        const layer = cv.querySelector<HTMLElement>(".g-cv-in")
+        if (!layer || (cv as any).__gPx || !cv.offsetWidth) return
+        ;(cv as any).__gPx = pixEdge(layer, cv, () => ({ top: 0, bottom: layer.clientHeight || cv.clientHeight, pt: 0.5, pb: 0.5 }), 0.6) // a shallower break: the canvas is one screen tall
+    })
+}
 // 21 Dec: the home page's Shots: a stage you can pan in every direction (drag, wheel, keys), staggered columns of shots
 // repeating sideways, a few rows deep. Scrolling over it first brings the stage to the middle of the screen, then pans,
 // and hands back to the page at the top and bottom. A tap opens the preview with previous/next and close.
@@ -3455,9 +3856,19 @@ function shotStage(sec: HTMLElement) {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vx = (e.key === "ArrowLeft" ? -1 : 1) * 18; vy = 0; coast() }
         else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); vy = (e.key === "ArrowUp" ? -1 : 1) * 18; vx = 0; coast() }
     })
+    // 21 Dec (cutoff): the stage's top and bottom break up into the page (pixEdge) instead of stopping on a line; the
+    // blur covers only come in once the section pins (top) and leave before its end arrives (bottom), so no flat band
+    // ever meets the page. The colour field behind the heading carries the colourway.
+    const acc = GPAL[gPalIx()]; sec.style.setProperty("--g-acc", acc.join(", "))
+    pixEdge(cv, pin, () => {
+        const r = sec.getBoundingClientRect(), pr = pin.getBoundingClientRect(), vh = window.innerHeight
+        return { top: r.top - pr.top, bottom: r.bottom - pr.top, pt: clamp01((vh - r.top) / (vh * 0.9)), pb: 1 - clamp01((vh - r.bottom) / (vh * 0.8)) }
+    })
     onScrollFrame(() => {
         if (!pin.isConnected) return
-        const r = sec.getBoundingClientRect(), vh = window.innerHeight
+        const r = sec.getBoundingClientRect(), vh = window.innerHeight, e = bandDepth(bandCell())
+        pin.style.setProperty("--g-ct", String(Math.round(clamp01(1 - r.top / e) * 100) / 100))
+        pin.style.setProperty("--g-cb", String(Math.round(clamp01((r.bottom - vh) / e) * 100) / 100))
         if (r.top < vh * 0.9 && r.bottom > 0) {
             if (!started) { started = true; size() }
             if (!ticking && !still) { ticking = true; requestAnimationFrame(tick) }
@@ -3526,6 +3937,7 @@ function shotRails() {
 }
 function setupInterlude() {
     setupAllCta()
+    setupWorkShotEdges()
     const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
@@ -3648,6 +4060,7 @@ function setupPhone() {
 function setupMenu() {
     setupPhone()
     if (document.getElementById("g-fab")) return
+    if (!document.getElementById("g-fab-blur")) { const bl = document.createElement("i"); bl.id = "g-fab-blur"; bl.setAttribute("aria-hidden", "true"); document.body.appendChild(bl) } // 22 Dec: a soft blur behind the menu button
     const fab = document.createElement("button"); fab.id = "g-fab"; fab.type = "button"
     fab.setAttribute("aria-haspopup", "menu"); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "g-fmenu")
     fab.innerHTML = `<i class="g-fab-ic"></i><span class="g-fab-l"></span><i class="g-fab-tg" aria-hidden="true"><span>${"<i></i>".repeat(9)}</span></i>`
@@ -4191,6 +4604,7 @@ function setupFX() {
     setupRows()
     setupFooterEdge()
     setupContact()
+    setupPageHeads()
     setupHeads()
     setupNextWash()
     setupStatus()

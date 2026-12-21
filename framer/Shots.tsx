@@ -269,7 +269,8 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         let RH = 0, P = 0, pre: number[] = [], wd: number[] = [], drift = 0, hold = 0, dr = 0 // 24 Dec: idle drift, rows slide opposite ways
         const size = () => {
             const phone = window.innerWidth < 810
-            RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 268; G = phone ? 20 : 32; TW = Math.round(RH * 1.4); TH = RH
+            RH = phone ? 168 : window.innerWidth < 1200 ? 236 : 288; // 21 Dec: the home Shots' row height
+            G = phone ? 20 : 32; TW = Math.round(RH * 1.4); TH = RH
             wd = list.map((x) => Math.round(RH * arOf(x))); pre = [0]
             for (let i = 0; i < 2 * N; i++) pre.push(pre[i] + wd[i % N] + G)
             P = pre[N]
@@ -395,12 +396,19 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         }
         const onScroll = () => { const b = bar(); document.documentElement.toggleAttribute("data-g-barstuck", !!b && b.getBoundingClientRect().top <= stickTop() + 0.5) }
         size(); render(); onScroll()
+        // 21 Dec: the same drift as the home Shots: time-based, and it eases to a stop over a hovered shot and back
+        let dl = 0, spd = 1, hov = false
+        const onOver = (e: PointerEvent) => { if (e.pointerType === "mouse") hov = !!(e.target as Element).closest(".g-ct") }
+        const onLeave = () => { hov = false }
+        cv.addEventListener("pointerover", onOver); cv.addEventListener("pointerleave", onLeave)
         const tick = (now: number) => {
             if (!alive) return
             dr = requestAnimationFrame(tick)
+            const dt = dl ? Math.min(64, now - dl) : 16; dl = now
             const r = cv.getBoundingClientRect()
-            if (still || cv.classList.contains("g-drag") || now - hold < 1500 || r.bottom < 0 || r.top > window.innerHeight) return
-            drift += window.innerWidth < 810 ? 0.25 : 0.35; render()
+            if (still || r.bottom < 0 || r.top > window.innerHeight) return
+            spd += ((cv.classList.contains("g-drag") || now - hold < 1500 || hov ? 0 : 1) - spd) * Math.min(1, dt / 240)
+            if (spd > 0.003) { drift += dt * 0.018 * spd; render() }
         }
         dr = requestAnimationFrame(tick)
         cv.addEventListener("wheel", onWheel, { passive: false })
@@ -410,7 +418,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
         const ro = new ResizeObserver(() => { size(); draw() }); ro.observe(cv)
         return () => {
             alive = false; ro.disconnect(); cancelAnimationFrame(dr); cancelAnimationFrame(inert); cancelAnimationFrame(raf)
-            cv.removeEventListener("wheel", onWheel); window.removeEventListener("scroll", onScroll)
+            cv.removeEventListener("wheel", onWheel); window.removeEventListener("scroll", onScroll); cv.removeEventListener("pointerover", onOver); cv.removeEventListener("pointerleave", onLeave)
             document.documentElement.removeAttribute("data-g-barstuck")
         }
     }, [list.length, phone])
