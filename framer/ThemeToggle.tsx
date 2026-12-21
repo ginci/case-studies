@@ -1592,7 +1592,7 @@ html body .g-sx-cover .g-sx-band { z-index: 1; }
 /* the Shots header reads on any shot: white label, bright sub, and its own soft field (centred, no edges) */
 html body .g-sx .g-inter-intro { isolation: isolate; gap: 14px; }
 html body .g-sx .g-inter-intro::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(820px, 94vw); height: 260%; transform: translate(-50%, -50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(12, 13, 12, .86), rgba(12, 13, 12, .62) 55%, rgba(12, 13, 12, 0)); }
+  background: radial-gradient(closest-side, rgba(12, 13, 12, .9), rgba(12, 13, 12, .72) 50%, rgba(12, 13, 12, 0)); }
 html body .g-sx .g-inter-sub { color: #ECEBE5 !important; font-weight: 400 !important; font-size: 18px !important; max-width: 46ch; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
 html body .g-sx .g-inter-intro p.g-hd.g-hd { color: #FFFFFF !important; }
 html body .g-sx .g-inter-intro .g-hd-line { background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .85) 0 4px, transparent 4px 7px); }
@@ -3377,7 +3377,9 @@ function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges |
             if (v > 0.06) {
                 mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX)
                 // the content just inside the break is shaded in steps of the page tone, so bright shots don't glare at the edge
-                if (v < 0.3) { lctx.fillStyle = `rgba(13, 14, 13, ${((0.3 - v) * 2.2).toFixed(3)})` /* the light theme inverts it to the light page tone */; lctx.fillRect(x * cell, ry * cell, cell, cell) }
+                // (in steps of a quarter, deeper into the section = lighter shade; the light theme inverts it to its own page tone)
+                const t = (y + 0.5) / rows, sh = Math.round(clamp01((1 - t) * 1.05 + (hash2(x, y, 77) - 0.5) * 0.35 + (0.3 - v) * 0.8 - 0.1) * 4) / 4
+                if (sh > 0) { lctx.fillStyle = `rgba(13, 14, 13, ${(sh * 0.88).toFixed(3)})`; lctx.fillRect(x * cell, ry * cell, cell, cell) }
                 continue
             }
             if (v > -0.1) { mctx.fillStyle = "rgba(0, 0, 0, .34)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
