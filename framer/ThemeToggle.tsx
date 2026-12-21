@@ -1851,7 +1851,7 @@ function studioIcon(cv: HTMLCanvasElement, k: number, card: HTMLElement) {
         if (!still && onScreen()) raf = requestAnimationFrame(loop); else last = 0
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop) }
-    studioIcons.add(kick)
+    studioIcons.add(kick); onScrollFrame(() => { if (cv.isConnected && born) kick() }) // back to life whenever it scrolls into view
     card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { target = 1.9; hovT = 1; kick() } })
     card.addEventListener("pointerleave", () => { target = 1; hovT = 0; kick() })
     new ResizeObserver(() => { size(); kick() }).observe(cv)
