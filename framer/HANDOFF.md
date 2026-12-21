@@ -1232,3 +1232,4 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 ## 21 Dec (4) — row mockups clear of the edges (uploaded, NOT published)
 - Desktop: the two hover mockups beside a project title are held at least the page margin + 24px (64px) from the screen edges (setupRows clamps --g-pl/--g-pr); at 1440 they sit 230px+ in, at 1024 72px.
 - Phones: the focused row's mockup sits 36px in (was 10px), 88px wide; about 33px of clear space to the edge after the tilt.
+- 21 Dec (4) published 870be8047 (Gift's word). Live check: 1024 pops 72px+ from the edges, 390 phone mockups 33px; 0 page errors.
