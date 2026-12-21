@@ -1228,3 +1228,7 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - Shots header: the line under the label is 28–40px #F4F3EE Outfit on a soft dark backing (phones 24px).
 - Phones: the hero gets 72px bottom padding (the `:has(> Hero portrait)` rule set 20px), so the bio and "The studio" sit above the Made in Framer badge; they overlapped it by ~35px on every phone. Project row mockups sit 10px inside the edge (they were cut off once tilted).
 - 21 Dec (3) published d824fe03e (Gift's word). Live check at 1440/390/375: studio cards 305×272 / 150×207 / 143×129, titles 30/22/19px, phone button 755/844 and 555/667; header chips; shot cards on accent colours; Shots line 40px / 24px; hero "The studio" above the badge; 0 page errors.
+
+## 21 Dec (4) — row mockups clear of the edges (uploaded, NOT published)
+- Desktop: the two hover mockups beside a project title are held at least the page margin + 24px (64px) from the screen edges (setupRows clamps --g-pl/--g-pr); at 1440 they sit 230px+ in, at 1024 72px.
+- Phones: the focused row's mockup sits 36px in (was 10px), 88px wide; about 33px of clear space to the edge after the tilt.

@@ -1365,7 +1365,7 @@ html body .g-shots-cv .g-sgrid-col { gap: 8px !important; }
 html body ${ROW} .g-pm .g-pm-r { display: none !important; }
 html body ${ROW}.g-pm-alt .g-pm .g-pm-l { display: none !important; } html body ${ROW}.g-pm-alt .g-pm .g-pm-r { display: block !important; }
 @media (max-width: 809px) {
-  html body ${ROW} .g-pm img { width: 96px !important; } html body ${ROW} .g-pm .g-pm-l { left: 10px !important; } html body ${ROW} .g-pm .g-pm-r { right: 10px !important; } /* 21 Dec: inside the screen edge (was cut off once tilted) */
+  html body ${ROW} .g-pm img { width: 88px !important; } html body ${ROW} .g-pm .g-pm-l { left: 36px !important; } html body ${ROW} .g-pm .g-pm-r { right: 36px !important; } /* 21 Dec: in from the page margin, inside the screen edge (was cut off once tilted) */
   html body ${ROW}.g-focus .g-pm .g-pm-l { transform: translate(0, -50%) rotate(-6deg) scale(1); }
   html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -50%) rotate(6deg) scale(1); transition-delay: 0s; }
 }
@@ -2298,8 +2298,10 @@ function setupRows() {
                 if (nm) {
                     const rg = document.createRange(); rg.selectNodeContents(nm); const meta = nm.querySelector(".g-row-meta"); if (meta) rg.setStartAfter(meta)
                     const tb = rg.getBoundingClientRect(), W = ims[0].offsetWidth || 168
-                    pops.style.setProperty("--g-pl", Math.round(tb.left - rr.left - W - 44) + "px")
-                    pops.style.setProperty("--g-pr", Math.round(tb.right - rr.left + 44) + "px")
+                    // 21 Dec: keep clear of the screen edges: at least the page margin plus 24px
+                    const m = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--g-m")) || 40) + 24
+                    pops.style.setProperty("--g-pl", Math.round(Math.max(tb.left - W - 44, m) - rr.left) + "px")
+                    pops.style.setProperty("--g-pr", Math.round(Math.min(tb.right + 44, window.innerWidth - m - W) - rr.left) + "px")
                     pops.style.setProperty("--g-py", Math.round(tb.top + tb.height / 2 - rr.top) + "px")
                 }
                 pops.classList.add("g-on")
