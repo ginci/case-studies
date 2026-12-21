@@ -1212,7 +1212,7 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - holdWheel now lets go only once the wheel has been quiet for 280ms (2.5s max), so trackpad momentum can't carry the page past the Featured work heading after the studio auto-closes.
 - Live checks: studio open centres it (desktop: section top 62 after settling; phone: box 73..755, button above the menu button); auto-close lands the heading 90px from the top (nav + 24); the phone viewer fits a 1140×855 shot at 366×275 with the caption under it; headers on Home, Work and Dado at 1440 and 390 in both themes; 0 errors.
 
-## 21 Dec (j): studio v3 and the Shots cutoff (code on branch claude/studio-shots-rework; NOT uploaded or published yet)
+## 21 Dec (j): studio v3 and the Shots cutoff (branch claude/studio-shots-rework; uploaded and published, deployment 969ab0437)
 Studio (`renderStudio`, `studioIcon`, CSS "studio v3")
 - Split header: section label "Studio" + "How we work" (48–84px) on the left; intro line + a four-step track on the right (the old green line, now 4 segments of 7 cubes that fill in order on open; hovering a card lights its segment and dims the others).
 - Cards: 4 × ~320×460 on desktop (2 × 2 at 810–1199, a swipe rail of 78vw cards on phones). Mono number + tag (Discovery / Prototype / Validate / Deliver), a living 11×9 pixel icon (canvas, never stops while on screen; speeds up on hover), title 30px, line 15px.
@@ -1227,3 +1227,4 @@ Shots
 - Work Shots (Shots.tsx): row height 288 at ≥1200 (as home), 8px mats, hint at the foot, drift time-based and easing to a stop over a hovered shot (as home).
 Checked by building the branch in the browser (esbuild-wasm) and injecting it on the live site at 1440×900 and 390×844: studio layout, icons running, hover, close layout; Shots top/pinned/end states; the off-screen close keeps the anchor within 0.2px.
 Note for the music-tag branch (claude/now-playing-listenbrainz): it was cut before this; rebase it onto this branch before uploading, or this round is overwritten.
+Published 21 Dec from a92fbd7 with `node upload.mjs publish`: deployment **969ab0437** (gincidesign.framer.website + largest-empathy-007955.framer.app). Live check in headless Chrome at 1440×900, / and /work scrolled through: both load; the only failed request is the Last.fm call (403, Pro-only API), which the music-tag branch fixes and which was not uploaded.
