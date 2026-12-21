@@ -1227,3 +1227,4 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - Shots opener: the top edge cubes start as soon as the section scrolls into view (they waited for the pin, which left a straight edge); the bottom edge still waits for the pin.
 - Shots header: the line under the label is 28–40px #F4F3EE Outfit on a soft dark backing (phones 24px).
 - Phones: the hero gets 72px bottom padding (the `:has(> Hero portrait)` rule set 20px), so the bio and "The studio" sit above the Made in Framer badge; they overlapped it by ~35px on every phone. Project row mockups sit 10px inside the edge (they were cut off once tilted).
+- 21 Dec (3) published d824fe03e (Gift's word). Live check at 1440/390/375: studio cards 305×272 / 150×207 / 143×129, titles 30/22/19px, phone button 755/844 and 555/667; header chips; shot cards on accent colours; Shots line 40px / 24px; hero "The studio" above the badge; 0 page errors.
