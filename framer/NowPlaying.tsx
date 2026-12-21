@@ -2,14 +2,42 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { addPropertyControls, ControlType } from "framer"
 
 // "Vibing to" / "Vibed to" pill. Sits beside the "Available" pill at the same height. Folded, it is a round button with
-// music bars moving up and down; hover, focus or tap unfolds it to show the track; leaving folds it back. Click opens the track. Live data comes from Last.fm (connect Spotify to Last.fm,
-// then set the username and a read-only API key). Until then it shows the fallback track, or "Not playing right now".
+// music bars moving up and down; hover, focus or tap unfolds it to show the track; leaving folds it back. Click opens the track. Live data comes from ListenBrainz (free: link Spotify
+// there and set "ListenBrainz user"), or Last.fm with a Pro key. Until then it shows the fallback track, or "Not playing right now".
 
 type Track = { title: string; artist: string; url?: string; live: boolean }
-type Props = { lastfmUser: string; lastfmKey: string; title: string; artist: string; link: string; style?: CSSProperties }
+type Props = { lbUser: string; lastfmUser: string; lastfmKey: string; title: string; artist: string; link: string; style?: CSSProperties }
+
+// Latest track: ListenBrainz "playing now", then its last listen; Last.fm only if a (Pro) key is set. null = nothing.
+async function fetchNowPlaying(lbUser: string, lfUser: string, lfKey: string): Promise<Track | null> {
+    const get = async (u: string) => { const r = await fetch(u); if (!r.ok) throw new Error(String(r.status)); return r.json() }
+    const lbTrack = (l: any, live: boolean): Track | null => {
+        const m = l?.track_metadata; if (!m?.track_name) return null
+        const raw = m.additional_info?.origin_url || m.additional_info?.spotify_id || ""
+        const url = /^https:\/\//.test(raw) ? raw : undefined
+        return { title: m.track_name, artist: m.artist_name || "", url, live }
+    }
+    if (lbUser) {
+        const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(lbUser)}`
+        try {
+            const now = lbTrack((await get(`${base}/playing-now`))?.payload?.listens?.[0], true)
+            if (now) return now
+            const last = lbTrack((await get(`${base}/listens?count=1`))?.payload?.listens?.[0], false)
+            if (last) return last
+        } catch {}
+    }
+    if (lfUser && lfKey) {
+        try {
+            const j = await get(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lfUser)}&api_key=${encodeURIComponent(lfKey)}&format=json&limit=1`)
+            const t = j?.recenttracks?.track?.[0]
+            if (t) return { title: t.name, artist: t.artist?.["#text"] || "", url: t.url, live: t["@attr"]?.nowplaying === "true" }
+        } catch {}
+    }
+    return null
+}
 
 export default function NowPlaying(props: Props) {
-    const { lastfmUser = "", lastfmKey = "", title = "", artist = "", link = "" } = props
+    const { lbUser = "", lastfmUser = "", lastfmKey = "", title = "", artist = "", link = "" } = props
     const fallback: Track | null = title ? { title, artist, url: link, live: false } : null
     const [track, setTrack] = useState<Track | null>(fallback)
     const [open, setOpen] = useState(false)
@@ -32,22 +60,24 @@ export default function NowPlaying(props: Props) {
         document.addEventListener("pointerdown", away)
         return () => document.removeEventListener("pointerdown", away)
     }, [open])
+    // 21 Dec: Last.fm's read API needs a paid Pro plan since 1 Dec 2026 (every call answered 403 "Pro Required", so the
+    // pill fell back to "Not playing right now"). ListenBrainz is free and keyless: link Spotify there and set the user.
+    // Last.fm stays as a second source, for when a Pro key is set.
     useEffect(() => {
-        if (!lastfmUser || !lastfmKey) { setTrack(fallback); return }
+        if (!lbUser && !(lastfmUser && lastfmKey)) { setTrack(fallback); return }
         let stop = false
         const load = async () => {
-            try {
-                const u = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lastfmUser)}&api_key=${encodeURIComponent(lastfmKey)}&format=json&limit=1`
-                const j = await (await fetch(u)).json()
-                const t = j?.recenttracks?.track?.[0]
-                if (!t || stop) return
-                setTrack({ title: t.name, artist: t.artist?.["#text"] || "", url: t.url, live: t["@attr"]?.nowplaying === "true" })
-            } catch { if (!stop) setTrack(fallback) }
+            if (document.hidden) return
+            const t = await fetchNowPlaying(lbUser, lastfmUser, lastfmKey)
+            if (stop) return
+            setTrack(t || fallback)
         }
         load()
-        const id = window.setInterval(load, 45000)
-        return () => { stop = true; window.clearInterval(id) }
-    }, [lastfmUser, lastfmKey, title, artist, link])
+        const id = window.setInterval(load, 30000)
+        const vis = () => { if (!document.hidden) load() }
+        document.addEventListener("visibilitychange", vis)
+        return () => { stop = true; window.clearInterval(id); document.removeEventListener("visibilitychange", vis) }
+    }, [lbUser, lastfmUser, lastfmKey, title, artist, link])
 
     // Framer passes the measured (folded, 28px) width/height in style; drop them so the pill can unfold.
     const { width: _w, height: _h, ...rest } = (props.style || {}) as any
@@ -105,10 +135,11 @@ a.g-np-text { color: inherit; text-decoration: none; } a.g-np-text:hover { text-
     )
 }
 
-NowPlaying.defaultProps = { lastfmUser: "", lastfmKey: "", title: "", artist: "", link: "" }
+NowPlaying.defaultProps = { lbUser: "", lastfmUser: "", lastfmKey: "", title: "", artist: "", link: "" }
 addPropertyControls(NowPlaying, {
+    lbUser: { type: ControlType.String, title: "ListenBrainz user", description: "Free. Link Spotify at listenbrainz.org (Settings, Music services), then add your username." },
     lastfmUser: { type: ControlType.String, title: "Last.fm user", description: "Connect Spotify to Last.fm, then add your username." },
-    lastfmKey: { type: ControlType.String, title: "Last.fm key", description: "A read-only API key from last.fm/api." },
+    lastfmKey: { type: ControlType.String, title: "Last.fm key", description: "Needs Last.fm Pro since Dec 2026. Leave empty if you use ListenBrainz." },
     title: { type: ControlType.String, title: "Track", description: "Shown until Last.fm is set up." },
     artist: { type: ControlType.String, title: "Artist" },
     link: { type: ControlType.Link, title: "Link" },

@@ -1338,6 +1338,21 @@ html[data-g-status] ${N("Status row")} .g-np:hover, html[data-g-status] ${N("Sta
   background-color: rgba(244, 243, 238, .16) !important; border-color: rgba(244, 243, 238, .5) !important; color: #F4F3EE !important; opacity: 1 !important; }
 html body .g-np.g-np-open .g-np-bars i, html body .g-np:hover .g-np-bars i, html body .g-np:focus-visible .g-np-bars i { background: #F4F3EE !important; }
 html body .g-np.g-np-open .g-np-label, html body .g-np:hover .g-np-label { color: #B5B4AE !important; }
+/* 21 Dec: music tag at rest is only the moving bars: no fill, no outline, no blur, full strength. The bars are white on the dark
+   theme; the light theme's page inversion turns them black. Hover, focus or tap: the fill and outline come in first (0.18s),
+   then the tag unfolds (from 0.12s); closing folds it first and the fill fades after (0.3s) */
+html body .g-np:not(.g-np-open):not(:hover):not(:focus-visible),
+html[data-g-status] ${N("Status row")} .g-np:not(.g-np-open):not(:hover):not(:focus-visible),
+html[data-g-tags][data-g-status] ${N("Status row")} .g-np:not(.g-np-open):not(:hover):not(:focus-visible) {
+  background-color: transparent !important; border-color: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; opacity: 1 !important;
+  transition: max-width .35s ${EASE}, padding .35s ${EASE}, background-color .2s ease .3s, border-color .2s ease .3s, backdrop-filter .2s ease .3s, color .2s ease, opacity .2s ease !important; }
+html body .g-np.g-np-open, html body .g-np:hover, html body .g-np:focus-visible,
+html[data-g-status] ${N("Status row")} .g-np.g-np-open, html[data-g-status] ${N("Status row")} .g-np:hover, html[data-g-status] ${N("Status row")} .g-np:focus-visible {
+  backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;
+  transition: max-width .42s ${EASE} .12s, padding .42s ${EASE} .12s, background-color .18s ease, border-color .18s ease, backdrop-filter .18s ease, color .2s ease, opacity .2s ease !important; }
+html body .g-np .g-np-more { transition: opacity .15s ease !important; }
+html body .g-np.g-np-open .g-np-more { transition: opacity .2s ease .3s !important; }
+html[data-g-scrolled][data-g-status] ${N("Status row")} { opacity: 1 !important; } /* the bars stay crisp after scrolling */
 /* 25 Dec: phone Shots (home): heading, two swipe rails, footer link */
 .g-sxm { display: block !important; padding: 96px 0 72px !important; height: auto !important; }
 .g-sxm-head { padding: 0 20px 24px; } .g-sxm-head .g-inter-sub { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #A3A29C; }
@@ -2558,9 +2573,40 @@ function placeSolo(nav: HTMLElement | undefined, hasRow: boolean) {
         el.addEventListener("blur", () => set(false))
         document.addEventListener("pointerdown", (e) => { if (!t.contains(e.target as Node)) set(false) })
         document.body.appendChild(el)
+        soloLive(el)
     }
     const r = logo.getBoundingClientRect()
     el.style.left = Math.round(r.right + 8) + "px"; el.style.top = Math.round(r.top) + "px"; el.style.setProperty("--g-solo-h", Math.round(r.height) + "px")
+}
+// 21 Dec: the solo tag shows the live track too (it was a static "Not playing right now"). Same source as NowPlaying.tsx:
+// ListenBrainz (free, keyless; Spotify linked there). Last.fm's read API is Pro-only since 1 Dec 2026, so it is not used here.
+const NP_LB_USER = "" // ListenBrainz username; keep in step with the "ListenBrainz user" prop on the home NowPlaying layer
+let soloTimer = 0
+function soloLive(el: HTMLElement) {
+    if (!NP_LB_USER || soloTimer) return
+    const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(NP_LB_USER)}`
+    const pick = (l: any) => l?.track_metadata?.track_name ? l.track_metadata : null
+    const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } as any)[c])
+    const load = async () => {
+        if (document.hidden) return
+        try {
+            let live = true
+            let m = pick((await (await fetch(`${base}/playing-now`)).json())?.payload?.listens?.[0])
+            if (!m) { live = false; m = pick((await (await fetch(`${base}/listens?count=1`)).json())?.payload?.listens?.[0]) }
+            const cur = document.getElementById("g-np-solo"); if (!cur || !m) return
+            const label = live ? "Vibing to" : "Vibed to", text = m.track_name + (m.artist_name ? " · " + m.artist_name : "")
+            const raw = m.additional_info?.origin_url || m.additional_info?.spotify_id || ""
+            const href = /^https:\/\//.test(raw) ? raw : ""
+            const more = cur.querySelector(".g-np-more") as HTMLElement | null; if (!more) return
+            more.innerHTML = `<span class="g-np-label">${label}</span>` + (href
+                ? `<a class="g-np-text" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+                : `<span class="g-np-text">${esc(text)}</span>`)
+            cur.setAttribute("aria-label", `${label}: ${text}`)
+        } catch {}
+    }
+    load()
+    soloTimer = window.setInterval(load, 30000)
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load() })
 }
 function placeStatus() {
     document.documentElement.setAttribute("data-g-tags", "") // 16 Dec: the tags stay beside the logo again (the menu is a bottom button)
