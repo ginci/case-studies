@@ -1982,38 +1982,59 @@ export function withAboutToggle(Component: any): ComponentType {
             }
             clicked.current = false
         }, [open])
-        // 21 Dec (v3): once the open studio has scrolled right out of view above the screen, it closes where nobody can
-        // see it: no fold, no glide, no held wheel. The page under it is shifted back by exactly the height it loses in the
-        // same frame, so whatever is on screen (Featured work, wherever the reader has got to) stays exactly where it is.
+        // 21 Dec (k): the studio no longer closes the moment it leaves the screen. It waits until the reader is well into
+        // Work (studio bottom at least a full screen above, Work's top above the screen), and only then, once scrolling has
+        // come to rest (no scroll for 260ms, no finger on the glass), collapses it in one frame and puts the page back by
+        // exactly the height lost. Doing it at rest means it never fights a wheel or momentum scroll (Safari/iOS included).
         useEffect(() => {
             if (!open) return
             const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth)
             if (!sec) return
-            const onScroll = () => {
-                const r = sec.getBoundingClientRect()
-                if (r.height < 200 || r.bottom > -8) return
-                window.removeEventListener("scroll", onScroll)
+            const work = () => Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth) || null
+            let idle: any = 0, touching = false, done = false
+            const deepInWork = () => {
+                const r = sec.getBoundingClientRect(), w = work()
+                if (r.height < 200 || r.bottom > -window.innerHeight) return false
+                return !w || w.getBoundingClientRect().top < 0
+            }
+            const close = () => {
+                if (done || touching || !deepInWork() || document.documentElement.hasAttribute("data-g-closing")) return
+                done = true; detach()
                 const root = document.documentElement
-                const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
                 const anchor = () => { // the first thing below the studio that is on screen (falls back to Featured work)
                     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"] [data-framer-name], .g-inter, [data-framer-name="03 Shelf"]'))
-                    return els.find((e) => { const q = e.getBoundingClientRect(); return e.offsetWidth && q.bottom > 0 && q.top < window.innerHeight }) || work || null
+                    return els.find((e) => { const q = e.getBoundingClientRect(); return e.offsetWidth && q.bottom > 0 && q.top < window.innerHeight }) || work()
                 }
                 const a = anchor(), before = a ? a.getBoundingClientRect().top : 0
+                const fix = () => { if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) } }
                 root.setAttribute("data-g-snap", ""); root.style.setProperty("overflow-anchor", "none")
                 root.removeAttribute("data-g-about") // collapse now, in this frame, and put the page back before it paints
-                if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) }
+                fix()
                 setOpen(false)
                 let n = 0
                 const place = () => { // keep the anchor still on every frame until the section has collapsed for good
-                    if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) }
+                    fix()
                     if (n++ < 40 && (n < 6 || sec.offsetHeight > 0)) requestAnimationFrame(place)
                     else { root.removeAttribute("data-g-snap"); root.style.removeProperty("overflow-anchor") }
                 }
                 place()
             }
+            const arm = () => { clearTimeout(idle); if (!done && deepInWork()) idle = setTimeout(close, 260) }
+            const onScroll = () => arm()
+            const onTouchStart = () => { touching = true; clearTimeout(idle) }
+            const onTouchEnd = () => { touching = false; arm() }
+            const detach = () => {
+                clearTimeout(idle)
+                window.removeEventListener("scroll", onScroll)
+                window.removeEventListener("touchstart", onTouchStart)
+                window.removeEventListener("touchend", onTouchEnd)
+                window.removeEventListener("touchcancel", onTouchEnd)
+            }
+            window.addEventListener("touchstart", onTouchStart, { passive: true })
+            window.addEventListener("touchend", onTouchEnd, { passive: true })
+            window.addEventListener("touchcancel", onTouchEnd, { passive: true })
             window.addEventListener("scroll", onScroll, { passive: true })
-            return () => window.removeEventListener("scroll", onScroll)
+            return detach
         }, [open])
         // 21 Dec: closing runs the pixels in reverse (the page builds itself back), then the section folds away
         const toggle = () => {
