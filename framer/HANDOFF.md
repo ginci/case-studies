@@ -1211,3 +1211,19 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - Covered: Home "Featured work" (now "Work"), Shots, Studio (a new "Studio" label above "How we work"; hidden on short phones), More from me, Contact; Work page "Works" and Contact; case studies "Outcomes" and every "Section label". The Framer hairline under the header and, on phones, the Work list's top rule are hidden.
 - holdWheel now lets go only once the wheel has been quiet for 280ms (2.5s max), so trackpad momentum can't carry the page past the Featured work heading after the studio auto-closes.
 - Live checks: studio open centres it (desktop: section top 62 after settling; phone: box 73..755, button above the menu button); auto-close lands the heading 90px from the top (nav + 24); the phone viewer fits a 1140×855 shot at 366×275 with the caption under it; headers on Home, Work and Dado at 1440 and 390 in both themes; 0 errors.
+
+## 21 Dec (j): studio v3 and the Shots cutoff (code on branch claude/studio-shots-rework; NOT uploaded or published yet)
+Studio (`renderStudio`, `studioIcon`, CSS "studio v3")
+- Split header: section label "Studio" + "How we work" (48–84px) on the left; intro line + a four-step track on the right (the old green line, now 4 segments of 7 cubes that fill in order on open; hovering a card lights its segment and dims the others).
+- Cards: 4 × ~320×460 on desktop (2 × 2 at 810–1199, a swipe rail of 78vw cards on phones). Mono number + tag (Discovery / Prototype / Validate / Deliver), a living 11×9 pixel icon (canvas, never stops while on screen; speeds up on hover), title 30px, line 15px.
+  Icons: Listen = voice level bars breathing from the middle row; Shape = outline morphing square → circle → diamond with a colourway pen cube running round it; Test = a scan line runs down a screen frame and lights a tick, holds, clears; Ship = an arrow climbing for ever with a falling trail. Reduced motion: one still frame.
+- Hover: the site's cubeWash from the card edges, in shades of the colourway, text areas kept clear.
+- Close: headline (30–48px, left) + supporting copy under it, "Start a project" on the right, over a dotted cube rule.
+- Auto-close: no fold, no glide, no wheel hold. Once the open studio is entirely above the screen it collapses in one frame (`data-g-snap` beats the closing transition) and the page is shifted back by the exact height lost, so whatever is on screen does not move. holdWheel/workHeadTop removed.
+Shots
+- `pixEdge(masked, host, edges, depth)`: the stage's top and bottom break up into the page with a cube mask (the real page shader shows through, not black), drifting slowly, opening as the edge scrolls in; content just inside the break is stepped down to the page tone; page-side cubes at the break flicker light with a colourway glint. Home stage: full band depth. Work Shots canvas: 0.6 depth.
+- Home blur covers: top one only fades in as the section pins (`--g-ct`), bottom one fades out before the end arrives (`--g-cb`); both have a page-tone + colourway colour field under the blur.
+- Shots header: white label, 18px #ECEBE5 sub, and a blurred colour field (feathered ellipse) behind it, so it reads on any shot.
+- Work Shots (Shots.tsx): row height 288 at ≥1200 (as home), 8px mats, hint at the foot, drift time-based and easing to a stop over a hovered shot (as home).
+Checked by building the branch in the browser (esbuild-wasm) and injecting it on the live site at 1440×900 and 390×844: studio layout, icons running, hover, close layout; Shots top/pinned/end states; the off-screen close keeps the anchor within 0.2px.
+Note for the music-tag branch (claude/now-playing-listenbrainz): it was cut before this; rebase it onto this branch before uploading, or this round is overwritten.
