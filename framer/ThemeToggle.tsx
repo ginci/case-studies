@@ -1512,6 +1512,95 @@ html body #g-fab .g-fab-tg { background: #121211; width: 32px !important; height
 #g-fab .g-fab-tg span i.g-on { background: #6FD08C !important; }
 html[data-g-menu] #g-fab .g-fab-tg span i { background: #F4F3EE !important; }
 @media (max-width: 809px) { html body #g-fab .g-fab-tg { width: 28px !important; height: 28px; } }
+/* 21 Dec (studio v3): split header, big cards with living pixel icons and the pixel hover, split close */
+html[data-g-about] body ${N("04 About")} { padding-top: 112px !important; padding-bottom: 112px !important; }
+html body .g-studio.g-st3 { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; text-align: left; }
+.g-st3-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; column-gap: 48px; row-gap: 28px; margin-bottom: 48px; }
+.g-st3-hl { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+html body .g-st3 p.g-st-lab { margin: 0; align-self: flex-start; }
+.g-st3 .g-st-h { margin: 0; font: 400 clamp(48px, 5.6vw, 84px)/0.98 Outfit, sans-serif; letter-spacing: -0.04em; color: #F4F3EE; }
+.g-st3-hr { display: flex; flex-direction: column; gap: 24px; padding-bottom: 10px; }
+.g-st3-intro { margin: 0; max-width: 40ch; font: 300 17px/1.5 Outfit, sans-serif; color: #B3B2AC; text-wrap: pretty; }
+.g-st3-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.g-st3-seg { display: flex; flex-direction: column; gap: 9px; }
+.g-st3-seg em { font: 400 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .1em; color: #75746F; transition: color .3s ease; }
+.g-st3-seg > span { display: flex; gap: 3px; }
+.g-st3-seg i { flex: 1 1 0; height: 6px; background: rgba(244, 243, 238, .14); transition: background-color .3s ease; }
+.g-st-run .g-st3-seg i { animation: g-st-fill .3s var(--d) both; }
+.g-st-done .g-st3-seg i { animation: none; background: #6FD08C; }
+.g-st-done.g-st3-hov .g-st3-seg:not(.g-hot) i { background: rgba(244, 243, 238, .18); }
+.g-st3-seg.g-hot em { color: #F4F3EE; }
+.g-st3-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.g-st3-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 460px; padding: 24px 24px 28px; box-sizing: border-box; overflow: hidden;
+  background: rgba(244, 243, 238, .028); border: 1px solid rgba(244, 243, 238, .1); transition: border-color .35s ease, background-color .35s ease; }
+.g-st3-card > canvas.g-inter-px { z-index: 0; }
+.g-st3-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; font: 400 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #75746F; }
+.g-st3-top em { font-style: normal; color: #A3A29C; transition: color .3s ease; }
+.g-st3-top span { transition: color .3s ease; }
+.g-st3-ic { position: relative; z-index: 1; display: block; width: 100%; flex: 1 1 auto; min-height: 170px; margin: 24px 0 28px; }
+.g-st3-txt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.g-st3-txt b { font: 400 30px/1.1 Outfit, sans-serif; letter-spacing: -0.02em; color: #F4F3EE; }
+.g-st3-txt span { font: 300 15px/1.5 Outfit, sans-serif; color: #A3A29C; text-wrap: pretty; min-height: 4.5em; }
+.g-st-run .g-st3-card { animation: g-st-card .7s cubic-bezier(.2, .7, .2, 1) calc(120ms + var(--k) * 140ms) both; }
+.g-st-done .g-st3-card { animation: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .g-st3-card:hover { border-color: rgba(244, 243, 238, .3); background: rgba(244, 243, 238, .045); }
+  .g-st3-card:hover .g-st3-top em, .g-st3-card:hover .g-st3-top span { color: #F4F3EE; }
+}
+html body .g-st3 .g-st3-cta { align-self: stretch !important; display: flex !important; flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; gap: 48px;
+  margin: 72px 0 0 !important; padding-top: 44px; text-align: left !important;
+  background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .3) 0 4px, transparent 4px 7px) 0 0 / 100% 4px no-repeat; }
+.g-st3-cl { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+html body .g-st3 .g-st3-cta .g-sp { max-width: 20ch; margin: 0; font-size: clamp(30px, 3.2vw, 48px) !important; line-height: 1.08; letter-spacing: -0.03em; text-align: left; }
+html body .g-st3 .g-st3-cta .g-cta-sub { margin: 0 !important; max-width: 50ch; font-size: 16px !important; text-align: left; }
+html body .g-st3 .g-st3-cta .g-cta-btn { flex: none; margin: 0 0 4px !important; }
+@media (min-width: 810px) and (max-width: 1199px) {
+  .g-st3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-st3-card { min-height: 400px; }
+  .g-st3-head { grid-template-columns: 1fr; }
+}
+@media (min-width: 1200px) and (max-height: 820px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 80px !important; padding-bottom: 80px !important; }
+  .g-st3 .g-st-h { font-size: clamp(44px, 4.6vw, 64px); } .g-st3-head { margin-bottom: 36px; } .g-st3-card { min-height: 400px; } .g-st3-ic { min-height: 140px; margin: 16px 0 20px; }
+}
+@media (max-width: 809px) {
+  html[data-g-about] body ${N("04 About")} { padding-top: 88px !important; padding-bottom: 72px !important; }
+  html body .g-studio.g-st3 { padding: 0 20px; }
+  .g-st3-head { grid-template-columns: 1fr; row-gap: 20px; margin-bottom: 28px; } .g-st3-hl { gap: 20px; }
+  .g-st3 .g-st-h { font-size: 44px; } .g-st3-intro { font-size: 15px; } .g-st3-hr { gap: 18px; padding-bottom: 0; }
+  .g-st3-cards { display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .g-st3-cards::-webkit-scrollbar { display: none; }
+  .g-st3-card { flex: 0 0 78vw; max-width: 340px; min-height: 400px; padding: 20px 20px 24px; scroll-snap-align: start; }
+  .g-st3-ic { min-height: 150px; margin: 18px 0 22px; }
+  .g-st3-txt b { font-size: 26px; } .g-st3-txt span { font-size: 14px; }
+  html body .g-st3 .g-st3-cta { flex-direction: column !important; align-items: flex-start !important; gap: 24px; margin-top: 40px !important; padding-top: 28px; }
+  html body .g-st3 .g-st3-cta .g-sp { font-size: 30px !important; } html body .g-st3 .g-st3-cta .g-cta-sub { font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .g-st-run .g-st3-card, .g-st-run .g-st3-seg i { animation: none; } .g-st3-seg i { background: #6FD08C; } }
+/* 21 Dec (cutoff): the Shots stage breaks up into the page (pixEdge). The mask is scaled up, so it stays square; the shots keep smooth scaling */
+.g-pxm { image-rendering: pixelated; } .g-pxm * { image-rendering: auto; }
+canvas.g-pxe { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 0 !important; border: 0 !important; max-width: none !important; }
+.g-shots-cv .g-cv-in { position: absolute; inset: 0; }
+/* the blur covers wait for the pin (top) and leave before the end (bottom); a colour field (the page tone, a hint of the colourway) under the blur */
+html body .g-sx-cover.g-t::before { opacity: var(--g-ct, 0); background: linear-gradient(rgba(13, 14, 13, .78), rgba(13, 14, 13, .42) 60%, rgba(13, 14, 13, 0)),
+  radial-gradient(70% 110% at 50% 0%, rgba(var(--g-acc, 168, 230, 217), .16), rgba(var(--g-acc, 168, 230, 217), 0) 70%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important; backdrop-filter: blur(14px) saturate(1.15) !important;
+  -webkit-mask: linear-gradient(#000 50%, transparent) !important; mask: linear-gradient(#000 50%, transparent) !important; }
+html body .g-sx-cover.g-b::before { opacity: var(--g-cb, 1); background: linear-gradient(rgba(13, 14, 13, 0), rgba(13, 14, 13, .55) 60%, rgba(13, 14, 13, .78)),
+  radial-gradient(70% 110% at 50% 100%, rgba(var(--g-acc, 168, 230, 217), .12), rgba(var(--g-acc, 168, 230, 217), 0) 70%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important; backdrop-filter: blur(14px) saturate(1.15) !important; }
+html body .g-sx-cover .g-sx-band { z-index: 1; }
+/* the Shots header reads on any shot: white label, bright sub, and its own soft field (centred, no edges) */
+html body .g-sx .g-inter-intro { isolation: isolate; gap: 14px; }
+html body .g-sx .g-inter-intro::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(820px, 94vw); height: 260%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(12, 13, 12, .86), rgba(12, 13, 12, .62) 55%, rgba(12, 13, 12, 0)); }
+html body .g-sx .g-inter-sub { color: #ECEBE5 !important; font-weight: 400 !important; font-size: 18px !important; max-width: 46ch; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
+html body .g-sx .g-inter-intro p.g-hd.g-hd { color: #FFFFFF !important; }
+html body .g-sx .g-inter-intro .g-hd-line { background: repeating-linear-gradient(90deg, rgba(244, 243, 238, .85) 0 4px, transparent 4px 7px); }
+/* 21 Dec: the Work page's Shots match the home Shots: the same card (8px light mat), the hint at the foot */
+html body .g-shots-cv .g-ct-b { padding: 8px; }
+html body .g-shots-cv .g-ct img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+html body .g-shots-cv .g-ct-cap { left: 8px; right: 8px; bottom: 8px; }
+html body .g-shots-cv .g-cv-hint { top: auto; bottom: 88px; z-index: 4; }
 @keyframes g-pulse {
   0%, 100% { box-shadow: 0 0 6px 1px rgba(var(--g-ink), 0.4), 0 0 22px 5px rgba(var(--g-ink), 0.12); }
   50% { box-shadow: 0 0 9px 2px rgba(var(--g-ink), 0.55), 0 0 34px 9px rgba(var(--g-ink), 0.18); }
@@ -1664,41 +1753,147 @@ const STUDIO_COPY = [
 // 20 Dec: the studio is "How we work": a heading, four steps with cube glyphs, then the CTA. Steps and glyphs live here
 // together so the whole section can be swapped for another idea. Glyph rows: "x" = a cube, "*" = a colourway glint.
 const STUDIO_HEAD = "How we work"
+// 21 Dec (studio v3): bigger cards, each with a living pixel icon (a canvas, see studioIcon), the site's pixel hover,
+// a split header (section label + title on the left, intro + a four-step track on the right) and a split close
+// (headline + supporting copy on the left, the button on the right). t = title, d = line, v = the mono tag over the title.
 const STUDIO_STEPS = [
-    { t: "Listen", d: "We start with your users and ask the sharp questions early.", g: ["..x..", "x.x..", "x.x.x", "x*x.x", "xxxxx"] },
-    { t: "Shape", d: "We prototype fast, so ideas meet real screens in days.", g: ["..x..", ".x.x.", "x.*.x", ".x.x.", "..x.."] },
-    { t: "Test", d: "Real people try it first, so every screen earns its place.", g: [".....", "....x", "...x.", "x.*..", ".x..."] },
-    { t: "Ship", d: "We finish the details others skip. That is where trust is won.", g: ["..*..", ".xxx.", "x.x.x", "..x..", "..x.."] },
+    { t: "Listen", v: "Discovery", d: "We start with your users and ask the sharp questions early, before a single screen exists." },
+    { t: "Shape", v: "Prototype", d: "We prototype fast, so ideas meet real screens in days, not weeks." },
+    { t: "Test", v: "Validate", d: "Real people try it first, so every screen earns its place before it ships." },
+    { t: "Ship", v: "Deliver", d: "We finish the details others skip and stay close through launch. That is where trust is won." },
 ]
+const STUDIO_INTRO = "Four steps we run on every product, from the first question to the day it ships."
 const STUDIO_CTA = "Have a product that deserves this kind of care?" // 10 Dec: reworked
-const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea to a live product that needs fixing."
+const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea on a napkin to a live product that needs fixing. We reply within two working days."
+// The icons: an 11 x 9 matrix of cubes. Each step is a function of the cell and the time, returning how lit the cube is
+// (0..1) and whether it is the colourway glint. Drawn every frame while the card is on screen, so they never stop.
+const IC_W = 11, IC_H = 9
+type IcFn = (cx: number, cy: number, t: number) => [number, boolean]
+const smooth = (e0: number, e1: number, v: number) => { const k = clamp01((v - e0) / (e1 - e0)); return k * k * (3 - 2 * k) }
+const STUDIO_ICONS: IcFn[] = [
+    // Listen: a voice level, bars breathing out from the middle row
+    (cx, cy, t) => {
+        const env = 1 - Math.abs(cx) / 6.2, h = 0.6 + env * 3.4 * (0.5 + 0.5 * Math.sin(t * 2.6 + cx * 0.95) * Math.cos(t * 1.1 - cx * 0.4))
+        const v = smooth(h + 0.5, h - 0.5, Math.abs(cy))
+        const peak = Math.abs(Math.abs(cy) - Math.floor(h)) < 0.5 && cx === Math.round(Math.sin(t * 0.7) * 3)
+        return [v, peak && v > 0.4]
+    },
+    // Shape: an outline that morphs square > circle > diamond, with a pen cube running round it
+    (cx, cy, t) => {
+        const ph = (t / 2.2) % 3, k = Math.floor(ph), f = smooth(0.55, 1, ph - k)
+        const sd = (n: number) => (n === 0 ? Math.max(Math.abs(cx) * 0.8, Math.abs(cy)) : n === 1 ? Math.hypot(cx * 0.8, cy) : (Math.abs(cx) * 0.8 + Math.abs(cy)) * 0.78)
+        const d = sd(k) * (1 - f) + sd((k + 1) % 3) * f, v = smooth(0.95, 0.35, Math.abs(d - 3.2))
+        const a = Math.atan2(cy, cx * 0.8), pa = ((t * 2.4) % (Math.PI * 2)) - Math.PI
+        const da = Math.abs(((a - pa + Math.PI * 3) % (Math.PI * 2)) - Math.PI)
+        return [v, v > 0.5 && da < 0.32]
+    },
+    // Test: a scan line runs down a screen frame; the cubes of a tick light up as it passes them, hold, then clear
+    (cx, cy, t) => {
+        const T = 3.4, p = (t % T) / T, sy = -4.5 + clamp01(p / 0.5) * 9 // the scan row: top to bottom in the first half
+        const onTick = (cx >= -3 && cx <= -1 && cy === cx + 3) || (cx >= -1 && cx <= 3 && cy === 1 - cx)
+        const frame = Math.abs(cx) === 5 || Math.abs(cy) === 4
+        const passed = smooth(cy - 0.5, cy + 0.5, sy), fade = 1 - smooth(0.84, 0.98, p)
+        const scan = p < 0.52 ? Math.max(0, 1 - Math.abs(cy - sy) * 1.1) : 0
+        if (onTick) return [Math.max(passed * fade, scan * 0.45), cx === -1 && passed * fade > 0.5]
+        return [Math.max(frame ? 0.26 : 0, scan * (frame ? 0.8 : 0.3)), false]
+    },
+    // Ship: an arrow climbing for ever, leaving a trail of cubes that fall away behind it
+    (cx, cy, t) => {
+        const H = IC_H + 6, y = ((cy + t * 3.1) % H + H) % H - 4.5 // the arrow's own coordinates, scrolling up
+        const yi = Math.floor(y), fy = y - yi
+        const at = (yy: number) => { // the arrow shape at integer row yy
+            if (yy === 0) return Math.abs(cx) === 0 ? 1 : 0
+            if (yy === 1) return Math.abs(cx) <= 1 ? 1 : 0
+            if (yy === 2) return Math.abs(cx) <= 2 && Math.abs(cx) !== 1 ? 1 : 0
+            if (yy >= 3 && yy <= 5) return cx === 0 ? 1 : 0
+            if (yy >= 6 && yy <= 9) return cx === 0 || (Math.abs(cx) === 1 && hash2(cx, Math.floor(cy + t * 3.1), 5) < 0.4) ? 0.85 - (yy - 6) * 0.22 : 0
+            return 0
+        }
+        const v = at(yi) * (1 - fy) + at(yi + 1) * fy
+        return [v, yi === 0 && cx === 0 && fy < 0.6]
+    },
+]
+const studioIcons = new Set<() => void>()
+function studioIcon(cv: HTMLCanvasElement, k: number, card: HTMLElement) {
+    const ctx = cv.getContext("2d")!, still = reduceMotion()
+    let w = 0, h = 0, dpr = 1, cell = 14, gap = 3, raf = 0, t = 0, last = 0, speed = 1, target = 1, born = 0, hov = 0, hovT = 0
+    const size = () => {
+        const r = cv.getBoundingClientRect(); w = Math.round(r.width); h = Math.round(r.height); dpr = Math.min(2, window.devicePixelRatio || 1)
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr)
+        cell = Math.max(6, Math.floor(Math.min((w + 3) / IC_W, (h + 3) / IC_H))) - 3; gap = cell > 10 ? 3 : 2
+    }
+    const draw = (now: number) => {
+        if (!w || !h) return
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+        const step = cell + gap, ox = Math.round((w - (IC_W * step - gap)) / 2), oy = Math.round((h - (IC_H * step - gap)) / 2)
+        const age = born ? now - born : 1e9
+        for (let y = 0; y < IC_H; y++) for (let x = 0; x < IC_W; x++) {
+            const cx = x - 5, cy = y - 4
+            const [v0, glint] = STUDIO_ICONS[k](cx, cy, t)
+            const appear = clamp01((age - (k * 140 + (Math.abs(cx) + Math.abs(cy)) * 45 + hash2(x, y, 41 + k) * 160)) / 260)
+            const v = clamp01(v0) * appear
+            const base = 0.07 * clamp01(age / 500) // the matrix the icon lives in
+            const a = Math.max(base, v * 0.92)
+            const s = cell * (v > 0.02 ? 0.62 + 0.38 * v : 1), off = (cell - s) / 2
+            if (glint || (hov > 0.01 && v > 0.5 && hash2(x, y, 43 + Math.floor(t * 4)) < 0.18 * hov)) ctx.fillStyle = gAcc(Math.max(a, 0.9).toFixed(3))
+            else ctx.fillStyle = `rgba(244, 243, 238, ${(v > 0.02 ? Math.min(1, a + hov * v * 0.25) : a).toFixed(3)})`
+            ctx.fillRect(ox + x * step + off, oy + y * step + off, s, s)
+        }
+    }
+    const onScreen = () => { const r = cv.getBoundingClientRect(); return cv.isConnected && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth }
+    const loop = (now: number) => {
+        raf = 0
+        if (!cv.isConnected) { studioIcons.delete(kick); return }
+        const dt = last ? Math.min(64, now - last) / 1000 : 0; last = now
+        speed += (target - speed) * Math.min(1, dt * 5); hov += ((hovT ? 1 : 0) - hov) * Math.min(1, dt * 7)
+        t += dt * speed
+        if (onScreen()) draw(now)
+        if (!still && onScreen()) raf = requestAnimationFrame(loop); else last = 0
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop) }
+    studioIcons.add(kick)
+    card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { target = 1.9; hovT = 1; kick() } })
+    card.addEventListener("pointerleave", () => { target = 1; hovT = 0; kick() })
+    new ResizeObserver(() => { size(); kick() }).observe(cv)
+    size(); t = k * 0.9
+    return { play: () => { born = performance.now(); last = 0; if (still) { t = 1.3 + k * 0.4; born = performance.now() - 5000; size(); draw(performance.now()) } else kick() }, kick }
+}
 function renderStudio(): HTMLElement | null {
     const st = document.querySelector<HTMLElement>('[data-framer-name^="Statement"]')
     if (!st) return null
     const sec = st.closest<HTMLElement>('[data-framer-name="04 About"]')
     if (!sec) return null
     if (sec.querySelector(".g-studio")) return sec
-    const box = document.createElement("div"); box.className = "g-studio g-st2"
+    const box = document.createElement("div"); box.className = "g-studio g-st3"
     const words = (t: string) => t.split(/\s+/).map((w) => `<span class="g-aw">${w}</span>`).join(" ")
-    const glyph = (g: string[], k: number) => g.join("").split("").map((c, j) => {
-        const x = j % 5, y = Math.floor(j / 5), d = Math.round(k * 220 + (4 - y) * 70 + x * 24 + hash2(x, y, 91 + k) * 60)
-        return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms;--h:${(x + y) * 40}ms"></i>`
-    }).join("")
-    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-st-h">${words(STUDIO_HEAD)}</p><div class="g-st-line" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--d:${i * 38}ms"></i>`).join("")}</div>` +
-        `<ol class="g-st-steps">${STUDIO_STEPS.map((x, k) => `<li class="g-st-step" style="--k:${k}"><em class="g-st-n" aria-hidden="true">0${k + 1}</em><span class="g-st-gl" aria-hidden="true">${glyph(x.g, k)}</span><b>${x.t}</b><span class="g-st-d">${x.d}</span></li>`).join("")}</ol>`
-    const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
-    cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
+    const track = STUDIO_STEPS.map((x, k) => `<span class="g-st3-seg" data-k="${k}"><em>0${k + 1}</em><span>${Array.from({ length: 7 }, (_, i) => `<i style="--d:${k * 260 + i * 34}ms"></i>`).join("")}</span></span>`).join("")
+    box.innerHTML = `<div class="g-st3-head"><div class="g-st3-hl"><p class="g-st-lab">Studio</p><p class="g-st-h">${words(STUDIO_HEAD)}</p></div>` +
+        `<div class="g-st3-hr"><p class="g-st3-intro">${STUDIO_INTRO}</p><div class="g-st3-track" aria-hidden="true">${track}</div></div></div>` +
+        `<ol class="g-st3-cards">${STUDIO_STEPS.map((x, k) => `<li class="g-st3-card" style="--k:${k}" data-k="${k}"><div class="g-st3-top"><em>0${k + 1}</em><span>${x.v}</span></div>` +
+            `<canvas class="g-st3-ic" aria-hidden="true"></canvas><div class="g-st3-txt"><b>${x.t}</b><span>${x.d}</span></div></li>`).join("")}</ol>`
+    const cta = document.createElement("div"); cta.className = "g-cta g-st3-cta" // copy on the left, the button on the right
+    cta.innerHTML = `<div class="g-st3-cl"><p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p></div><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
         const c = document.querySelector<HTMLElement>('[data-framer-name="05 Contact"]'); if (!c) return
         e.preventDefault(); c.scrollIntoView({ behavior: "smooth", block: "start" })
     })
     box.appendChild(cta)
+    const icons: { play: () => void }[] = []
+    const segs = Array.from(box.querySelectorAll<HTMLElement>(".g-st3-seg"))
+    box.querySelectorAll<HTMLElement>(".g-st3-card").forEach((card, k) => {
+        icons.push(studioIcon(card.querySelector<HTMLCanvasElement>(".g-st3-ic")!, k, card))
+        // the site's pixel hover: light cubes come in from the card's edges, the text stays clear
+        const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        if (fine) {
+            const wash = cubeWash(card, 12, () => [card.querySelector(".g-st3-txt")?.getBoundingClientRect(), card.querySelector(".g-st3-top")?.getBoundingClientRect()], 0.9)
+            card.addEventListener("pointerenter", () => { wash(1); segs.forEach((s, j) => s.classList.toggle("g-hot", j === k)); box.classList.add("g-st3-hov") })
+            card.addEventListener("pointerleave", () => { wash(0); segs[k]?.classList.remove("g-hot"); box.classList.remove("g-st3-hov") })
+        }
+    })
+    ;(box as any).__gIcons = () => icons.forEach((i) => i.play())
     let hide: HTMLElement = st // the outermost wrapper inside the section that holds only the statement
     for (let e = st.parentElement; e && e !== sec; e = e.parentElement) if ((e.textContent || "").trim() === (st.textContent || "").trim()) hide = e
     hide.setAttribute("data-g-studio", ""); sec.appendChild(box) // the Framer text stays in the page for search; this is what people see
-    // 5 Dec: opens like the interlude: the page breaks into cubes into a dark space at the top and bottom, edge to edge.
-    // in the page's own background colour (not a darker block)
-    // 10 Dec: no fill: the page shader shows through a depth layer, between cube edges that follow the scroll
     sec.querySelectorAll(":scope > canvas.g-panel").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > i.g-depth, :scope > canvas.g-iedge").forEach((e) => e.remove())
     sec.querySelectorAll(":scope > canvas.g-break").forEach((e) => e.remove()) // 20 Dec: no break cubes or dark fill; the page background stays
@@ -1712,8 +1907,8 @@ function playAboutWords(open: boolean) {
     setupHeads()
     const wash = st && (st as any).__gWash
     wash && wash(open ? 1 : 0)
-    const box = st && st.querySelector<HTMLElement>(".g-st2")
-    if (box) { clearTimeout(stDoneT); box.classList.remove("g-st-run", "g-st-done"); box.querySelectorAll<HTMLElement>(".g-gl").forEach((e) => (e.style.background = gAcc())); if (open) { void box.offsetWidth; box.classList.add("g-st-run"); stDoneT = window.setTimeout(() => box.classList.add("g-st-done"), 2000) } }
+    const box = st && st.querySelector<HTMLElement>(".g-st3")
+    if (box) { clearTimeout(stDoneT); box.classList.remove("g-st-run", "g-st-done"); if (open) { void box.offsetWidth; box.classList.add("g-st-run"); (box as any).__gIcons?.(); stDoneT = window.setTimeout(() => box.classList.add("g-st-done"), 2200) } }
     if (!open || !st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     let k = 0
     for (const p of Array.from(st.querySelectorAll<HTMLElement>(".g-sp"))) {
@@ -1731,24 +1926,9 @@ function playAboutWords(open: boolean) {
 // 20 Dec (round): where the studio and Featured work should land, under the nav (and above the phone menu button)
 const navBottom = () => { const nv = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth); return nv ? Math.max(0, Math.min(140, nv.getBoundingClientRect().bottom)) : 72 }
 function studioTop(sec: HTMLElement) { // the scroll position that centres the open studio in the free space (its top if it can't fit)
-    const box = sec.querySelector<HTMLElement>(".g-st2") || sec, rb = box.getBoundingClientRect(), nb = navBottom()
+    const box = sec.querySelector<HTMLElement>(".g-st3") || sec, rb = box.getBoundingClientRect(), nb = navBottom()
     const room = window.innerHeight - nb - (window.innerWidth < 810 ? 76 : 0)
     return Math.round(window.scrollY + rb.top - nb - Math.max(12, (room - rb.height) / 2))
-}
-function workHeadTop(work: HTMLElement | null | undefined) { // the Featured work heading, 24px under the nav
-    const head = work && (work.querySelector<HTMLElement>('[data-framer-name="Selected work"]') || work)
-    return head ? Math.round(head.getBoundingClientRect().top + window.scrollY - navBottom() - 24) : window.scrollY
-}
-function holdWheel() { // wheel and touch scrolling hold still (momentum can't carry the page on); returns the release
-    let last = 0
-    const stop = (e: Event) => { last = performance.now(); e.preventDefault() }
-    window.addEventListener("wheel", stop, { passive: false }); window.addEventListener("touchmove", stop, { passive: false })
-    const off = () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchmove", stop) }
-    return () => { // let go once the wheel has been quiet for a moment (trackpad momentum can run on for a second or two)
-        const t0 = performance.now()
-        const q = () => { const now = performance.now(); if (now - last > 280 || now - t0 > 2500) off(); else setTimeout(q, 80) }
-        q()
-    }
 }
 // ---------- About: collapsed under the hero, opened by "More about me" ----------
 // Apply to the "More about me" chip. Toggles the "04 About" section and swaps
@@ -1798,39 +1978,35 @@ export function withAboutToggle(Component: any): ComponentType {
             }
             clicked.current = false
         }, [open])
-        // Once more than half of the open studio has scrolled past the top, it closes and Featured work takes the screen.
+        // 21 Dec (v3): once the open studio has scrolled right out of view above the screen, it closes where nobody can
+        // see it: no fold, no glide, no held wheel. The page under it is shifted back by exactly the height it loses in the
+        // same frame, so whatever is on screen (Featured work, wherever the reader has got to) stays exactly where it is.
         useEffect(() => {
             if (!open) return
             const sec = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="04 About"]')).find((e) => e.offsetWidth)
             if (!sec) return
             const onScroll = () => {
                 const r = sec.getBoundingClientRect()
-                if (r.height < 200 || r.top + r.height / 2 > 0) return
+                if (r.height < 200 || r.bottom > -8) return
                 window.removeEventListener("scroll", onScroll)
-                // 10 Dec: smoother: the studio's content fades out, it folds away while what is on screen holds still, then
-                // the page glides Featured work up to the top of the screen
                 const root = document.documentElement
                 const work = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"]')).find((e) => e.offsetWidth)
-                root.setAttribute("data-g-closing", "")
-                // 20 Dec: the wheel and touch scrolling hold still while it folds, so momentum can't carry the page into the list
-                const release = holdWheel(), target = () => workHeadTop(work)
-                const ms = ((sec as any).__gSpace && (sec as any).__gSpace(false)) || 380
-                setTimeout(() => {
-                    const before = work ? work.getBoundingClientRect().top : 0
-                    root.setAttribute("data-g-snap", "")
-                    setOpen(false)
-                    let n = 0
-                    const place = () => {
-                        if (root.hasAttribute("data-g-about") && n++ < 30) { requestAnimationFrame(place); return }
-                        if (work) window.scrollBy({ top: work.getBoundingClientRect().top - before, behavior: "instant" as ScrollBehavior })
-                        requestAnimationFrame(() => requestAnimationFrame(() => {
-                            root.removeAttribute("data-g-snap"); root.removeAttribute("data-g-closing")
-                            const y = target(); if (Math.abs(y - window.scrollY) > 4) window.scrollTo({ top: y, behavior: "smooth" }) // the Featured work heading, under the nav
-                            setTimeout(() => { const y2 = target(); if (Math.abs(y2 - window.scrollY) > 8) window.scrollTo({ top: y2, behavior: "auto" }); release() }, 750)
-                        }))
-                    }
-                    requestAnimationFrame(place)
-                }, ms)
+                const anchor = () => { // the first thing below the studio that is on screen (falls back to Featured work)
+                    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Work (index)"] [data-framer-name], .g-inter, [data-framer-name="03 Shelf"]'))
+                    return els.find((e) => { const q = e.getBoundingClientRect(); return e.offsetWidth && q.bottom > 0 && q.top < window.innerHeight }) || work || null
+                }
+                const a = anchor(), before = a ? a.getBoundingClientRect().top : 0
+                root.setAttribute("data-g-snap", ""); root.style.setProperty("overflow-anchor", "none")
+                root.removeAttribute("data-g-about") // collapse now, in this frame, and put the page back before it paints
+                if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) }
+                setOpen(false)
+                let n = 0
+                const place = () => { // keep the anchor still on every frame until the section has collapsed for good
+                    if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) }
+                    if (n++ < 24) requestAnimationFrame(place)
+                    else { root.removeAttribute("data-g-snap"); root.style.removeProperty("overflow-anchor") }
+                }
+                place()
             }
             window.addEventListener("scroll", onScroll, { passive: true })
             return () => window.removeEventListener("scroll", onScroll)
@@ -3166,6 +3342,97 @@ function cubeWash(host: HTMLElement, cell: number, clear: () => (DOMRect | undef
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (!raf) draw() }).observe(host)
     return (t: number) => { T = t; if (!raf) raf = requestAnimationFrame(tick) }
 }
+// 21 Dec (cutoff): a section that starts or ends over moving content never stops on a straight line. The content's own
+// edge breaks up into cubes: a cube mask cuts it so the real page (shader, grid, grain) shows through the gaps, not a
+// flat black. The cut drifts slowly (each cube has its own pace) and opens up as the edge scrolls in (pt/pb: 0 = mostly
+// page, 1 = mostly content). The page-side cubes nearest the break catch light: a light canvas (and a colourway glint)
+// drawn over them on the host. edges() gives the top and bottom of the cut in the masked element's coordinates.
+type PixEdges = { top: number; bottom: number; pt: number; pb: number }
+function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges | null) {
+    const still = reduceMotion(), PX = 4 // mask pixels per cube (the mask is scaled up, pixelated)
+    masked.classList.add("g-pxm")
+    const mk = () => { const c = document.createElement("canvas"); return [c, c.getContext("2d")!] as const }
+    const [mt, mtx] = mk(), [mb, mbx] = mk()
+    const lights = [0, 1].map((k) => { const c = document.createElement("canvas"); c.className = "g-pxe " + (k ? "g-b" : "g-t"); c.setAttribute("aria-hidden", "true"); host.appendChild(c); return [c, c.getContext("2d")!] as const })
+    let W = 0, cell = 12, rows = 18, cols = 0, E = 216, dpr = 1, raf = 0, last = 0, frame = 0, key = ""
+    const size = () => {
+        W = masked.clientWidth || host.clientWidth; cell = bandCell(); E = bandDepth(cell); rows = Math.round(E / cell); cols = Math.ceil(W / cell)
+        dpr = Math.min(2, window.devicePixelRatio || 1)
+        for (const c of [mt, mb]) { c.width = cols * PX; c.height = rows * PX }
+        for (const [c] of lights) { c.width = Math.round(cols * cell * dpr); c.height = Math.round(E * dpr); c.style.width = cols * cell + "px"; c.style.height = E + "px" }
+        key = ""
+    }
+    // v > 0: the content shows; just under 0: a see-through cube; below that: page. y = rows from the page side.
+    const vis = (x: number, y: number, p: number, salt: number) => {
+        const t = (y + 0.5) / rows, q = hash2(x, y, 61 + salt)
+        const f = still ? 0 : Math.sin(frame * 0.07 * (0.4 + hash2(x, y, 63 + salt)) + hash2(x, y, 65 + salt) * 6.283) * 0.08
+        return t * 1.2 + (q - 0.5) * 0.62 + f + p * 0.42 - 0.62
+    }
+    const paint = (mctx: CanvasRenderingContext2D, lctx: CanvasRenderingContext2D, p: number, bottom: boolean) => {
+        mctx.clearRect(0, 0, cols * PX, rows * PX)
+        lctx.setTransform(dpr, 0, 0, dpr, 0, 0); lctx.clearRect(0, 0, cols * cell, E)
+        const lt = isLight()
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+            const v = vis(x, y, p, bottom ? 500 : 0), ry = bottom ? rows - 1 - y : y // ry: the canvas row
+            if (v > 0.06) { mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX); continue }
+            if (v > -0.05) { mctx.fillStyle = "rgba(0, 0, 0, .42)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
+            if (v < -0.3) continue
+            // the page-side cubes at the break catch light, each at its own slow flicker; a few take the colourway
+            const slot = Math.floor((frame + hash2(x, y, 67) * 40) / (6 + hash2(x, y, 69) * 10))
+            const h = hash2(x + slot * 131, y, 71)
+            if (h > 0.55) continue
+            const near = 1 - Math.abs(v + 0.05) / 0.25
+            const glint = h < 0.045
+            const a = glint ? 0.34 * near + 0.08 : (0.03 + 0.1 * hash2(x, y + slot, 73)) * (0.4 + near)
+            lctx.fillStyle = glint ? gAcc(a.toFixed(3), lt) : lt ? `rgba(0, 0, 0, ${Math.min(1, a * 2.4).toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+            lctx.fillRect(x * cell, ry * cell, cell - 1, cell - 1)
+        }
+    }
+    const draw = () => {
+        if (!masked.isConnected) return
+        const e = edges(); if (!e || !W) return
+        const H = masked.clientHeight, topOn = e.top + E > 0 && e.top < H, botOn = e.bottom > 0 && e.bottom - E < H
+        const k = [Math.round(e.top), Math.round(e.bottom), e.pt.toFixed(2), e.pb.toFixed(2), frame, W, isLight()].join()
+        if (k === key) return
+        key = k
+        lights[0][0].style.display = topOn ? "" : "none"; lights[1][0].style.display = botOn ? "" : "none"
+        if (!topOn && !botOn && e.top <= 0 && e.bottom >= H) { masked.style.removeProperty("mask"); masked.style.removeProperty("-webkit-mask"); return }
+        if (topOn) paint(mtx, lights[0][1], e.pt, false)
+        if (botOn) paint(mbx, lights[1][1], e.pb, true)
+        lights[0][0].style.transform = `translate3d(0, ${Math.round(e.top)}px, 0)`; lights[1][0].style.transform = `translate3d(0, ${Math.round(e.bottom - E)}px, 0)`
+        const t0 = Math.round(e.top + E), b0 = Math.round(e.bottom - E), w = cols * cell
+        const layers = [] as string[], sizes = [] as string[], pos = [] as string[]
+        if (topOn) { layers.push(`url(${mt.toDataURL()})`); sizes.push(`${w}px ${E}px`); pos.push(`0 ${Math.round(e.top)}px`) }
+        if (botOn) { layers.push(`url(${mb.toDataURL()})`); sizes.push(`${w}px ${E}px`); pos.push(`0 ${b0}px`) }
+        layers.push(`linear-gradient(transparent ${t0}px, #000 ${t0}px, #000 ${b0}px, transparent ${b0}px)`); sizes.push("100% 100%"); pos.push("0 0")
+        const m = `${layers.join(", ")}`
+        for (const pre of ["-webkit-mask", "mask"]) {
+            masked.style.setProperty(pre + "-image", m); masked.style.setProperty(pre + "-size", sizes.join(", "))
+            masked.style.setProperty(pre + "-position", pos.join(", ")); masked.style.setProperty(pre + "-repeat", "no-repeat")
+        }
+    }
+    const onScreen = () => { const r = host.getBoundingClientRect(); return host.isConnected && r.bottom > 0 && r.top < window.innerHeight }
+    const loop = (now: number) => {
+        raf = 0
+        if (!masked.isConnected) return
+        if (now - last > 90) { last = now; frame++; draw() }
+        if (!still && onScreen()) raf = requestAnimationFrame(loop)
+    }
+    const kick = () => { draw(); if (!raf && !still) raf = requestAnimationFrame(loop) }
+    onScrollFrame(() => { if (masked.isConnected && onScreen()) kick() })
+    new MutationObserver(() => { key = ""; draw() }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-ginci-theme"] })
+    new ResizeObserver(() => { size(); draw() }).observe(masked)
+    size(); kick()
+    return kick
+}
+// 21 Dec: the Work page's Shots canvas ends the same way as the home Shots: its top and bottom break up into the page.
+function setupWorkShotEdges() {
+    document.querySelectorAll<HTMLElement>(".g-shots-cv .g-cv").forEach((cv) => {
+        const layer = cv.querySelector<HTMLElement>(".g-cv-in")
+        if (!layer || (cv as any).__gPx || !cv.offsetWidth) return
+        ;(cv as any).__gPx = pixEdge(layer, cv, () => ({ top: 0, bottom: layer.clientHeight || cv.clientHeight, pt: 0.55, pb: 0.55 }))
+    })
+}
 // 21 Dec: the home page's Shots: a stage you can pan in every direction (drag, wheel, keys), staggered columns of shots
 // repeating sideways, a few rows deep. Scrolling over it first brings the stage to the middle of the screen, then pans,
 // and hands back to the page at the top and bottom. A tap opens the preview with previous/next and close.
@@ -3401,9 +3668,19 @@ function shotStage(sec: HTMLElement) {
         if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vx = (e.key === "ArrowLeft" ? -1 : 1) * 18; vy = 0; coast() }
         else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); vy = (e.key === "ArrowUp" ? -1 : 1) * 18; vx = 0; coast() }
     })
+    // 21 Dec (cutoff): the stage's top and bottom break up into the page (pixEdge) instead of stopping on a line; the
+    // blur covers only come in once the section pins (top) and leave before its end arrives (bottom), so no flat band
+    // ever meets the page. The colour field behind the heading carries the colourway.
+    const acc = GPAL[gPalIx()]; sec.style.setProperty("--g-acc", acc.join(", "))
+    pixEdge(cv, pin, () => {
+        const r = sec.getBoundingClientRect(), pr = pin.getBoundingClientRect(), vh = window.innerHeight
+        return { top: r.top - pr.top, bottom: r.bottom - pr.top, pt: clamp01((vh - r.top) / (vh * 0.9)), pb: 1 - clamp01((vh - r.bottom) / (vh * 0.8)) }
+    })
     onScrollFrame(() => {
         if (!pin.isConnected) return
-        const r = sec.getBoundingClientRect(), vh = window.innerHeight
+        const r = sec.getBoundingClientRect(), vh = window.innerHeight, e = bandDepth(bandCell())
+        pin.style.setProperty("--g-ct", String(Math.round(clamp01(1 - r.top / e) * 100) / 100))
+        pin.style.setProperty("--g-cb", String(Math.round(clamp01((r.bottom - vh) / e) * 100) / 100))
         if (r.top < vh * 0.9 && r.bottom > 0) {
             if (!started) { started = true; size() }
             if (!ticking && !still) { ticking = true; requestAnimationFrame(tick) }
@@ -3467,6 +3744,7 @@ function shotRails() {
 }
 function setupInterlude() {
     setupAllCta()
+    setupWorkShotEdges()
     const shelf = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="03 Shelf"]')).find((e) => e.offsetWidth)
     if (!shelf || !shelf.parentElement) return
     let sec = document.querySelector<HTMLElement>(".g-inter")
