@@ -12,6 +12,9 @@ type Shot = { kind?: "phone" | "browser"; pos?: string; zoom?: number; title?: s
 // 11 Dec: with no shots set, the tab shows the same five shots as the home page's Shots section
 const HOME_SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png", "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"]
     .map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
+// 21 Dec: each card sits on its project's accent colour (the CMS Accent field), as on the home page
+const SHOT_ACC: Record<string, string> = { tranzakt: "111,208,140", dado: "232,114,31", "9mobile": "0,150,98", nsia: "42,148,95", creatorscribe: "240,72,120", contentscribe: "240,72,120" }
+const shotAcc = (title: string) => SHOT_ACC[(title.split(":")[0].trim().split(" ")[0] || "").toLowerCase()] || "244,243,238"
 const U = (f: string) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024"
 // 14 Dec: real screens from the case studies, shown whole (no device frame, no cropping), each linking to its study
 const REAL: Shot[] = [
@@ -290,6 +293,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
             im.style.setProperty("--p", s.pos || ((s.kind as any) === "detail" ? "50% 50%" : "50% 18%"))
             im.style.setProperty("--z", String((s.kind as any) === "detail" ? Math.max(1.2, (s.zoom || 2) * 0.75) : 1))
             t.querySelector("b")!.textContent = title.split(": ")[0]; (t.querySelector(".g-ct-cap > span > span") as HTMLElement).textContent = title.split(": ")[1] || ""
+            t.style.setProperty("--acc", shotAcc(String(title)))
         }
         const render = () => {
             raf = 0
@@ -441,7 +445,7 @@ export default function Shots(props: { shots?: Shot[]; style?: CSSProperties }) 
                     {[0, 1].map((col) => (
                         <div key={col} className="g-sgrid-col">
                             {list.map((x, i) => (i % 2 !== col ? null : (
-                                <button key={i} type="button" className="g-sgrid-card" aria-label={"Preview " + (x.title || "shot")} style={{ aspectRatio: String(Math.min(arOf(x), 1.3)) }}
+                                <button key={i} type="button" className="g-sgrid-card" aria-label={"Preview " + (x.title || "shot")} style={{ aspectRatio: String(Math.min(arOf(x), 1.3)), ["--acc" as any]: shotAcc(String(x.title || "")) }}
                                     onClick={(e) => { buzz(8); openAt.current(i, e.currentTarget.getBoundingClientRect()) }}>
                                     <img src={srcOf(x, 512)} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: x.pos || "50% 0%" }} onLoad={(e) => e.currentTarget.setAttribute("data-ok", "")} />
                                     <span className="g-sgrid-cap"><b>{(x.title || "").split(": ")[0]}</b><span>{(x.title || "").split(": ")[1] || ""}</span></span>

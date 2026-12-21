@@ -1219,3 +1219,11 @@ Checked with an injected build on the live page at 1440×900, 1280×720, 390×84
 - Case-study top band: already full width and the same as Home at 390/1024/1440/1920 in both themes, also after navigating from Home; no change.
 - Still open for Gift: social URLs; Dado's city and research-conversation numbers; Tranzakt Title reads "Tranzakt finance" (lowercase f); hidden step titles "[Discover]" etc. on four case studies (not shown on the page); /home-b is a live duplicate of Home; the email shows hi@ginciDesign.com but opens ginciDesign@outlook.com.
 - 21 Dec (2), Gift's word: Dado Stats gained "3 cities: Enugu, Lagos & Abuja" (no research count: no data); Tranzakt Title "Tranzakt Finance"; /home-b page set to draft (the current Home is final). Socials stay hidden until Gift sends the URLs. Published 079974c45; live check: /home-b and /work/mobile 404, Tranzakt title/lede, Dado stats, no visible socials, light-theme preview dark, 0 page errors.
+
+## 21 Dec (3) — studio, headers, Shots, phone pass (uploaded, NOT published)
+- Studio cards bigger: desktop titles 22 → 30px, body 15 → 17px, cards ~305×272 (were 268×222), heading up to 46px; short desktops 26px. Phones: titles 18 → 22px, body 14.5px; the CTA sub-line is hidden on phones so the button clears the menu button; short phones (≤760px tall) put the pixel icon in the card corner.
+- Section headers: the label sits on a solid chip with pixel-cut corners (13px desktop, 12px phones), glyph cells 4px. Still left-aligned.
+- Shots cards sit on their project's accent colour (CMS Accent: Tranzakt, Dado, 9mobile, NSIA, CreatorScribe) via `--acc` set in shotStage, the phone row and Shots.tsx (home canvas, /work canvas and grid). The light theme shows a light tint of the same hue. Desktop mats 8 → 10px.
+- Shots opener: the top edge cubes start as soon as the section scrolls into view (they waited for the pin, which left a straight edge); the bottom edge still waits for the pin.
+- Shots header: the line under the label is 28–40px #F4F3EE Outfit on a soft dark backing (phones 24px).
+- Phones: the hero gets 72px bottom padding (the `:has(> Hero portrait)` rule set 20px), so the bio and "The studio" sit above the Made in Framer badge; they overlapped it by ~35px on every phone. Project row mockups sit 10px inside the edge (they were cut off once tilted).

@@ -1365,7 +1365,7 @@ html body .g-shots-cv .g-sgrid-col { gap: 8px !important; }
 html body ${ROW} .g-pm .g-pm-r { display: none !important; }
 html body ${ROW}.g-pm-alt .g-pm .g-pm-l { display: none !important; } html body ${ROW}.g-pm-alt .g-pm .g-pm-r { display: block !important; }
 @media (max-width: 809px) {
-  html body ${ROW} .g-pm img { width: 100px !important; } html body ${ROW} .g-pm .g-pm-l { left: -6px !important; } html body ${ROW} .g-pm .g-pm-r { right: -6px !important; }
+  html body ${ROW} .g-pm img { width: 96px !important; } html body ${ROW} .g-pm .g-pm-l { left: 10px !important; } html body ${ROW} .g-pm .g-pm-r { right: 10px !important; } /* 21 Dec: inside the screen edge (was cut off once tilted) */
   html body ${ROW}.g-focus .g-pm .g-pm-l { transform: translate(0, -50%) rotate(-6deg) scale(1); }
   html body ${ROW}.g-focus .g-pm .g-pm-r { transform: translate(0, -50%) rotate(6deg) scale(1); transition-delay: 0s; }
 }
@@ -1507,6 +1507,48 @@ ${LIGHT} .g-modal figcaption a { color: #EDEDEE; background: #0B0C11; }
 ${LIGHT} .g-mbtn { color: #0B0C11; border-color: rgba(11,12,17,.25); }
 ${LIGHT} .g-mbtn:hover, ${LIGHT} .g-mbtn:focus-visible { background: #0B0C11; color: #EDEDEE; }
 ${LIGHT} .g-mbar { background: rgba(237,237,238,.8); border-color: rgba(11,12,17,.18); } ${LIGHT} .g-mcount { color: #5C5D63; }
+/* 21 Dec (2): section labels sit on a solid chip with pixel-cut corners */
+html body p.g-hd.g-hd { font-size: 13px !important; column-gap: 12px; }
+html body .g-hd.g-hd .g-hd-t { background: #F4F3EE; color: #121211 !important; padding: 7px 10px 6px; line-height: 1 !important;
+  clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px)); }
+.g-hd-gl { grid-template-columns: repeat(5, 4px); } .g-hd-gl i { width: 4px; height: 4px; }
+@media (max-width: 809px) { html body p.g-hd.g-hd { font-size: 12px !important; column-gap: 10px; } html body .g-hd.g-hd .g-hd-t { padding: 6px 8px 5px; } }
+/* 21 Dec (2): shot cards on their project's accent colour (light theme: the inversion shows a light tint of the same hue) */
+html body .g-sx .g-ct-b, html body .g-shots-cv .g-ct-b, html[data-ginci-theme="light"] body .g-sx .g-ct-b, html[data-ginci-theme="light"] body .g-shots-cv .g-ct-b {
+  background: color-mix(in srgb, rgb(var(--acc, 244,243,238)) 62%, #121211) !important; border-color: rgba(var(--acc, 244,243,238), .7) !important; }
+html body .g-sxm-card, html body .g-sgrid-card, html[data-ginci-theme="light"] body .g-sxm-card, html[data-ginci-theme="light"] body .g-sgrid-card {
+  background: color-mix(in srgb, rgb(var(--acc, 244,243,238)) 62%, #121211) !important; }
+.g-sx .g-ct-b { padding: 10px; } .g-sx .g-ct img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); } .g-sx .g-ct-cap { left: 10px; right: 10px; bottom: 10px; }
+/* 21 Dec (2): Shots header bigger and brighter */
+html body .g-sx .g-inter-sub { margin: 18px auto 0; max-width: 24ch; font: 400 clamp(28px, 2.8vw, 40px)/1.15 Outfit, sans-serif; letter-spacing: -0.02em; color: #F4F3EE; text-shadow: 0 2px 24px rgba(10,10,9,.9), 0 0 2px rgba(10,10,9,.6); }
+html body .g-sxm-head .g-inter-sub { margin-top: 14px; max-width: 22ch; font: 400 24px/1.2 Outfit, sans-serif; letter-spacing: -0.01em; color: #F4F3EE; }
+/* 21 Dec (2): Studio cards noticeably bigger */
+html body .g-studio.g-st2 { max-width: 1360px; }
+.g-st2 .g-st-h { font-size: clamp(32px, 3.2vw, 46px); }
+.g-st-steps { gap: 20px; }
+.g-st-step { padding: 34px 30px 36px; }
+.g-st-n { top: 30px; right: 28px; font-size: 12px; }
+.g-st-gl { grid-template-columns: repeat(5, 11px); gap: 3px; margin-bottom: 34px; } .g-st-gl i { width: 11px; height: 11px; }
+.g-st-step b { font-size: 30px; margin-bottom: 12px; }
+.g-st-d { font-size: 17px; line-height: 1.5; }
+@media (min-width: 810px) and (max-height: 820px) {
+  .g-st-step { padding: 24px 24px 26px; } .g-st-n { top: 22px; } .g-st-gl { margin-bottom: 20px; } .g-st-step b { font-size: 26px; } .g-st-d { font-size: 16px; }
+}
+@media (max-width: 809px) {
+  html body .g-studio.g-st2 { padding: 0 16px; }
+  .g-st2 .g-st-h { font-size: 28px; }
+  .g-st-steps { gap: 10px; }
+  .g-st-step { padding: 16px 14px 18px; }
+  .g-st-n { top: 16px; right: 12px; font-size: 11px; }
+  .g-st-gl { grid-template-columns: repeat(5, 7px); gap: 2px; margin-bottom: 14px; } .g-st-gl i { width: 7px; height: 7px; }
+  .g-st-step b { font-size: 22px; margin-bottom: 6px; } .g-st-d { font-size: 14.5px; line-height: 1.4; }
+}
+@media (max-width: 809px) and (max-height: 760px) { .g-st-step { padding: 12px 12px 13px; } .g-st-gl { margin-bottom: 10px; } .g-st-step b { font-size: 19px; padding-right: 30px; } .g-st-d { font-size: 13px; } .g-st2 .g-st-h { font-size: 24px; }
+  .g-st-n { display: none; } .g-st-gl { position: absolute; top: 13px; right: 12px; grid-template-columns: repeat(5, 4px); gap: 1px; margin: 0; } .g-st-gl i { width: 4px; height: 4px; } } /* short phones: the icon moves into the corner */
+@media (max-width: 809px) { html body .g-st2 .g-cta-sub { display: none !important; } html body .g-st2 .g-cta .g-sp { margin-bottom: 16px !important; } } /* phones: room for the bigger cards above the menu button */
+html body .g-sx .g-inter-intro::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(980px, 92%); height: 240%; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(12, 12, 11, .8), rgba(12, 12, 11, .55) 55%, rgba(12, 12, 11, 0)); }
+@media (max-width: 809px) { html body ${N("01 Hero")}:has(> ${N("Hero portrait")}) { padding-bottom: 72px !important; } } /* 21 Dec: phones: the hero text and "The studio" sit above the Made in Framer badge (they overlapped it) */
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
@@ -3321,6 +3363,7 @@ function shotStage(sec: HTMLElement) {
         im.style.setProperty("--p", s.pos || (s.kind === "detail" ? "50% 50%" : "50% 0%"))
         im.style.setProperty("--z", String(s.kind === "detail" ? Math.max(1.2, (s.zoom || 2) * 0.75) : 1))
         t.querySelector("b")!.textContent = title.split(": ")[0]; (t.querySelector(".g-ct-cap > span > span") as HTMLElement).textContent = title.split(": ")[1] || ""
+        t.style.setProperty("--acc", shotAcc(title))
     }
     const render = () => {
         raf = 0
@@ -3417,8 +3460,10 @@ function shotStage(sec: HTMLElement) {
             if (!started) { started = true; size() }
             if (!ticking && !still) { ticking = true; requestAnimationFrame(tick) }
         }
-        // 20 Dec: the cube edges only come in once the section reaches the top and pins, and fade out as it scrolls away
-        if (r.top <= 1 && r.bottom > 0) { bt.play(); bb.play() } else if (r.top > 1) { bt.reset(); bb.reset() }
+        // 21 Dec: the top edge breaks into cubes as soon as the section scrolls into view (no straight cut); the bottom
+        // edge still waits for the pin. Both fade out as the section scrolls away.
+        if (r.top < vh && r.bottom > 0) bt.play(); else if (r.top >= vh) bt.reset()
+        if (r.top <= 1 && r.bottom > 0) bb.play(); else if (r.top > 1) bb.reset()
         const fo = String(Math.round(clamp01((r.bottom - vh * 0.4) / (vh * 0.6)) * 100) / 100)
         bt.el.style.opacity = fo; bb.el.style.opacity = fo
         draw()
@@ -3428,6 +3473,9 @@ function shotStage(sec: HTMLElement) {
 }
 // Batch C: the interlude before the folders ("03 Shelf"). 9 Dec: on the page background, between two cube edges that follow the scroll, and
 // a slow gallery of website shots right under the "Shots" heading.
+// 21 Dec: each shot card sits on its project's accent colour (the CMS Accent field)
+const SHOT_ACC: Record<string, string> = { tranzakt: "111,208,140", dado: "232,114,31", "9mobile": "0,150,98", nsia: "42,148,95", creatorscribe: "240,72,120", contentscribe: "240,72,120" }
+const shotAcc = (title: string) => SHOT_ACC[(title.split(":")[0].trim().split(" ")[0] || "").toLowerCase()] || "244,243,238"
 const SHOTS = ["9j0snVcJLpNkRWUs5Zdp74oKLU.jpg", "bDOIghUkkn7ENkVLF6Cg3a6SWQk.jpg", "2UcPJ3ZqvvPojvIq44GYcQE20r4.png",
     "Vm4eSdbTNyIA61m4kxujWR3bi6w.jpg", "nLpgI2OzLSfll9jHtESn8oh4GD8.jpg"].map((f) => "https://framerusercontent.com/images/" + f + "?scale-down-to=1024")
 const SHOTS_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14"/><path d="M3 8h18"/><rect x="6" y="11" width="5" height="4" fill="currentColor" stroke="none"/></svg>`
@@ -3457,7 +3505,7 @@ function shotRails() {
         const H = r ? 150 : 196
         for (const i of idx) {
             const s = list[i], title = String(s.title || ""), b = document.createElement("button")
-            b.type = "button"; b.className = "g-sxm-card"; b.setAttribute("role", "listitem"); b.setAttribute("aria-label", "Preview " + title)
+            b.type = "button"; b.className = "g-sxm-card"; b.setAttribute("role", "listitem"); b.setAttribute("aria-label", "Preview " + title); b.style.setProperty("--acc", shotAcc(title))
             b.style.height = H + "px"; b.style.width = Math.round((H - 12) * svAr(s) + 12) + "px"
             b.innerHTML = `<img alt="" loading="lazy" decoding="async" draggable="false"><span class="g-sxm-cap"><b></b><span></span></span>`
             const im = b.querySelector("img")!; im.onload = () => im.setAttribute("data-ok", ""); im.src = svSrc(s, 512)
