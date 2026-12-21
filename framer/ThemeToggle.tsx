@@ -3377,7 +3377,7 @@ function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges |
             if (v > 0.06) {
                 mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX)
                 // the content just inside the break is shaded in steps of the page tone, so bright shots don't glare at the edge
-                if (v < 0.3) { lctx.fillStyle = lt ? `rgba(237, 237, 238, ${((0.3 - v) * 2.2).toFixed(3)})` : `rgba(13, 14, 13, ${((0.3 - v) * 2.2).toFixed(3)})`; lctx.fillRect(x * cell, ry * cell, cell, cell) }
+                if (v < 0.3) { lctx.fillStyle = `rgba(13, 14, 13, ${((0.3 - v) * 2.2).toFixed(3)})` /* the light theme inverts it to the light page tone */; lctx.fillRect(x * cell, ry * cell, cell, cell) }
                 continue
             }
             if (v > -0.1) { mctx.fillStyle = "rgba(0, 0, 0, .34)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
