@@ -1820,7 +1820,7 @@ function studioIcon(cv: HTMLCanvasElement, k: number, card: HTMLElement) {
     const size = () => {
         const r = cv.getBoundingClientRect(); w = Math.round(r.width); h = Math.round(r.height); dpr = Math.min(2, window.devicePixelRatio || 1)
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr)
-        cell = Math.max(6, Math.floor(Math.min((w + 3) / IC_W, (h + 3) / IC_H))) - 3; gap = cell > 10 ? 3 : 2
+        cell = Math.min(16, Math.max(6, Math.floor(Math.min((w + 3) / IC_W, (h + 3) / IC_H)) - 3)); gap = cell > 10 ? 3 : 2
     }
     const draw = (now: number) => {
         if (!w || !h) return
@@ -1833,7 +1833,7 @@ function studioIcon(cv: HTMLCanvasElement, k: number, card: HTMLElement) {
             const appear = clamp01((age - (k * 140 + (Math.abs(cx) + Math.abs(cy)) * 45 + hash2(x, y, 41 + k) * 160)) / 260)
             const v = clamp01(v0) * appear
             const base = 0.07 * clamp01(age / 500) // the matrix the icon lives in
-            const a = Math.max(base, v * 0.92)
+            const a = Math.max(base, v * 0.86)
             const s = cell * (v > 0.02 ? 0.62 + 0.38 * v : 1), off = (cell - s) / 2
             if (glint || (hov > 0.01 && v > 0.5 && hash2(x, y, 43 + Math.floor(t * 4)) < 0.18 * hov)) ctx.fillStyle = gAcc(Math.max(a, 0.9).toFixed(3))
             else ctx.fillStyle = `rgba(244, 243, 238, ${(v > 0.02 ? Math.min(1, a + hov * v * 0.25) : a).toFixed(3)})`
@@ -1885,7 +1885,7 @@ function renderStudio(): HTMLElement | null {
         // the site's pixel hover: light cubes come in from the card's edges, the text stays clear
         const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
         if (fine) {
-            const wash = cubeWash(card, 12, () => [card.querySelector(".g-st3-txt")?.getBoundingClientRect(), card.querySelector(".g-st3-top")?.getBoundingClientRect()], 0.9)
+            const wash = cubeWash(card, 12, () => [card.querySelector(".g-st3-txt")?.getBoundingClientRect(), card.querySelector(".g-st3-top")?.getBoundingClientRect()], 1.15, () => GPAL[gPalIx()]) // in shades of the colourway
             card.addEventListener("pointerenter", () => { wash(1); segs.forEach((s, j) => s.classList.toggle("g-hot", j === k)); box.classList.add("g-st3-hov") })
             card.addEventListener("pointerleave", () => { wash(0); segs[k]?.classList.remove("g-hot"); box.classList.remove("g-st3-hov") })
         }
@@ -3366,7 +3366,7 @@ function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges |
     const vis = (x: number, y: number, p: number, salt: number) => {
         const t = (y + 0.5) / rows, q = hash2(x, y, 61 + salt)
         const f = still ? 0 : Math.sin(frame * 0.07 * (0.4 + hash2(x, y, 63 + salt)) + hash2(x, y, 65 + salt) * 6.283) * 0.08
-        return t * 1.2 + (q - 0.5) * 0.62 + f + p * 0.42 - 0.62
+        return t * 1.05 + (q - 0.5) * 0.7 + f + p * 0.34 - 0.66
     }
     const paint = (mctx: CanvasRenderingContext2D, lctx: CanvasRenderingContext2D, p: number, bottom: boolean) => {
         mctx.clearRect(0, 0, cols * PX, rows * PX)
@@ -3374,8 +3374,13 @@ function pixEdge(masked: HTMLElement, host: HTMLElement, edges: () => PixEdges |
         const lt = isLight()
         for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
             const v = vis(x, y, p, bottom ? 500 : 0), ry = bottom ? rows - 1 - y : y // ry: the canvas row
-            if (v > 0.06) { mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX); continue }
-            if (v > -0.05) { mctx.fillStyle = "rgba(0, 0, 0, .42)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
+            if (v > 0.06) {
+                mctx.fillStyle = "#000"; mctx.fillRect(x * PX, ry * PX, PX, PX)
+                // the content just inside the break is shaded in steps of the page tone, so bright shots don't glare at the edge
+                if (v < 0.3) { lctx.fillStyle = lt ? `rgba(237, 237, 238, ${((0.3 - v) * 2.2).toFixed(3)})` : `rgba(13, 14, 13, ${((0.3 - v) * 2.2).toFixed(3)})`; lctx.fillRect(x * cell, ry * cell, cell, cell) }
+                continue
+            }
+            if (v > -0.1) { mctx.fillStyle = "rgba(0, 0, 0, .34)"; mctx.fillRect(x * PX, ry * PX, PX, PX) }
             if (v < -0.3) continue
             // the page-side cubes at the break catch light, each at its own slow flicker; a few take the colourway
             const slot = Math.floor((frame + hash2(x, y, 67) * 40) / (6 + hash2(x, y, 69) * 10))
