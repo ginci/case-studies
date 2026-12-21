@@ -1498,6 +1498,15 @@ html body [data-framer-name="Hairline"].g-hd-off ~ [data-framer-name="Work list"
 html body .g-st2 p.g-st-lab { align-self: center; margin-bottom: 22px; }
 @media (max-width: 809px) { html body p.g-hd.g-hd { font-size: 11px !important; column-gap: 8px; row-gap: 8px; } html body .g-st2 p.g-st-lab { margin-bottom: 12px; } .g-st2 .g-st-line { margin: 14px 0 16px; } }
 @media (max-width: 809px) and (max-height: 760px) { html body .g-st2 p.g-st-lab { display: none !important; } }
+/* 21 Dec: the social links have no addresses yet, so they are hidden until they do */
+html body ${N("Socials")}, html body .g-contact-soc { display: none !important; }
+/* 21 Dec: the shot preview stays dark in the light theme (values are pre-inverted, the page inversion flips them back) */
+${LIGHT} .g-modal { background: rgba(245,245,246,.86); }
+${LIGHT} .g-modal figcaption { color: #292A30; } ${LIGHT} .g-modal figcaption b { color: #000; }
+${LIGHT} .g-modal figcaption a { color: #EDEDEE; background: #0B0C11; }
+${LIGHT} .g-mbtn { color: #0B0C11; border-color: rgba(11,12,17,.25); }
+${LIGHT} .g-mbtn:hover, ${LIGHT} .g-mbtn:focus-visible { background: #0B0C11; color: #EDEDEE; }
+${LIGHT} .g-mbar { background: rgba(237,237,238,.8); border-color: rgba(11,12,17,.18); } ${LIGHT} .g-mcount { color: #5C5D63; }
 /* 23 Dec: Work header type in the site's scale: tighter title, quieter intro */
 ${N("Work title")} p { font-size: 48px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 ${N("Work intro")} p { font-size: 16px !important; line-height: 1.55 !important; color: #A3A29C !important; max-width: 46ch; }
