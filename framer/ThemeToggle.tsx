@@ -1577,6 +1577,8 @@ html body .g-st3 .g-st3-cta .g-cta-btn { flex: none; margin: 0 0 4px !important;
 }
 @media (prefers-reduced-motion: reduce) { .g-st-run .g-st3-card, .g-st-run .g-st3-seg i { animation: none; } .g-st3-seg i { background: #6FD08C; } }
 /* 21 Dec (cutoff): the Shots stage breaks up into the page (pixEdge). The mask is scaled up, so it stays square; the shots keep smooth scaling */
+/* the off-screen close collapses the studio in one frame (beats the closing transition above) */
+html[data-g-snap]:not([data-g-about]) body ${N("04 About")}, html[data-g-snap]:not([data-g-about]) body ${N("04 About")} * { transition: none !important; animation: none !important; }
 .g-pxm { image-rendering: pixelated; } .g-pxm * { image-rendering: auto; }
 canvas.g-pxe { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 0 !important; border: 0 !important; max-width: none !important; }
 .g-shots-cv .g-cv-in { position: absolute; inset: 0; }
@@ -2005,7 +2007,7 @@ export function withAboutToggle(Component: any): ComponentType {
                 let n = 0
                 const place = () => { // keep the anchor still on every frame until the section has collapsed for good
                     if (a) { const d = a.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: "instant" as ScrollBehavior }) }
-                    if (n++ < 24) requestAnimationFrame(place)
+                    if (n++ < 40 && (n < 6 || sec.offsetHeight > 0)) requestAnimationFrame(place)
                     else { root.removeAttribute("data-g-snap"); root.style.removeProperty("overflow-anchor") }
                 }
                 place()
