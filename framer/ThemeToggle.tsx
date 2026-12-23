@@ -1548,11 +1548,11 @@ html body .g-studio.g-st2 { max-width: 1360px; }
 @media (max-width: 809px) { html body .g-st2 .g-cta-sub { display: none !important; } html body .g-st2 .g-cta .g-sp { margin-bottom: 16px !important; } } /* phones: room for the bigger cards above the menu button */
 @media (max-width: 809px) { html body ${N("01 Hero")}:has(> ${N("Hero portrait")}) { padding-bottom: 72px !important; } } /* 21 Dec: phones: the hero text and "The studio" sit above the Made in Framer badge (they overlapped it) */
 /* 22 Dec: menu button: a soft blur behind it, like the nav's, so it stands off the page */
-#g-fab-blur { position: fixed; z-index: 70; left: 50%; bottom: 0; width: min(560px, 100vw); height: 120px; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .35s ease;
-  background: rgba(18, 18, 17, .32); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  -webkit-mask: radial-gradient(50% 50% at 50% 60%, #000 35%, transparent 100%); mask: radial-gradient(50% 50% at 50% 60%, #000 35%, transparent 100%); }
+#g-fab-blur { position: fixed; z-index: 70; left: 50%; bottom: -4px; width: 340px; height: 96px; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: rgba(18, 18, 17, .34); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000 40%, transparent 100%); mask: radial-gradient(50% 50% at 50% 50%, #000 40%, transparent 100%); }
 html[data-g-fab]:not([data-g-menu]) #g-fab-blur { opacity: 1; }
-@media (max-width: 809px) { #g-fab-blur { height: 180px; -webkit-mask-position: 0 0; -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%); mask: radial-gradient(50% 50% at 50% 50%, #000 35%, transparent 100%); } }
+@media (max-width: 809px) { #g-fab-blur { bottom: 48px; width: 260px; height: 84px; } } /* centred on the phone button (68px up, 44 tall) */
 /* 22 Dec: section headers: the dotted line is 10 cubes */
 html body .g-hd .g-hd-line { width: 67px !important; min-width: 0 !important; justify-self: start; }
 /* 22 Dec: music tag: just the moving bars, white, at rest; a white chip with what's playing on hover */
@@ -1563,53 +1563,91 @@ html ${N("Status row")} .g-np .g-np-bars { width: 12px; height: 14px; flex-basis
   html ${N("Status row")} .g-np.g-np:hover { max-width: 360px !important; background-color: #FFFFFF !important; border-color: #FFFFFF !important; color: #121211 !important; opacity: 1 !important; }
   html ${N("Status row")} .g-np:hover .g-np-more { opacity: 1 !important; } html ${N("Status row")} .g-np:hover .g-np-bars i { background: #121211 !important; opacity: 1 !important; }
 }
-/* 22 Dec: the studio as a pixel stage */
-html body .g-studio.g-st2.g-s3 { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab lab" "h cta" "stage stage" "tabs tabs"; column-gap: 40px; align-items: end;
-  max-width: 1200px; width: 100%; padding: 0 40px; box-sizing: border-box; text-align: left; }
-html body .g-st2.g-s3 > p.g-st-lab { grid-area: lab; justify-self: start; align-self: start; margin: 0 0 20px !important; }
-.g-s3 > .g-s3-h { grid-area: h; margin: 0; font: 400 clamp(40px, 4.2vw, 60px)/1.02 Outfit, sans-serif; letter-spacing: -0.03em; color: #F4F3EE; }
-html body .g-st2.g-s3 > .g-cta { grid-area: cta; margin: 0 !important; align-self: end !important; flex-direction: row; align-items: center; gap: 20px; text-align: right; }
-html body .g-st2.g-s3 .g-cta .g-sp { margin: 0 !important; max-width: 26ch; font-size: 16px !important; line-height: 1.4; text-align: right; color: #A3A29C; }
-html body .g-st2.g-s3 .g-cta-sub { display: none !important; }
-.g-s3-stage { grid-area: stage; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 56px; margin-top: 28px; padding: 44px 48px; min-height: 340px;
-  box-sizing: border-box; border: 1px solid rgba(244, 243, 238, .14); background: rgba(12, 12, 11, .55); overflow: hidden; }
+/* 23 Dec: the studio as a bigger pixel stage: heading and intro, then the stage (the looping icon on a light tile, the
+   step's copy beside it, both from the top), the tabs/tracker, and the call to action across the full width at the foot */
+html body .g-studio.g-st2.g-s3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-areas: "lab lab" "h intro" "stage stage" "tabs tabs" "cta cta";
+  column-gap: 48px; align-items: end; max-width: 1440px; width: 100%; padding: 0 40px; box-sizing: border-box; text-align: left; }
+html body .g-st2.g-s3 > p.g-st-lab { grid-area: lab; justify-self: start; align-self: start; margin: 0 0 22px !important; }
+.g-s3 > .g-s3-h { grid-area: h; margin: 0; font: 400 clamp(44px, 4.6vw, 68px)/1 Outfit, sans-serif; letter-spacing: -0.035em; color: #F4F3EE; }
+.g-s3 > .g-s3-intro { grid-area: intro; margin: 0 0 6px; justify-self: end; max-width: 40ch; font: 300 18px/1.5 Outfit, sans-serif; color: #B3B2AC; text-wrap: pretty; text-align: left; }
+.g-s3-stage { grid-area: stage; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 64px; margin-top: 30px;
+  padding: 48px 56px; min-height: clamp(330px, 40vh, 500px); box-sizing: border-box; border: 1px solid rgba(244, 243, 238, .14); background: rgba(12, 12, 11, .6); overflow: hidden; }
 .g-s3-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.g-s3-big { position: relative; display: block; width: 252px; height: 252px; }
-.g-s3-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.g-s3-copy.g-in { animation: g-s3-in .45s steps(7, jump-end) both; }
+.g-s3-tile { position: relative; display: block; padding: 22px; background: #F4F3EE; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9); clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+.g-s3-big { display: block; width: clamp(220px, 19vw, 300px); height: clamp(220px, 19vw, 300px); }
+.g-s3-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 4px; }
+.g-s3-copy.g-in { animation: g-s3-in .5s steps(8, jump-end) both; }
 @keyframes g-s3-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.g-s3-n { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .12em; color: #8E8D87; }
-.g-s3-t { font: 400 clamp(52px, 5.6vw, 84px)/1 Outfit, sans-serif; letter-spacing: -0.03em; color: #F4F3EE; }
-.g-s3-d { max-width: 30ch; font: 400 20px/1.45 Outfit, sans-serif; color: #B3B2AC; text-wrap: pretty; }
+.g-s3-n { font: 400 12px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; white-space: pre; color: #8E8D87; }
+.g-s3-t { font: 400 clamp(60px, 6.4vw, 96px)/.95 Outfit, sans-serif; letter-spacing: -0.04em; color: #F4F3EE; }
+.g-s3-d { max-width: 32ch; font: 300 clamp(19px, 1.6vw, 23px)/1.45 Outfit, sans-serif; color: #C4C3BD; text-wrap: pretty; }
 .g-s3-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgba(244, 243, 238, .14); border-top: 0; }
-.g-s3-tab { all: unset; position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px 20px; box-sizing: border-box; cursor: pointer; color: #8E8D87;
+.g-s3-tab { all: unset; position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 22px 20px; box-sizing: border-box; cursor: pointer; color: #8E8D87;
   border-right: 1px solid rgba(244, 243, 238, .14); transition: background-color .3s ease, color .3s ease; }
 .g-s3-tab:last-child { border-right: 0; }
-.g-s3-tab canvas { flex: none; width: 36px; height: 36px; opacity: .5; transition: opacity .3s ease; }
+.g-s3-ti { flex: none; display: block; padding: 6px; background: transparent; transition: background-color .3s ease; clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px)); }
+.g-s3-ti canvas { display: block; width: 34px; height: 34px; opacity: .55; transition: opacity .3s ease; }
+.g-s3-tab.g-on .g-s3-ti { background: #F4F3EE; } .g-s3-tab.g-on .g-s3-ti canvas, .g-s3-tab:hover .g-s3-ti canvas { opacity: 1; }
 .g-s3-tab em { font: 400 11px/1 "Geist Mono", ui-monospace, monospace; font-style: normal; letter-spacing: .1em; }
-.g-s3-tab b { font: 400 20px/1.1 Outfit, sans-serif; color: inherit; }
-.g-s3-tab:hover, .g-s3-tab.g-on { color: #F4F3EE; } .g-s3-tab.g-on { background: rgba(244, 243, 238, .06); }
-.g-s3-tab:hover canvas, .g-s3-tab.g-on canvas { opacity: 1; }
+.g-s3-tab b { font: 400 21px/1.1 Outfit, sans-serif; color: inherit; }
+.g-s3-tab:hover, .g-s3-tab.g-on { color: #F4F3EE; } .g-s3-tab.g-on { background: rgba(244, 243, 238, .05); }
 .g-s3-tab:focus-visible { outline: 2px solid #6FD08C; outline-offset: -2px; }
 .g-s3-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--g-s3-acc, #6FD08C) 0 6px, transparent 6px 9px); clip-path: inset(0 100% 0 0); }
-.g-s3-tab.g-on .g-s3-bar { animation: g-s3-bar 4.2s steps(24, jump-end) both; }
+.g-s3-tab.g-on .g-s3-bar { animation: g-s3-bar 5.2s steps(26, jump-end) both; }
 .g-s3-hold .g-s3-tab.g-on .g-s3-bar { animation-play-state: paused; }
 @keyframes g-s3-bar { to { clip-path: inset(0 0 0 0); } }
-@media (prefers-reduced-motion: reduce) { .g-s3-copy.g-in, .g-s3-tab.g-on .g-s3-bar { animation: none; clip-path: none; } }
-@media (min-width: 810px) and (max-height: 820px) { .g-s3-stage { min-height: 280px; padding: 32px 40px; margin-top: 20px; } .g-s3-big { width: 200px; height: 200px; } .g-s3-tab { padding: 14px 18px 16px; } }
+html body .g-st2.g-s3 > .g-cta { grid-area: cta; width: 100%; margin: 26px 0 0 !important; padding-top: 22px; border-top: 1px solid rgba(244, 243, 238, .14); align-self: stretch !important;
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; row-gap: 6px; justify-content: space-between !important; align-items: center !important; text-align: left !important; }
+html body .g-st2.g-s3 .g-cta .g-sp { grid-column: 1; grid-row: 1; margin: 0 !important; max-width: 26ch; font-size: clamp(22px, 1.9vw, 28px) !important; line-height: 1.2; text-align: left !important; color: #F4F3EE; }
+html body .g-st2.g-s3 .g-cta-sub { grid-column: 1; grid-row: 2; display: block !important; margin: 0 !important; max-width: 52ch; font-size: 14px !important; line-height: 1.5; text-align: left !important; color: #8E8D87; }
+html body .g-st2.g-s3 .g-cta-btn { grid-column: 2; grid-row: 1 / span 2; justify-self: end; margin: 0 !important; }
+/* the intro reads first, then the stage and its icons arrive */
+.g-s3.g-s3-on > .g-s3-intro { animation: g-s3-up .6s cubic-bezier(.2, .7, .2, 1) .1s both; }
+.g-s3.g-s3-on > .g-s3-stage, .g-s3.g-s3-on > .g-s3-tabs { animation: g-s3-up .7s cubic-bezier(.2, .7, .2, 1) .55s both; }
+@keyframes g-s3-up { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .g-s3-copy.g-in, .g-s3-tab.g-on .g-s3-bar, .g-s3.g-s3-on > * { animation: none !important; clip-path: none; } }
+@media (min-width: 810px) and (max-height: 940px) { html body .g-st2.g-s3 .g-cta-sub { display: none !important; } }
+@media (min-width: 810px) and (max-height: 860px) { .g-s3-stage { min-height: 0; padding: 36px 44px; margin-top: 24px; } .g-s3-big { width: 210px; height: 210px; } .g-s3-tab { padding: 14px 20px 16px; }
+  html body .g-st2.g-s3 > .g-cta { margin-top: 22px !important; padding-top: 20px; } html body .g-st2.g-s3 .g-cta-sub { display: none !important; } .g-s3-t { font-size: clamp(52px, 5.4vw, 80px); } }
+/* phones: no big icon; the step's copy fills the stage and the four icons sit under it as the tracker */
 @media (max-width: 809px) {
-  html body .g-studio.g-st2.g-s3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lab" "h" "stage" "tabs" "cta"; padding: 0 16px; }
-  html body .g-st2.g-s3 > p.g-st-lab { margin-bottom: 12px !important; }
-  .g-s3 > .g-s3-h { font-size: 34px; }
-  .g-s3-stage { grid-template-columns: auto minmax(0, 1fr); gap: 18px; margin-top: 16px; padding: 18px; min-height: 0; }
-  .g-s3-big { width: 96px; height: 96px; }
-  .g-s3-copy { gap: 6px; } .g-s3-t { font-size: 30px; } .g-s3-d { font-size: 14px; line-height: 1.4; }
-  .g-s3-tab { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 10px 14px; }
-  .g-s3-tab canvas { width: 28px; height: 28px; } .g-s3-tab em { display: none; } .g-s3-tab b { font-size: 14px; }
-  html body .g-st2.g-s3 > .g-cta { margin-top: 20px !important; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; justify-self: start; }
-  html body .g-st2.g-s3 .g-cta .g-sp { text-align: left; max-width: none; font-size: 17px !important; color: #D6D5CF; }
+  html body .g-studio.g-st2.g-s3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lab" "h" "intro" "stage" "tabs" "cta"; padding: 0 16px; }
+  html body .g-st2.g-s3 > p.g-st-lab { margin-bottom: 14px !important; }
+  .g-s3 > .g-s3-h { font-size: 36px; } .g-s3 > .g-s3-intro { justify-self: start; margin: 10px 0 0; font-size: 15px; }
+  .g-s3-stage { display: block; margin-top: 20px; padding: 22px 20px 24px; min-height: 236px; }
+  .g-s3-tile { display: none; }
+  .g-s3-copy { gap: 12px; } .g-s3-t { font-size: 44px; } .g-s3-d { font-size: 16px; line-height: 1.45; }
+  .g-s3-tab { flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 14px; text-align: center; }
+  .g-s3-ti { padding: 5px; } .g-s3-ti canvas { width: 36px; height: 36px; } .g-s3-tab em { display: none; } .g-s3-tab b { font-size: 13px; }
+  html body .g-st2.g-s3 > .g-cta { margin-top: 22px !important; padding-top: 0; border-top: 0; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 14px; }
+  html body .g-st2.g-s3 .g-cta .g-sp { font-size: 20px !important; max-width: none; } html body .g-st2.g-s3 .g-cta-sub { display: none !important; }
+  html body .g-st2.g-s3 .g-cta-btn { width: 100%; box-sizing: border-box; justify-content: space-between; }
 }
-@media (max-width: 809px) and (max-height: 760px) { .g-s3 > .g-s3-h { font-size: 28px; } .g-s3-stage { padding: 14px; margin-top: 12px; } .g-s3-big { width: 80px; height: 80px; } .g-s3-t { font-size: 26px; } .g-s3-d { font-size: 13px; } .g-s3-tab { padding: 10px 8px 12px; } }
+@media (max-width: 809px) and (max-height: 760px) { .g-s3 > .g-s3-h { font-size: 30px; } .g-s3 > .g-s3-intro { font-size: 14px; } .g-s3-stage { margin-top: 14px; padding: 16px; min-height: 0; }
+  .g-s3-t { font-size: 32px; } .g-s3-d { font-size: 14.5px; } .g-s3-ti canvas { width: 26px; height: 26px; } .g-s3-tab { padding: 8px 4px 10px; gap: 6px; }
+  .g-s3 > .g-s3-h { font-size: 28px; } .g-s3 > .g-s3-intro { margin-top: 8px; font-size: 13.5px; }
+  html body .g-st2.g-s3 > .g-cta { margin-top: 12px !important; gap: 8px; } html body .g-st2.g-s3 .g-cta .g-sp { font-size: 16px !important; }
+  html body .g-st2.g-s3 .g-cta-btn { padding-top: 11px !important; padding-bottom: 11px !important; } }
+/* 23 Dec: section tags are just the label chip (no glyph, no dotted line), 3px shorter */
+html body p.g-hd.g-hd .g-hd-gl, html body p.g-hd.g-hd .g-hd-line { display: none !important; }
+html body p.g-hd.g-hd { column-gap: 0 !important; row-gap: 0 !important; }
+html body .g-hd.g-hd .g-hd-t { padding: 5px 10px 5px !important; }
+@media (max-width: 809px) { html body .g-hd.g-hd .g-hd-t { padding: 4px 8px 4px !important; } }
+/* 23 Dec: the Shots header sits on its own solid plate, so it reads over any shot */
+html body .g-sx .g-inter-intro::before { display: none !important; }
+html body .g-sx .g-inter-intro { left: 50% !important; right: auto !important; width: max-content; max-width: calc(100% - 48px) !important; translate: -50% 0; padding: 22px 40px 26px !important;
+  background: #121211; border: 1px solid rgba(244, 243, 238, .16); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+html body .g-sx .g-inter-intro .g-inter-sub { text-shadow: none !important; }
+/* 23 Dec (try-out): the current section's tag holds level with the middle of the logo, beside the logo and music tag */
+#g-stag { position: fixed; z-index: 75; top: 0; left: 0; margin: 0; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+  font: 400 12px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+#g-stag span { display: block; background: #F4F3EE; color: #121211; padding: 5px 10px; clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px)); }
+#g-stag.g-on { opacity: 1; }
+#g-stag.g-swap { animation: g-stag-in .3s steps(6, jump-end) both; }
+@keyframes g-stag-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html[data-g-menu] #g-stag, html:has(.g-np:hover) #g-stag { opacity: 0 !important; }
+html body p.g-hd.g-hd { transition: opacity .18s ease; } html body p.g-hd.g-hd.g-hd-gone { opacity: 0 !important; }
+@media (max-width: 809px) { #g-stag span { padding: 4px 8px; } }
 /* 22 Dec: /work Shots cards framed like the home page */
 html body .g-shots-cv .g-ct-b { border-radius: 16px !important; padding: 10px !important; }
 html body .g-shots-cv .g-ct img { inset: 10px !important; width: calc(100% - 20px) !important; height: calc(100% - 20px) !important; border-radius: 10px !important; }
@@ -1900,12 +1938,12 @@ const STUDIO_HEAD = "How we work"
 // a split header (section label + title on the left, intro + a four-step track on the right) and a split close
 // (headline + supporting copy on the left, the button on the right). t = title, d = line, v = the mono tag over the title.
 const STUDIO_STEPS = [
-    { t: "Listen", v: "Discovery", d: "We start with your users and ask the sharp questions early, before a single screen exists." },
-    { t: "Shape", v: "Prototype", d: "We prototype fast, so ideas meet real screens in days, not weeks." },
-    { t: "Test", v: "Validate", d: "Real people try it first, so every screen earns its place before it ships." },
-    { t: "Ship", v: "Deliver", d: "We finish the details others skip and stay close through launch. That is where trust is won." },
+    { t: "Listen", v: "Discovery", d: "We begin with the people who will use the product, and ask the hard questions before a single screen exists." },
+    { t: "Shape", v: "Prototype", d: "Ideas become working prototypes within days, so decisions are made on real screens, not slides." },
+    { t: "Test", v: "Validate", d: "Real users try every key flow before launch. Whatever confuses them is fixed, not explained." },
+    { t: "Ship", v: "Deliver", d: "We finish the details others leave for later, and stay close through launch. That is where trust is earned." },
 ]
-const STUDIO_INTRO = "Four steps we run on every product, from the first question to the day it ships."
+const STUDIO_INTRO = "Every product we take on moves through the same four steps, from the first conversation to launch day."
 const STUDIO_CTA = "Have a product that deserves this kind of care?" // 10 Dec: reworked
 const STUDIO_CTA_SUB = "Bring it to us at any stage, from a first idea on a napkin to a live product that needs fixing. We reply within two working days."
 function renderStudio(): HTMLElement | null {
@@ -1921,10 +1959,10 @@ function renderStudio(): HTMLElement | null {
         return `<i class="${c === "x" ? "on" : c === "*" ? "on g-gl" : ""}" style="--d:${d}ms;--h:${(x + y) * 40}ms"></i>`
     }).join("")
     box.classList.add("g-s3") // 22 Dec: a pixel stage (see setupStudio3)
-    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-s3-h">${STUDIO_HEAD}</p>` +
-        `<div class="g-s3-stage"><canvas class="g-s3-field" aria-hidden="true"></canvas><canvas class="g-s3-big" aria-hidden="true"></canvas>` +
+    box.innerHTML = `<p class="g-st-lab">Studio</p><p class="g-s3-h">${STUDIO_HEAD}</p><p class="g-s3-intro">${STUDIO_INTRO}</p>` +
+        `<div class="g-s3-stage"><canvas class="g-s3-field" aria-hidden="true"></canvas><span class="g-s3-tile"><canvas class="g-s3-big" aria-hidden="true"></canvas></span>` +
         `<div class="g-s3-copy" aria-live="polite"><em class="g-s3-n"></em><b class="g-s3-t"></b><span class="g-s3-d"></span></div></div>` +
-        `<div class="g-s3-tabs" role="tablist">${STUDIO_STEPS.map((x, k) => `<button type="button" class="g-s3-tab" role="tab" aria-selected="false"><canvas aria-hidden="true"></canvas><em>0${k + 1}</em><b>${x.t}</b><i class="g-s3-bar" aria-hidden="true"></i></button>`).join("")}</div>`
+        `<div class="g-s3-tabs" role="tablist">${STUDIO_STEPS.map((x, k) => `<button type="button" class="g-s3-tab" role="tab" aria-selected="false"><span class="g-s3-ti"><canvas aria-hidden="true"></canvas></span><em>0${k + 1}</em><b>${x.t}</b><i class="g-s3-bar" aria-hidden="true"></i></button>`).join("")}</div>`
     const cta = document.createElement("div"); cta.className = "g-cta" // 10 Dec: a question, one line, and a real button
     cta.innerHTML = `<p class="g-sp">${words(STUDIO_CTA)}</p><p class="g-cta-sub">${STUDIO_CTA_SUB}</p><a class="g-cta-btn" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>`
     cta.querySelector("a")!.addEventListener("click", (e) => {
@@ -1942,87 +1980,142 @@ function renderStudio(): HTMLElement | null {
     const lab = sec.querySelector('[data-framer-name="About"] p'); if (lab && lab.textContent === "About") lab.textContent = "The studio"
     return sec
 }
-// 22 Dec: the studio as a pixel stage. The four steps play one after another (hover or tap picks one); each has a
-// looping 9x9 pixel icon, drawn on a canvas at ~8fps, and the stage behind the big icon is a field of cubes that
-// ripples and lights up under the pointer.
-const S3_SHAPES: ((x: number, y: number) => boolean)[] = [
-    (x, y) => Math.max(Math.abs(x - 4), Math.abs(y - 4)) === 3,
-    (x, y) => Math.abs(x - 4) + Math.abs(y - 4) === 4,
-    (x, y) => Math.round(Math.hypot(x - 4, y - 4)) === 3,
-    (x, y) => (Math.abs(x - 4) <= 1 && Math.abs(y - 4) <= 3) || (Math.abs(y - 4) <= 1 && Math.abs(x - 4) <= 3),
+// 22 Dec (2): the studio as a pixel stage. The four steps play in turn (hover or tap picks one). Each step has a looping
+// 13x13 cube icon, drawn smoothly (cells fade in and out, so motion runs between cells), on a light tile so it stands
+// out. The stage behind is a soft field of cubes that acts out the step: sound rings (Listen), screens being drawn
+// (Shape), a scan line with passes (Test) and streaks heading out (Ship). The tabs below double as the tracker.
+const S3_N = 13
+const s3cl = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+const s3ease = (v: number) => { v = s3cl(v); return v * v * (3 - 2 * v) }
+const S3_SDF: ((dx: number, dy: number) => number)[] = [
+    (dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) - 4.4,
+    (dx, dy) => (Math.abs(dx) + Math.abs(dy)) / 1.3 - 4.4,
+    (dx, dy) => Math.hypot(dx, dy) - 4.8,
+    (dx, dy) => Math.min(Math.max(Math.abs(dx) - 1.4, Math.abs(dy) - 5), Math.max(Math.abs(dy) - 1.4, Math.abs(dx) - 5)),
 ]
-const S3_CHECK = [[1, 4], [2, 5], [3, 6], [4, 5], [5, 4], [6, 3], [7, 2]]
-const S3_ICONS: ((t: number, x: number, y: number) => number)[] = [ // 0 off, 1 on, 2 accent, 3 dim
-    (t, x, y) => { // Listen: an equaliser
-        if (x % 2) return 0
-        const top = 9 - (2 + Math.round(6 * Math.abs(Math.sin(t * 0.42 + x * 0.8))))
-        return y < top ? 0 : y === top ? 2 : 1
+const S3_CHECK = [[3, 7], [4, 8], [5, 9], [6, 8], [7, 7], [8, 6], [9, 5], [10, 4]]
+const S3_ARROW = new Set(["0,0", "-1,0", "-2,0", "-3,0", "-4,0", "-5,0", "-1,-1", "-2,-2", "-1,1", "-2,2", "-3,-3", "-3,3"])
+// each returns [how lit 0..1, colourway accent?]
+const S3_ICONS: ((t: number, x: number, y: number) => [number, boolean])[] = [
+    (t, x, y) => { // Listen: an equaliser, the bars rise and fall smoothly
+        if (x % 2) return [0, false]
+        const H = 2 + 9 * (0.5 + 0.5 * Math.sin(t * 2.3 + x * 0.85)) * (0.65 + 0.35 * Math.sin(t * 1.15 + x * 0.41)), lv = S3_N - y
+        const v = s3cl(H - (lv - 1)); return [v, v > 0 && lv === Math.ceil(H)]
     },
-    (t, x, y) => { // Shape: the cubes re-form from one shape into the next
-        if (x === 4 && y === 4) return 2
-        const P = 14, i = Math.floor(t / P) % 4, ph = t % P, a = S3_SHAPES[i](x, y), b = S3_SHAPES[(i + 1) % 4](x, y)
-        return (ph < 8 ? a : hash2(x, y, 7) < (ph - 7) / 7 ? b : a) ? 1 : 0
+    (t, x, y) => { // Shape: a square becomes a diamond, a circle, a plus
+        const P = 2.2, i = Math.floor(t / P) % 4, e = s3ease(((t % P) / P - 0.5) / 0.45), dx = x - 6, dy = y - 6
+        if (!dx && !dy) return [0.55 + 0.45 * Math.sin(t * 3), true]
+        const d = S3_SDF[i](dx, dy) * (1 - e) + S3_SDF[(i + 1) % 4](dx, dy) * e
+        return [s3cl(1 - Math.abs(d) / 0.8), false]
     },
-    (t, x, y) => { // Test: a viewfinder scans the screen, then a check
-        if (((x === 0 || x === 8) && (y <= 1 || y >= 7)) || ((y === 0 || y === 8) && (x <= 1 || x >= 7))) return 1
-        const ph = t % 22
-        if (ph < 9) return x >= 1 && x <= 7 ? (y === ph ? 2 : y === ph - 1 ? 3 : 0) : 0
-        if (ph === 20) return 0
-        const n = Math.min(S3_CHECK.length, ph - 8)
-        for (let k = 0; k < n; k++) if (S3_CHECK[k][0] === x && S3_CHECK[k][1] === y) return 2
-        return 0
+    (t, x, y) => { // Test: a viewfinder scans the screen, then a check draws itself
+        if ((x === 0 || x === 12) && (y <= 1 || y >= 11) || (y === 0 || y === 12) && (x <= 1 || x >= 11)) return [0.95, false]
+        if (x < 2 || x > 10 || y < 2 || y > 10) return [0, false]
+        const s = t % 4.2
+        if (s < 1.7) { const p = 1.6 + (s / 1.7) * 9.6, d = y - p; return d > 0.6 ? [0, false] : d > -0.6 ? [1 - Math.abs(d) / 0.6, true] : [s3cl(0.32 + d * 0.08), false] }
+        const out = s3cl((s - 3.6) / 0.6)
+        for (let i = 0; i < S3_CHECK.length; i++) if (S3_CHECK[i][0] === x && S3_CHECK[i][1] === y) return [s3cl((s - 1.75 - i * 0.09) / 0.14) * (1 - out), true]
+        return [0, false]
     },
-    (t, x, y) => { // Ship: an arrow flies out to the right, speed lines behind it
-        const d = (t % 16) - 3 - x
-        if (y === 4 && d >= 0 && d <= 4) return d === 0 ? 2 : 1
-        if ((d === 1 && (y === 3 || y === 5)) || (d === 2 && (y === 2 || y === 6))) return 1
-        if ((d === 6 && y === 4) || (d === 7 && (y === 2 || y === 6))) return 3
-        return 0
+    (t, x, y) => { // Ship: an arrow flies out to the right, its trail behind it
+        const h = -1 + ((t * 5.2) % 20), dx = x - h, i0 = Math.floor(dx), f = dx - i0, dy = y - 6
+        const at = (i: number) => (S3_ARROW.has(i + "," + dy) ? 1 : 0)
+        let v = at(i0) * (1 - f) + at(i0 + 1) * f
+        if (!v && (dy === -2 || dy === 2) && dx < -6 && dx > -10) v = 0.28 * (1 + (dx + 6) / 4)
+        if (!v && dy === 0 && dx < -7 && dx > -12) v = 0.32 * (1 + (dx + 7) / 5)
+        return [s3cl(v), Math.abs(dx) < 1 && dy === 0]
     },
 ]
-function s3Icon(cv: HTMLCanvasElement, k: number, t: number) {
+const s3Tone = () => { const a = GPAL[gPalIx()], d = GPAL_D[gPalIx()]; return a.map((c, i) => Math.round(c * 0.45 + d[i] * 0.55)).join(", ") }
+function s3Icon(cv: HTMLCanvasElement, k: number, t: number, tile: boolean) {
     const ctx = cv.getContext("2d"); if (!ctx || !cv.width) return
-    const W = cv.width, gap = Math.max(1, Math.round(W / 56)), c = (W - gap * 8) / 9, acc = gAcc()
+    const W = cv.width, gap = Math.max(1, Math.round(W / 70)), c = (W - gap * (S3_N - 1)) / S3_N
+    const on = tile ? "18, 18, 17" : "244, 243, 238", acc = tile ? s3Tone() : GPAL[gPalIx()].join(", "), off = tile ? "rgba(18, 18, 17, .07)" : "rgba(244, 243, 238, .08)"
     ctx.clearRect(0, 0, W, W)
-    for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
-        const v = S3_ICONS[k](t, x, y)
-        ctx.fillStyle = v === 1 ? "#F4F3EE" : v === 2 ? acc : v === 3 ? "rgba(244, 243, 238, .34)" : "rgba(244, 243, 238, .07)"
-        ctx.fillRect(Math.round(x * (c + gap)), Math.round(y * (c + gap)), Math.round(c), Math.round(c))
+    for (let y = 0; y < S3_N; y++) for (let x = 0; x < S3_N; x++) {
+        const [v, a] = S3_ICONS[k](t, x, y), px = Math.round(x * (c + gap)), py = Math.round(y * (c + gap)), sz = Math.round(c)
+        ctx.fillStyle = off; ctx.fillRect(px, py, sz, sz)
+        if (v > 0.01) { ctx.fillStyle = `rgba(${a ? acc : on}, ${v.toFixed(3)})`; ctx.fillRect(px, py, sz, sz) }
     }
 }
-function s3Field(cv: HTMLCanvasElement, t: number, px: number, py: number) {
-    const ctx = cv.getContext("2d"); if (!ctx || !cv.width) return
-    const dpr = cv.width / Math.max(1, cv.clientWidth), w = cv.clientWidth, h = cv.clientHeight, cell = window.innerWidth < 810 ? 10 : 14, acc = gAcc()
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
-    for (let y = 0; y * cell < h; y++) for (let x = 0; x * cell < w; x++) {
-        const wv = Math.max(0, Math.sin(t * 0.12 - (x + y) * 0.22)); let a = 0.025 + 0.07 * wv * wv * wv
-        if (px >= 0) { const d = Math.hypot(x * cell + cell / 2 - px, y * cell + cell / 2 - py); if (d < 170) a += 0.22 * (1 - d / 170) }
-        if (hash2(x, y, Math.floor(t / 5)) > 0.993) { ctx.fillStyle = acc; ctx.globalAlpha = 0.5 } else { ctx.fillStyle = "#F4F3EE"; ctx.globalAlpha = a }
-        ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2)
+const S3_RECTS = [[0.06, 0.1, 0.2, 0.42], [0.3, 0.16, 0.22, 0.5], [0.58, 0.08, 0.16, 0.34], [0.78, 0.22, 0.17, 0.6], [0.1, 0.62, 0.3, 0.28], [0.5, 0.72, 0.24, 0.2]]
+// how lit a cell of the stage field is for step k (0..1, before the soft cap)
+function s3Mode(k: number, t: number, cx: number, cy: number, w: number, h: number, ox: number, oy: number, gx: number, gy: number): number {
+    if (k === 0) { const r = Math.hypot(cx - ox, cy - oy), wv = Math.sin(r / 34 - t * 2.4); return Math.pow(Math.max(0, wv), 5) * Math.max(0, 1 - r / (w * 0.9)) } // sound rings
+    if (k === 1) { // screens drawing themselves, one after another
+        let v = 0
+        for (let i = 0; i < S3_RECTS.length; i++) {
+            const [rx, ry, rw, rh] = S3_RECTS[i], x0 = rx * w, y0 = ry * h, x1 = x0 + rw * w, y1 = y0 + rh * h
+            if (cx < x0 - 6 || cx > x1 + 6 || cy < y0 - 6 || cy > y1 + 6) continue
+            const ph = (t * 0.22 + i * 0.17) % 1, grow = s3ease(ph / 0.55), fade = 1 - s3ease((ph - 0.8) / 0.2)
+            const edge = Math.min(Math.abs(cx - x0), Math.abs(cx - x1), Math.abs(cy - y0), Math.abs(cy - y1)) < 7
+            if (edge) { const per = 2 * (x1 - x0 + y1 - y0), pos = cy <= y0 + 7 ? cx - x0 : cx >= x1 - 7 ? (x1 - x0) + (cy - y0) : cy >= y1 - 7 ? (x1 - x0) + (y1 - y0) + (x1 - cx) : per - (cy - y0); if (pos / per < grow) v = Math.max(v, 0.8 * fade) }
+            else if (grow >= 1) v = Math.max(v, 0.16 * fade)
+        }
+        return v
     }
-    ctx.globalAlpha = 1
+    if (k === 2) { // a scan band sweeps down; a few cells it passes light up as checks
+        const ys = (((t * 0.32) % 1.3) - 0.15) * h, d = cy - ys
+        let v = Math.exp(-(d / 18) * (d / 18)) * 0.75
+        if (d < 0 && d > -140 && hash2(gx, gy, 5) > 0.975) v = Math.max(v, 0.9 * (1 + d / 140))
+        return v
+    }
+    // streaks heading out to the right on some rows
+    if (hash2(0, gy, 9) < 0.55) return 0
+    const sp = 90 + 160 * hash2(1, gy, 9), L = 60 + 90 * hash2(2, gy, 9), xp = ((t * sp + hash2(3, gy, 9) * (w + 300)) % (w + 300)) - 150, d = xp - cx
+    return d >= 0 && d < L ? 0.85 * (1 - d / L) : 0
+}
+function s3Field(cv: HTMLCanvasElement, t: number, k: number, pk: number, mix: number, px: number, py: number, ox: number, oy: number) {
+    const ctx = cv.getContext("2d"); if (!ctx || !cv.width) return
+    const dpr = cv.width / Math.max(1, cv.clientWidth), w = cv.clientWidth, h = cv.clientHeight, cell = window.innerWidth < 810 ? 11 : 14, acc = GPAL[gPalIx()].join(", ")
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h)
+    for (let gy = 0; gy * cell < h; gy++) for (let gx = 0; gx * cell < w; gx++) {
+        const cx = gx * cell + cell / 2, cy = gy * cell + cell / 2
+        let m = s3Mode(k, t, cx, cy, w, h, ox, oy, gx, gy) * mix
+        if (mix < 1) m += s3Mode(pk, t, cx, cy, w, h, ox, oy, gx, gy) * (1 - mix)
+        let a = 0.028 + 0.2 * m
+        if (px >= 0) { const d = Math.hypot(cx - px, cy - py); if (d < 180) a += 0.14 * (1 - d / 180) * (1 - d / 180) }
+        ctx.fillStyle = m > 0.55 && hash2(gx, gy, k + 11) > 0.7 ? `rgba(${acc}, ${(a * 1.6).toFixed(3)})` : `rgba(244, 243, 238, ${a.toFixed(3)})`
+        ctx.fillRect(gx * cell + 1.5, gy * cell + 1.5, cell - 3, cell - 3)
+    }
 }
 function setupStudio3(box: HTMLElement) {
     const tabs = Array.from(box.querySelectorAll<HTMLElement>(".g-s3-tab")), icons = tabs.map((b) => b.querySelector("canvas")!)
     const big = box.querySelector<HTMLCanvasElement>(".g-s3-big")!, field = box.querySelector<HTMLCanvasElement>(".g-s3-field")!, stage = field.parentElement!
     const copy = box.querySelector<HTMLElement>(".g-s3-copy")!, nEl = copy.querySelector("em")!, tEl = copy.querySelector("b")!, dEl = copy.querySelector("span")!
-    const still = reduceMotion(), DUR = 4200
-    let cur = 0, f = 0, f0 = 0, on = false, iv = 0, nextT = 0, hold = false, px = -1, py = -1
+    const still = reduceMotion(), DUR = 5200
+    let cur = 0, prev = 0, sel = 0, on = false, raf = 0, last = 0, nextT = 0, hold = false, px = -1, py = -1
+    const now = () => performance.now() / 1000
     const size = () => {
         const dpr = Math.min(2, window.devicePixelRatio || 1)
         for (const c of [big, ...icons]) { const v = Math.round(c.clientWidth * dpr); if (v && c.width !== v) { c.width = v; c.height = v } }
         const w = Math.round(field.clientWidth * dpr), h = Math.round(field.clientHeight * dpr); if (w && (field.width !== w || field.height !== h)) { field.width = w; field.height = h }
     }
-    const frame = () => { size(); s3Icon(big, cur, f - f0); icons.forEach((c, k) => s3Icon(c, k, f)); s3Field(field, f, px, py) }
+    const origin = (): [number, number] => {
+        const s = stage.getBoundingClientRect(), r = (big.offsetWidth ? big : icons[cur]).getBoundingClientRect()
+        return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top]
+    }
+    const frame = (t: number) => {
+        const lt = t - sel, mix = s3ease(lt / 0.7), [ox, oy] = origin()
+        if (big.offsetWidth) s3Icon(big, cur, lt, true)
+        icons.forEach((c, k) => s3Icon(c, k, k === cur ? lt : t, k === cur))
+        s3Field(field, t, cur, prev, mix, px, py, ox, oy)
+    }
     const select = (k: number) => {
-        cur = (k + 4) % 4; f0 = f
+        prev = cur; cur = (k + 4) % 4; sel = now()
         box.style.setProperty("--g-s3-acc", gAcc())
         tabs.forEach((b, i) => { b.setAttribute("aria-selected", String(i === cur)); b.classList.remove("g-on") })
         void box.offsetWidth; tabs[cur].classList.add("g-on")
-        const st = STUDIO_STEPS[cur]; nEl.textContent = `0${cur + 1} / 0${tabs.length}`; tEl.textContent = st.t; dEl.textContent = st.d
+        const st = STUDIO_STEPS[cur]; nEl.textContent = `0${cur + 1} / 0${tabs.length}  ·  ${st.v}`; tEl.textContent = st.t; dEl.textContent = st.d
         copy.classList.remove("g-in"); void copy.offsetWidth; copy.classList.add("g-in")
         clearTimeout(nextT); if (on && !still && !hold) nextT = window.setTimeout(() => select(cur + 1), DUR)
-        frame()
+        size(); frame(still ? sel + 1.9 : sel)
+    }
+    const loop = (ms: number) => {
+        raf = 0; if (!on || still) return
+        const r = box.getBoundingClientRect()
+        if (!document.hidden && r.bottom > 0 && r.top < window.innerHeight && ms - last > 30) { last = ms; frame(now()) }
+        raf = requestAnimationFrame(loop)
     }
     tabs.forEach((b, k) => {
         b.addEventListener("click", () => { if (k !== cur) select(k) })
@@ -2032,12 +2125,12 @@ function setupStudio3(box: HTMLElement) {
     box.addEventListener("pointerleave", () => { if (!hold) return; hold = false; box.classList.remove("g-s3-hold"); select(cur) })
     stage.addEventListener("pointermove", (e) => { const r = field.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top })
     stage.addEventListener("pointerleave", () => { px = py = -1 })
-    const tick = () => { if (!on || document.hidden) return; const r = box.getBoundingClientRect(); if (r.bottom > 0 && r.top < window.innerHeight) { f++; frame() } }
     ;(box as any).__s3 = (open: boolean) => {
-        on = open; clearInterval(iv); clearTimeout(nextT)
-        if (open) { select(0); if (!still) iv = window.setInterval(tick, 120) }
+        on = open; clearTimeout(nextT); cancelAnimationFrame(raf); raf = 0
+        box.classList.remove("g-s3-on")
+        if (open) { void box.offsetWidth; box.classList.add("g-s3-on"); select(0); if (!still) raf = requestAnimationFrame(loop) }
     }
-    window.addEventListener("resize", () => { if (on) frame() })
+    window.addEventListener("resize", () => { if (on) { size(); frame(now()) } })
     select(0)
 }
 function playAboutWords(open: boolean) {
@@ -2900,6 +2993,47 @@ function setupHeads() {
     each("p.g-contact-label", "contact")
     each('[data-framer-name="Outcomes label"] p:first-child', "outcomes")
     each('[data-framer-name="Section label"] p:first-child', "section")
+}
+// 23 Dec (try-out): sticky section tags. Once a section's tag scrolls up to the logo's middle, a copy holds there
+// (beside the logo and the music tag) until the section ends and pushes it out; the next section's tag then takes over.
+function setupStickyTag() {
+    if (document.getElementById("g-stag")) return
+    const el = document.createElement("p"); el.id = "g-stag"; el.setAttribute("aria-hidden", "true"); el.innerHTML = "<span></span>"; document.body.appendChild(el)
+    const sp = el.firstElementChild as HTMLElement, regions = new WeakMap<HTMLElement, HTMLElement>()
+    let raf = 0, cur = ""
+    const regionOf = (t: HTMLElement) => {
+        let r = regions.get(t); if (r && r.isConnected) return r
+        r = t; for (let e = t.parentElement; e && e !== document.body; e = e.parentElement) { if (e.querySelectorAll("p.g-hd").length > 1) break; r = e }
+        regions.set(t, r); return r
+    }
+    const run = () => {
+        raf = 0
+        const nav = Array.from(document.querySelectorAll<HTMLElement>('[data-framer-name="Nav (fixed)"]')).find((e) => e.offsetWidth)
+        const art = nav && Array.from(nav.querySelectorAll<HTMLElement>('[data-framer-name="Logo art"]')).find((e) => e.offsetWidth)
+        if (!art) { el.classList.remove("g-on"); document.querySelectorAll(".g-hd-gone").forEach((t) => t.classList.remove("g-hd-gone")); return }
+        let chip: HTMLElement = art; for (let e = art.parentElement, n = 0; e && n < 3; e = e.parentElement, n++) if (e.getAttribute("data-framer-name")) { chip = e; break }
+        const lr = art.getBoundingClientRect(), mid = lr.top + lr.height / 2
+        const np = Array.from(document.querySelectorAll<HTMLElement>(".g-np")).find((e) => e.offsetWidth && e.getBoundingClientRect().top < mid + 30)
+        const left = Math.max(chip.getBoundingClientRect().right, np ? np.getBoundingClientRect().right : 0) + 14
+        let pick: HTMLElement | null = null, end = 0
+        document.querySelectorAll<HTMLElement>("p.g-hd").forEach((t) => {
+            if (!t.offsetWidth) return
+            const r = t.getBoundingClientRect()
+            t.classList.toggle("g-hd-gone", r.top < mid + r.height * 1.5 && r.bottom > -40) // the page's own tag fades as it reaches the nav
+            if (r.top + r.height / 2 > mid) return
+            const g = regionOf(t).getBoundingClientRect(); if (g.height < 80 || g.bottom < mid) return
+            pick = t; end = g.bottom
+        })
+        if (!pick) { el.classList.remove("g-on"); cur = ""; return }
+        const text = ((pick as HTMLElement).querySelector(".g-hd-t")?.textContent || (pick as HTMLElement).textContent || "").trim()
+        if (text !== cur) { sp.textContent = text; el.classList.remove("g-swap"); void el.offsetWidth; el.classList.add("g-swap"); cur = text }
+        const h = el.offsetHeight || 22, y = Math.min(mid - h / 2, end - h - 4)
+        el.style.transform = `translate(${Math.round(left)}px, ${Math.round(y)}px)`; el.classList.add("g-on")
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(run) }
+    window.addEventListener("scroll", kick, { passive: true }); window.addEventListener("resize", kick)
+    setInterval(kick, 600) // page changes, the studio opening, the music tag growing
+    kick()
 }
 // 22 Dec: quiet page headers. /work: three project mockups beside the header (desktop). Case studies: a small
 // year and industry line above the title.
@@ -4605,6 +4739,7 @@ function setupFX() {
     setupFooterEdge()
     setupContact()
     setupPageHeads()
+    setupStickyTag()
     setupHeads()
     setupNextWash()
     setupStatus()

@@ -1247,3 +1247,17 @@ Merge first: another session (branch `claude/studio-shots-rework`, plus later di
 7. Page headers: /work title 34px light, intro 15px muted, three project mockups beside the header from 1200px; case studies: title 40px light, lede 17px muted (56ch), a small mono year and industry line above the title (from ROW_META).
 
 Checked at 1440x900, 390x844 and 375x667 by injection into the live pages: no page errors, studio icons animate, studio button clear of the menu button on phones.
+
+## 23 Dec: studio stage v2, section tags, Shots plate, sticky tags (uploaded, NOT published)
+
+1. Studio bigger (up to 1440 wide; stage 40vh, 330–500px). The big looping icon sits on a light tile with pixel-cut corners; icon, number line and copy are top-aligned. Icons are now 13x13 and drawn every frame (~30fps) with cells fading in and out, so motion runs smoothly between cells: equaliser (Listen), square to diamond to circle to plus (Shape), viewfinder scan and a check (Test), arrow with trail (Ship). Step copy rewritten (STUDIO_STEPS); the number line carries the step's tag (Discovery, Prototype, Validate, Deliver).
+2. Stage field acts out the step, soft and low-contrast: sound rings from the icon (Listen), screens drawing their outlines (Shape), a scan band with a few cells lighting as passes (Test), streaks heading right (Ship). Steps cross-fade; a soft glow follows the pointer.
+3. CTA moved to the foot: full width, question (and supporting line on screens taller than 940px) on the left, button on the right.
+4. Intro line under the heading ("Every product we take on moves through the same four steps, from the first conversation to launch day."); it arrives first, then the stage and tabs.
+5. Phones: no big icon; the copy fills the stage and the four icons sit under it as the tracker (the active one on a light tile); CTA at the foot with a full-width button. Fits 390x844 and 375x667 above the menu button.
+6. Shots header on a solid dark plate (pixel-cut corners, border, shadow) instead of the soft field.
+7. Section tags: glyph and dotted line removed; chip 3px shorter (5px/4px padding desktop/phone).
+8. Try-out: sticky section tags (`#g-stag`, setupStickyTag). When a section's tag reaches the middle of the nav logo, a copy holds there, just right of the logo and the music tag, until the section ends and pushes it out; the next section's tag then takes over. The page's own tag fades as it reaches the nav. Hidden while the menu is open or the music tag is hovered.
+Also: the menu-button blur is now a halo centred on the button (340x96 desktop, 260x84 phones), so it no longer blurs the studio's button on phones.
+
+Checked by injection at 1440x900 (both themes), 390x844 and 375x667: no page errors, icons and field animate, studio fits the screen, sticky tag centred on the logo (y 40 desktop, 32 phones).
